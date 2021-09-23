@@ -6,17 +6,22 @@ import {
   SafeAreaView,
   TextInput,
   TouchableOpacity,
+  KeyboardAvoidingView,
 } from "react-native";
-import DlButton from "../../../modules/button/button";
+import DlButton from "../../../modules/ui/button";
+import CountryTextInput from "../../../modules/ui/countryTextInput";
 
 export default function Login({ navigation }) {
   return (
-    <SafeAreaView style={styles.parent}>
-      <View style={styles.container}>
-        {/* <View style={{ flex: 1, backgroundColor: "red" }} /> */}
-        <View style={{ flex: 3, justifyContent: "flex-end", marginBottom: 30 }}>
-          <TextInput
-            style={styles.input}
+    <KeyboardAvoidingView
+      style={styles.parent}
+      behavior={Platform.OS === "ios" ? "padding" : "height"}
+    >
+      <SafeAreaView style={styles.container}>
+        <View style={{ flex: 1, justifyContent: "flex-end", marginBottom: 30 }}>
+          <CountryTextInput
+            keyboardType="number-pad"
+            returnKeyType="done"
             placeholder="Phone Number"
             onChangeText={(text) => console.log("Changed:", text)}
           />
@@ -33,9 +38,8 @@ export default function Login({ navigation }) {
             By continuing, you agree to our Terms of Service and Privacy Policy
           </Text>
         </View>
-        {/* <View style={{ flex: 1, backgroundColor: "green" }} /> */}
-      </View>
-    </SafeAreaView>
+      </SafeAreaView>
+    </KeyboardAvoidingView>
   );
 }
 
@@ -43,15 +47,15 @@ const styles = StyleSheet.create({
   parent: {
     flex: 1,
     backgroundColor: "darkorange",
-    // alignItems: "center",
-    // justifyContent: "center",
   },
   container: {
+    padding: 20,
     flex: 1,
     marginHorizontal: 20,
     flexDirection: "column",
   },
   input: {
+    paddingStart: 20,
     height: 48,
     borderWidth: 1.5,
     borderColor: "#ddd",
@@ -67,6 +71,6 @@ const styles = StyleSheet.create({
   terms: {
     textAlign: "center",
     color: "rgba(255, 255, 255, 0.7)",
-    marginTop: 32,
+    marginTop: 28,
   },
 });
