@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 import * as Font from "expo-font";
 
 import {
@@ -18,22 +18,29 @@ import FoodIcon from "../../../assets/icons/food.svg";
 import GroceriesIcon from "../../../assets/icons/groceries.svg";
 import OrdersIcon from "../../../assets/icons/orders.svg";
 
-export default class BottomNavigation extends React.Component {
-  state = {
-    currentPage: 0,
-    screenWidth: Dimensions.get("window").width,
-    shiftViewMargin: new Animated.Value(0),
+export default function BottomNavigation({ state, descriptor, navigation }) {
+  const [currentPage, setCurrentPage] = useState(0);
+  const [shiftViewMargin, setShiftViewMargin] = useState(new Animated.Value(0));
+  const screenWidth = Dimensions.get("window").width;
+
+  const changePage = (page) => {
+    const event = navigation.emit({
+      type: "tabPress",
+      target: state.routes[page].key,
+      canPreventDefault: true,
+    });
+
+    if (page !== state.index && !event.defaultPrevented) {
+      navigation.navigate({ name: state.routes[page].name, merge: true });
+      animateShiftBar(page);
+      setCurrentPage(page);
+    }
   };
 
-  setCurrentPage(page) {
-    this.animateShiftBar(page);
-    this.setState({ currentPage: page });
-  }
-
-  animateShiftBar(page) {
+  const animateShiftBar = (page) => {
     switch (page) {
       case 0:
-        Animated.timing(this.state.shiftViewMargin, {
+        Animated.timing(shiftViewMargin, {
           toValue: 0,
           duration: 300,
           useNativeDriver: false,
@@ -41,8 +48,8 @@ export default class BottomNavigation extends React.Component {
         }).start();
         break;
       case 1:
-        Animated.timing(this.state.shiftViewMargin, {
-          toValue: this.state.screenWidth / 3,
+        Animated.timing(shiftViewMargin, {
+          toValue: screenWidth / 3,
           duration: 300,
           useNativeDriver: false,
           easing: Easing.elastic(1),
@@ -50,8 +57,8 @@ export default class BottomNavigation extends React.Component {
         break;
 
       case 2:
-        Animated.timing(this.state.shiftViewMargin, {
-          toValue: (this.state.screenWidth / 3) * 2,
+        Animated.timing(shiftViewMargin, {
+          toValue: (screenWidth / 3) * 2,
           duration: 300,
           useNativeDriver: false,
           easing: Easing.elastic(1),
@@ -60,101 +67,91 @@ export default class BottomNavigation extends React.Component {
       default:
         break;
     }
-  }
+  };
 
-  render() {
-    return (
-      <View
-        style={
-          Platform.OS === "ios"
-            ? styles.bottomNavigationParentIos
-            : styles.bottomNavigationParent
-        }
-      >
-        <View style={styles.shiftBarContainer}>
-          <Animated.View
-            style={[
-              styles.shiftBar,
-              {
-                marginLeft: this.state.shiftViewMargin,
-              },
-            ]}
-          >
-            <View style={styles.shiftView} />
-          </Animated.View>
-        </View>
-        <View style={styles.tabContainer}>
-          <TouchableOpacity
-            style={styles.tabItemParent}
-            onPress={() => this.setCurrentPage(0)}
-          >
-            {/* <View style={styles.focusVisibleBar} /> */}
-            {this.state.currentPage === 0 ? (
-              <FoodColoredIcon style={styles.tabImage} width={22} height={22} />
-            ) : (
-              <FoodIcon style={styles.tabImage} width={22} height={22} />
-            )}
-            <Text
-              style={
-                this.state.currentPage === 0
-                  ? styles.tabSelectedText
-                  : styles.tabDefaultText
-              }
-            >
-              FOOD
-            </Text>
-          </TouchableOpacity>
-          <TouchableOpacity
-            style={styles.tabItemParent}
-            onPress={() => this.setCurrentPage(1)}
-          >
-            {this.state.currentPage === 1 ? (
-              <GroceriesColoredIcon
-                style={styles.tabImage}
-                width={22}
-                height={22}
-              />
-            ) : (
-              <GroceriesIcon style={styles.tabImage} width={22} height={22} />
-            )}
-            <Text
-              style={
-                this.state.currentPage === 1
-                  ? styles.tabSelectedText
-                  : styles.tabDefaultText
-              }
-            >
-              GROCERIES
-            </Text>
-          </TouchableOpacity>
-          <TouchableOpacity
-            style={styles.tabItemParent}
-            onPress={() => this.setCurrentPage(2)}
-          >
-            {this.state.currentPage === 2 ? (
-              <OrdersColoredIcon
-                style={styles.tabImage}
-                width={22}
-                height={22}
-              />
-            ) : (
-              <OrdersIcon style={styles.tabImage} width={22} height={22} />
-            )}
-            <Text
-              style={
-                this.state.currentPage === 2
-                  ? styles.tabSelectedText
-                  : styles.tabDefaultText
-              }
-            >
-              ORDERS
-            </Text>
-          </TouchableOpacity>
-        </View>
+  // render() {
+  return (
+    <View
+      style={
+        Platform.OS === "ios"
+          ? styles.bottomNavigationParentIos
+          : styles.bottomNavigationParent
+      }
+    >
+      <View style={styles.shiftBarContainer}>
+        <Animated.View
+          style={[
+            styles.shiftBar,
+            {
+              marginLeft: shiftViewMargin,
+            },
+          ]}
+        >
+          <View style={styles.shiftView} />
+        </Animated.View>
       </View>
-    );
-  }
+      <View style={styles.tabContainer}>
+        <TouchableOpacity
+          style={styles.tabItemParent}
+          onPress={() => changePage(0)}
+        >
+          {/* <View style={styles.focusVisibleBar} /> */}
+          {currentPage === 0 ? (
+            <FoodColoredIcon style={styles.tabImage} width={22} height={22} />
+          ) : (
+            <FoodIcon style={styles.tabImage} width={22} height={22} />
+          )}
+          <Text
+            style={
+              currentPage === 0 ? styles.tabSelectedText : styles.tabDefaultText
+            }
+          >
+            FOOD
+          </Text>
+        </TouchableOpacity>
+        <TouchableOpacity
+          style={styles.tabItemParent}
+          onPress={() => changePage(1)}
+        >
+          {currentPage === 1 ? (
+            <GroceriesColoredIcon
+              style={styles.tabImage}
+              width={22}
+              height={22}
+            />
+          ) : (
+            <GroceriesIcon style={styles.tabImage} width={22} height={22} />
+          )}
+          <Text
+            style={
+              currentPage === 1 ? styles.tabSelectedText : styles.tabDefaultText
+            }
+          >
+            GROCERIES
+          </Text>
+        </TouchableOpacity>
+        <TouchableOpacity
+          style={styles.tabItemParent}
+          onPress={() => changePage(2)}
+        >
+          {currentPage === 2 ? (
+            <OrdersColoredIcon style={styles.tabImage} width={22} height={22} />
+          ) : (
+            <OrdersIcon style={styles.tabImage} width={22} height={22} />
+          )}
+          <Text
+            style={
+              currentPage === 2 ? styles.tabSelectedText : styles.tabDefaultText
+            }
+          >
+            ORDERS
+          </Text>
+        </TouchableOpacity>
+      </View>
+    </View>
+  );
 }
+// }
 
 const styles = StyleSheet.create({
   bottomNavigationParentIos: {

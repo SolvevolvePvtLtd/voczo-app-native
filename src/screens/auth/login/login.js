@@ -29,6 +29,7 @@ export default function Login({ navigation }) {
             text="Send OTP"
             onClick={() => {
               console.log("DlButton click");
+              navigation.navigate("MainPage");
             }}
           ></DlButton>
 

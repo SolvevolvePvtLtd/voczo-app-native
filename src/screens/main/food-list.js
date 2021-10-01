@@ -2,8 +2,8 @@
 import React from "react";
 import Dash from "react-native-dash";
 import * as Font from "expo-font";
-import LocationIcon from "../../../../assets/icons/location.svg";
-import SearchIcon from "../../../../assets/icons/search.svg";
+import LocationIcon from "../../../assets/icons/location.svg";
+import SearchIcon from "../../../assets/icons/search.svg";
 
 import {
   StyleSheet,
@@ -17,8 +17,8 @@ import {
   Image,
   Alert,
 } from "react-native";
-import VendorCard from "../../../modules/ui/vendorCard";
-import BottomNavigation from "../../../modules/ui/bottom-navigation";
+import VendorCard from "../../modules/ui/vendorCard";
+import BottomNavigation from "../../modules/ui/bottom-navigation";
 
 export default function FoodList({ navigation }) {
   return (
@@ -46,10 +46,17 @@ export default function FoodList({ navigation }) {
               />
             </View>
           </TouchableOpacity>
-          <Image
-            style={styles.profileIcon}
-            source={require("../../../../assets/icon.png")}
-          />
+          <TouchableOpacity
+            onPress={() => {
+              console.log("PROFILE TOUCH");
+              navigation.navigate({ name: "PROFILE_STACK" });
+            }}
+          >
+            <Image
+              style={styles.profileIcon}
+              source={require("../../../assets/icon.png")}
+            />
+          </TouchableOpacity>
         </View>
         <TouchableOpacity
           style={styles.searchBar}
@@ -61,8 +68,11 @@ export default function FoodList({ navigation }) {
           </Text>
         </TouchableOpacity>
         <VendorCard
+          onClick={() => {
+            navigation.navigate({ name: "FOOD_ITEM_LIST" });
+          }}
           vendorName={"Sharma Fast Foods"}
-          vendorImage={require("../../../../assets/radomphoto.jpg")}
+          vendorImage={require("../../../assets/radomphoto.jpg")}
           vendorCuisine={"North Indian, Chinese"}
           ratingText={"New"}
         />

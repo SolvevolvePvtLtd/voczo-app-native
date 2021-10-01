@@ -1,14 +1,14 @@
 import React from "react";
 import { NavigationContainer } from "@react-navigation/native";
 import { createStackNavigator } from "@react-navigation/stack";
-import Login from "./src/screens/auth/login/login";
-import FoodList from "./src/screens/main/order/food-list";
 import { View } from "react-native";
 import fontLoader from "./src/modules/ui/font-loader";
-// import { TabNavigator } from "react-navigation";
+import MainPage from "./src/screens/main";
+import { navigationRef } from "./src/navigation/root-navigator";
+import Profile from "./src/screens/profile";
+import { FoodItemList } from "./src/screens/main";
 
-const AuthStack = createStackNavigator();
-const MainStack = createStackNavigator();
+const ParentStack = createStackNavigator();
 
 export default class App extends React.Component {
   state = {
@@ -27,21 +27,24 @@ export default class App extends React.Component {
   render() {
     if (this.state.fontsLoaded) {
       return (
-        <NavigationContainer>
-          {/* <AuthStack.Navigator>
-          <AuthStack.Screen
-            name="Login"
-            component={Login}
-            options={{ headerShown: false }}
-          />
-        </AuthStack.Navigator> */}
-          <MainStack.Navigator>
-            <MainStack.Screen
-              name="Main"
-              component={FoodList}
+        <NavigationContainer ref={navigationRef}>
+          <ParentStack.Navigator>
+            <ParentStack.Screen
+              name="MAIN"
+              component={MainPage}
               options={{ headerShown: false }}
             />
-          </MainStack.Navigator>
+            <ParentStack.Screen
+              name="PROFILE_STACK"
+              component={Profile}
+              options={{ headerShown: false }}
+            />
+            <ParentStack.Screen
+              name="FOOD_ITEM_LIST"
+              component={FoodItemList}
+              options={{ headerShown: false }}
+            />
+          </ParentStack.Navigator>
         </NavigationContainer>
       );
     } else {
