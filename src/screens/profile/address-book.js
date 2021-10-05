@@ -68,7 +68,7 @@ export default class AddressBook extends React.Component {
 const styles = StyleSheet.create({
   parent: {
     flex: 1,
-    // backgroundColor: "#03B660",
+    backgroundColor: "#ffffff",
   },
   container: {
     flex: 1,
@@ -102,8 +102,6 @@ const styles = StyleSheet.create({
     height: 50,
     flexDirection: "row",
     alignItems: "center",
-    // backgroundColor: "green",
-    // alignSelf: "flex-start",
   },
   addNewAddressText: {
     color: "#000",
@@ -118,11 +116,9 @@ const styles = StyleSheet.create({
     width: "100%",
     backgroundColor: "#3D3D3D",
     opacity: 0.07,
-    // marginBottom: 18,
   },
   existingAddressContainer: {
     width: "100%",
-    // backgroundColor: "yellow",
     flexDirection: "row",
     paddingVertical: 10,
     alignItems: "center",
@@ -131,17 +127,14 @@ const styles = StyleSheet.create({
   },
   imageAddressContainer: {
     width: "20%",
-    // backgroundColor: "red",
     justifyContent: "center",
     alignItems: "center",
     flexDirection: "column",
+    backgroundColor: "red",
   },
   detailsAddressContainer: {
-    // height: "100",
     width: "70%",
-    // backgroundColor: "pink",
     justifyContent: "flex-start",
-    // alignSelf: "center",
   },
   detailsAddressName: {
     color: "#000",
@@ -155,13 +148,10 @@ const styles = StyleSheet.create({
     fontSize: 15,
   },
   menuIconParent: {
-    // width: "8%",
-    // backgroundColor: "red",
     justifyContent: "flex-end",
     flexDirection: "row",
   },
   menuIconVerticalContainer: {
-    // backgroundColor: "red",
     padding: 5,
   },
 });

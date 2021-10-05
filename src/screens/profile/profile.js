@@ -63,7 +63,7 @@ export default function Profile({ navigation }) {
             <View style={styles.profileContentContainer}>
               <YourOrdersIcon width={22} height={22} />
             </View>
-            <Text style={styles.profileContentText}>My Orders</Text>
+            <Text style={styles.profileContentText}>My Favourites</Text>
           </TouchableOpacity>
           <TouchableOpacity
             style={styles.profileContentParent}

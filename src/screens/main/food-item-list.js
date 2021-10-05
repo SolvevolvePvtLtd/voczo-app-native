@@ -1,4 +1,6 @@
-import React from "react";
+import BottomSheet from '@gorhom/bottom-sheet';
+import { BottomSheetBackdrop } from '@gorhom/bottom-sheet';
+import React, { useCallback, useMemo, useRef } from 'react';
 import {
   StyleSheet,
   Text,
@@ -18,8 +20,31 @@ import VegIcon from "../../../assets/icons/VegetarianDiet.svg";
 import NonVegIcon from "../../../assets/icons/NonVegetarianDiet.svg";
 import SubstractIcon from "../../../assets/icons/minus.svg";
 import Addicon from "../../../assets/icons/plus.svg";
+import CartBar from "../../modules/cart-bar";
+import SheetBackdrop from "../../modules/ui/sheet-backdrop";
 
 export default function FoodItemList({ navigation }) {
+  const bottomSheetRef = useRef();
+  const snapPoints = useMemo(() => ['75%'], []);
+  const handleSheetChanges = useCallback((index) => {
+    console.log('handleSheetChanges', index);
+  }, []);
+
+  var backdropComponent = (backdropProps) => (
+    <BottomSheetBackdrop {...backdropProps} enableTouchThrough={true} />
+  )
+
+  backdropComponent = (backdropProps) => (
+    <SheetBackdrop {...backdropProps} enableTouchThrough={true} />
+  )
+
+
+  const openCartSheet = () => {
+    console.log("openCartSheet");
+    bottomSheetRef.current?.expand();
+  }
+
+
   return (
     <KeyboardAvoidingView
       style={styles.groceriesParentView}
@@ -82,6 +107,19 @@ export default function FoodItemList({ navigation }) {
             </View>
           </View>
         </View>
+        <CartBar onCLick={openCartSheet} />
+        <BottomSheet
+          ref={bottomSheetRef}
+          index={-1}
+          snapPoints={snapPoints}
+          onChange={handleSheetChanges}
+          enablePanDownToClose={true}
+        // backdropComponent={backdropComponent}
+        >
+          <View style={styles.contentContainer}>
+            <Text>Awesome 🎉</Text>
+          </View>
+        </BottomSheet>
       </SafeAreaView>
     </KeyboardAvoidingView>
   );
@@ -96,7 +134,7 @@ const styles = StyleSheet.create({
     flex: 1,
     marginTop: StatusBar.currentHeight,
     flexDirection: "column",
-    backgroundColor: "white",
+    // backgroundColor: "yellow",
     // alignItems: "center",
   },
   topContainer: {
@@ -279,5 +317,9 @@ const styles = StyleSheet.create({
     fontSize: 16,
     color: "#fff",
     paddingHorizontal: 5,
+  },
+  contentContainer: {
+    flex: 1,
+    alignItems: 'center',
   },
 });
