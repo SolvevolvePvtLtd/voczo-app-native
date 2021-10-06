@@ -19,95 +19,86 @@ import {
 } from "react-native";
 import VendorCard from "../../modules/ui/vendorCard";
 import BottomNavigation from "../../modules/ui/bottom-navigation";
+import ProfileDefaultIcon from "../../../assets/icons/userProfile.svg";
 
 export default function FoodList({ navigation }) {
   return (
-    <KeyboardAvoidingView
+    <View
       style={styles.parent}
-      behavior={Platform.OS === "ios" ? "padding" : "height"}
     >
       <SafeAreaView style={styles.container}>
-        <View style={styles.addressBar}>
-          <TouchableOpacity
-            style={styles.TopBarLeft}
-            onPress={() => Alert.alert("Location Fragment")}
+        <View style={styles.vendorContainer}>
+          <View style={styles.addressBar}>
+            <TouchableOpacity
+              style={styles.TopBarLeft}
+              onPress={() => Alert.alert("Location Fragment")}
+            >
+              <LocationIcon width={24} height={40} />
+              <View style={styles.locationTextBar}>
+                <Text style={styles.locationText}>
+                  Winners Apartment, Law Gate, Punjab
+                </Text>
+              </View>
+            </TouchableOpacity>
+            <TouchableOpacity
+              onPress={() => {
+                console.log("PROFILE TOUCH");
+                navigation.navigate({ name: "PROFILE_STACK" });
+              }}
+            >
+              {/* <Image
+                style={styles.profileIcon}
+                source={require("../../../assets/icon.png")}
+              /> */}
+              <View style={styles.profileIconView}>
+                <ProfileDefaultIcon width={22} height={22} style={styles.profileSVG} />
+              </View>
+            </TouchableOpacity>
+          </View>
+          <View
+            style={styles.searchBar}
           >
-            <LocationIcon width={24} height={40} />
-            <View style={styles.locationTextBar}>
-              <Text style={styles.locationText}>
-                Winners Apartment, Law Gate, Punjab
-              </Text>
-              {/* <Text style={styles.dottedLine}></Text> */}
-              <Dash
-                style={styles.dottedLine}
-                dashGap={4}
-                dashThickness={1}
-                dashColor={"#000"}
-              />
-            </View>
-          </TouchableOpacity>
-          <TouchableOpacity
-            onPress={() => {
-              console.log("PROFILE TOUCH");
-              navigation.navigate({ name: "PROFILE_STACK" });
-            }}
-          >
-            <Image
-              style={styles.profileIcon}
-              source={require("../../../assets/icon.png")}
+            <SearchIcon width={22} height={22} />
+            <TextInput style={styles.searchText}
+              placeholder="Search Shops, food and groceries..."
+              returnKeyType="done"
             />
-          </TouchableOpacity>
+          </View>
+          <VendorCard
+            onClick={() => {
+              navigation.navigate({ name: "FOOD_ITEM_LIST" });
+            }}
+            vendorName={"Sharma Fast Foods"}
+            vendorImage={require("../../../assets/radomphoto.jpg")}
+            vendorCuisine={"North Indian, Chinese"}
+            ratingText={"New"}
+          />
         </View>
-        <TouchableOpacity
-          style={styles.searchBar}
-          onPress={() => Alert.alert("Search Fragment")}
-        >
-          <SearchIcon width={24} height={40} />
-          <Text style={styles.searchText}>
-            Search Shops, food and groceries...
-          </Text>
-        </TouchableOpacity>
-        <VendorCard
-          onClick={() => {
-            navigation.navigate({ name: "FOOD_ITEM_LIST" });
-          }}
-          vendorName={"Sharma Fast Foods"}
-          vendorImage={require("../../../assets/radomphoto.jpg")}
-          vendorCuisine={"North Indian, Chinese"}
-          ratingText={"New"}
-        />
         <BottomNavigation />
       </SafeAreaView>
-    </KeyboardAvoidingView>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   parent: {
     flex: 1,
-    // backgroundColor: "#03B660",
+    backgroundColor: "white",
   },
   container: {
     flex: 1,
     marginTop: StatusBar.currentHeight,
     flexDirection: "column",
-  },
-  leftIcon: {
-    height: 25,
-    width: 20,
-    alignSelf: "center",
-    marginLeft: 8,
-    marginRight: 10,
+    backgroundColor: "white",
   },
   addressBar: {
     width: "100%",
-    height: 50,
-    paddingStart: 10,
-    paddingEnd: 10,
     // backgroundColor: "red",
     justifyContent: "space-between",
     flexDirection: "row",
-    alignSelf: "center",
+    alignItems: "center",
+    marginBottom: 10,
+    paddingRight: 5,
   },
   locationTextBar: {
     width: "auto",
@@ -118,49 +109,65 @@ const styles = StyleSheet.create({
     alignSelf: "center",
   },
   locationText: {
-    color: "black",
-    marginBottom: 5,
-    fontFamily: "fontBold",
+    color: "#3D3D3D",
+    fontFamily: "fontSemiBold",
+    fontSize: 17,
   },
-  dottedLine: { width: "100%" },
   TopBarLeft: {
-    width: "auto",
-    height: 40,
+    // width: "auto",
+    // height: 40,
     // backgroundColor: "red",
     backgroundColor: "transparent",
     justifyContent: "center",
     flexDirection: "row",
     alignSelf: "center",
   },
-  profileIcon: {
-    height: 35,
-    width: 35,
-    marginRight: 8,
-    alignSelf: "center",
-    borderRadius: 40,
+  profileIconView: {
+    // height: 35,
+    // width: 35,
+    // marginRight: 8,
+    // alignSelf: "center",
+    borderRadius: 100,
+    backgroundColor: "#f2f2f2",
+    justifyContent: "center",
+    padding: 6,
+  },
+  profileSVG: {
+    // paddingHorizontal: 15,
   },
   searchBar: {
-    height: 47,
-    width: 360,
+    width: "100%",
     alignSelf: "center",
     alignItems: "center",
-    paddingLeft: 8,
-    paddingRight: 8,
-    // justifyContent: "flex-start",
-    // backgroundColor: "#fff",
+    paddingHorizontal: 8,
+    paddingVertical: 10,
+    backgroundColor: "#fff",
     borderRadius: 10,
     flexDirection: "row",
-    borderWidth: 1,
-    borderColor: "grey",
+    borderWidth: 0.6,
+    borderColor: "#e6e6e6",
     marginBottom: 20,
+    shadowColor: "#3D3D3D",
+    shadowOffset: {
+      width: 0,
+      height: 1,
+    },
+    shadowOpacity: 0.14,
+    shadowRadius: 5,
+    elevation: 4,
   },
   searchText: {
-    color: "black",
-    marginBottom: 5,
-    fontFamily: "fontBold",
+    width: "100%",
+    color: "#3D3D3D",
+    fontFamily: "fontSemiBold",
     alignItems: "center",
     justifyContent: "center",
     marginLeft: 10,
-    opacity: 0.3,
+    fontSize: 17,
   },
+  vendorContainer: {
+    width: "100%",
+    paddingHorizontal: 10,
+    // backgroundColor: "red"
+  }
 });

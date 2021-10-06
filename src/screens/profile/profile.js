@@ -28,7 +28,7 @@ export default function Profile({ navigation }) {
     >
       <SafeAreaView style={styles.container}>
         <View style={styles.topContainer}>
-          <TouchableOpacity>
+          <TouchableOpacity onPress={() => navigation.goBack()}>
             <BackNavigationIcon width={24} height={24} />
           </TouchableOpacity>
         </View>

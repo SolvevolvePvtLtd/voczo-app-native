@@ -12,24 +12,29 @@ import StarIcon from "../../../assets/icons/star.svg";
 
 export default class VendorCard extends React.Component {
   render = () => (
-    <TouchableOpacity
+    <View
       style={styles.vendorCard}
-      onPress={this.props.onClick}
-      //   onPress={() => Alert.alert("Vendor Fragment")}
+    //   onPress={() => Alert.alert("Vendor Fragment")}
     >
-      <Image style={styles.vendorImage} source={this.props.vendorImage} />
-      <View style={styles.vendorDetails}>
-        <View style={styles.contentView}>
-          <Text style={styles.vendorName}>{this.props.vendorName}</Text>
-          <Text style={styles.vendorCuisine}>{this.props.vendorCuisine}</Text>
+      <TouchableOpacity style={{ width: "100%", }}
+        onPress={this.props.onClick}>
+        <View
+          style={styles.vendorContainer}>
+          <Image style={styles.vendorImage} source={this.props.vendorImage} />
+          <View style={styles.vendorDetails}>
+            <View style={styles.contentView}>
+              <Text style={styles.vendorName}>{this.props.vendorName}</Text>
+              <Text style={styles.vendorCuisine}>{this.props.vendorCuisine}</Text>
+            </View>
+            <View style={styles.vendorRatingView}>
+              {/* <Image style={styles.ratingimage} source={this.props.ratingimage} /> */}
+              <StarIcon style={styles.ratingimage} width={14} height={14} />
+              <Text style={styles.ratingText}>{this.props.ratingText}</Text>
+            </View>
+          </View>
         </View>
-        <View style={styles.vendorRatingView}>
-          {/* <Image style={styles.ratingimage} source={this.props.ratingimage} /> */}
-          <StarIcon style={styles.ratingimage} width={14} height={14} />
-          <Text style={styles.ratingText}>{this.props.ratingText}</Text>
-        </View>
-      </View>
-    </TouchableOpacity>
+      </TouchableOpacity>
+    </View>
   );
 }
 
@@ -37,18 +42,29 @@ export default class VendorCard extends React.Component {
 
 const styles = StyleSheet.create({
   vendorCard: {
-    width: 360,
-    alignSelf: "center",
-    alignItems: "center",
     backgroundColor: "white",
     borderRadius: 14,
     overflow: "hidden",
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 3 },
-    shadowOpacity: 0.5,
+    borderWidth: 1,
+    borderColor: "#e6e6e6",
+    shadowColor: "#3D3D3D",
+    shadowOffset: {
+      width: 0,
+      height: 1,
+    },
+    shadowOpacity: 0.14,
     shadowRadius: 5,
-    elevation: 5,
+    elevation: 4,
   },
+
+  vendorContainer: {
+    width: "100%",
+    // backgroundColor: "green",
+    alignSelf: "center",
+    alignItems: "center",
+    flexDirection: "column"
+  },
+
   vendorImage: {
     height: 108,
     width: "100%",

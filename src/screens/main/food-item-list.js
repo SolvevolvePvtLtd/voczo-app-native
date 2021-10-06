@@ -1,5 +1,5 @@
 import BottomSheet from '@gorhom/bottom-sheet';
-import { BottomSheetBackdrop } from '@gorhom/bottom-sheet';
+import { BottomSheetBackdrop, BottomSheetScrollView } from '@gorhom/bottom-sheet';
 import React, { useCallback, useMemo, useRef } from 'react';
 import {
   StyleSheet,
@@ -20,14 +20,17 @@ import VegIcon from "../../../assets/icons/VegetarianDiet.svg";
 import NonVegIcon from "../../../assets/icons/NonVegetarianDiet.svg";
 import SubstractIcon from "../../../assets/icons/minus.svg";
 import Addicon from "../../../assets/icons/plus.svg";
-import CartBar from "../../modules/cart-bar";
+import CartBar from "../../modules/ui/cart-bar";
 import SheetBackdrop from "../../modules/ui/sheet-backdrop";
+import CartComponent from '../../modules/ui/cart-component';
+import LocationIcon from "../../../assets/icons/location.svg";
+import AngleDownIcon from "../../../assets/icons/angleDown.svg";
 
 export default function FoodItemList({ navigation }) {
   const bottomSheetRef = useRef();
   const snapPoints = useMemo(() => ['75%'], []);
   const handleSheetChanges = useCallback((index) => {
-    console.log('handleSheetChanges', index);
+    // console.log('handleSheetChanges', index);
   }, []);
 
   var backdropComponent = (backdropProps) => (
@@ -40,19 +43,19 @@ export default function FoodItemList({ navigation }) {
 
 
   const openCartSheet = () => {
-    console.log("openCartSheet");
+    // console.log("openCartSheet");
     bottomSheetRef.current?.expand();
   }
 
 
   return (
-    <KeyboardAvoidingView
+    <View
       style={styles.groceriesParentView}
-      behavior={Platform.OS === "ios" ? "padding" : "height"}
+    // behavior={Platform.OS === "ios" ? "padding" : "height"}
     >
       <SafeAreaView style={styles.container}>
         <View style={styles.topContainer}>
-          <TouchableOpacity style={styles.BackNavigationContainer}>
+          <TouchableOpacity style={styles.BackNavigationContainer} onPress={() => navigation.goBack()}>
             <BackNavigationIcon width={24} height={24} />
           </TouchableOpacity>
           <View style={styles.IconContainer}>
@@ -75,6 +78,7 @@ export default function FoodItemList({ navigation }) {
             <Text style={styles.ratingText}>New</Text>
           </View>
         </View>
+        <View style={styles.broadDividerLine} />
         <View style={styles.itemListContainer}>
           <View style={styles.itemDetailsContainer}>
             <VegIcon style={styles.dietTypeImage} width={20} height={20} />
@@ -116,19 +120,36 @@ export default function FoodItemList({ navigation }) {
           enablePanDownToClose={true}
         // backdropComponent={backdropComponent}
         >
-          <View style={styles.contentContainer}>
-            <Text>Awesome 🎉</Text>
-          </View>
+          {/* <> */}
+          <TouchableOpacity
+            style={styles.TopBarParent}
+          >
+            <View style={styles.locationDetailsParent}>
+              <LocationIcon width={24} height={40} />
+              <Text style={styles.DeliveryAtText}>
+                Delivery at
+              </Text>
+              <Text style={styles.locationText} numberOfLines={1}>
+                Winners Apartment, Law Gate, Punjab Winners Apartment, Law Gate, Punjab
+              </Text>
+            </View>
+            <AngleDownIcon style={styles.locationSelect} width={24} height={40} />
+          </TouchableOpacity>
+          <View style={styles.dividerLine}></View>
+          <BottomSheetScrollView style={styles.scrollContentContainer}>
+            <CartComponent />
+          </BottomSheetScrollView>
+          <View style={styles.PlaceOrderParent} />
         </BottomSheet>
       </SafeAreaView>
-    </KeyboardAvoidingView>
+    </View>
   );
 }
 const styles = StyleSheet.create({
   groceriesParentView: {
     height: "100%",
     width: "100%",
-    // backgroundColor: "red",
+    backgroundColor: "white",
   },
   container: {
     flex: 1,
@@ -156,10 +177,12 @@ const styles = StyleSheet.create({
   shopDetailsContainer: {
     height: "auto",
     width: "100%",
-    paddingStart: 20,
-    paddingEnd: 20,
-    paddingTop: 8,
-    paddingBottom: 8,
+    // paddingStart: 20,
+    // paddingEnd: 20,
+    // paddingTop: 8,
+    // paddingBottom: 8,
+    paddingVertical: 8,
+    paddingHorizontal: 15,
     // backgroundColor: "red",
     flexDirection: "row",
     justifyContent: "space-between",
@@ -224,8 +247,9 @@ const styles = StyleSheet.create({
   itemListContainer: {
     height: "auto",
     width: "100%",
-    paddingStart: 20,
-    paddingEnd: 20,
+    // paddingStart: 20,
+    // paddingEnd: 20,
+    padding: 15,
     // backgroundColor: "#14B61B",
     flexDirection: "row",
   },
@@ -321,5 +345,57 @@ const styles = StyleSheet.create({
   contentContainer: {
     flex: 1,
     alignItems: 'center',
+  },
+  scrollContentContainer: {
+    backgroundColor: "white",
+  },
+  PlaceOrderParent: {
+    width: "100%",
+    height: "auto",
+    backgroundColor: "red",
+    position: "absolute",
+    bottom: 0,
+    paddingBottom: Platform.OS === "ios" ? 30 : 20
+    // justifyContent: "space-between",
+  },
+
+  TopBarParent: {
+    height: "auto",
+    // backgroundColor: "red",
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    marginHorizontal: 12,
+  },
+  locationDetailsParent: {
+    width: "85%",
+    flexDirection: "row",
+    alignItems: "center",
+    // backgroundColor: "pink",
+  },
+  DeliveryAtText: {
+    color: "#989898",
+    fontFamily: "fontRegular",
+    marginLeft: 4,
+    fontSize: 16,
+  },
+  locationText: {
+    color: "#3D3D3D",
+    fontFamily: "fontSemiBold",
+    fontSize: 16,
+    marginLeft: 4,
+    flexShrink: 1,
+  },
+  dividerLine: {
+    height: 1,
+    backgroundColor: "#f3f3f3",
+    // opacity: 0.07,
+    marginBottom: 15,
+  },
+  broadDividerLine: {
+    height: 6,
+    backgroundColor: "#f3f3f3",
+    // opacity: 0.07,
+    marginTop: 5,
   },
 });

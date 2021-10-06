@@ -6,7 +6,7 @@ import {
 } from "react-native";
 import BottomSheet from '@gorhom/bottom-sheet';
 import React, { useCallback, useMemo, useRef } from 'react';
-import CartIcon from "../../assets/icons/cart.svg";
+import CartIcon from "../../../assets/icons/cart.svg"
 
 export default function CartBar({ onCLick }) {
     var itemCount = 5

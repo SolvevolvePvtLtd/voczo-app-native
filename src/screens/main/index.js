@@ -28,7 +28,7 @@ export default function MainPage() {
 
   return (
     <View style={styles.groceriesParentView}>
-      <MainStack.Navigator tabBar={(props) => <BottomNavigation {...props} />}>
+      <MainStack.Navigator backBehavior="none" tabBar={(props) => <BottomNavigation {...props} />}>
         <MainStack.Screen
           name="FOOD"
           component={FoodList}

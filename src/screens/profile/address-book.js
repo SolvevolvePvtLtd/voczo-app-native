@@ -4,7 +4,6 @@ import {
   Text,
   View,
   TouchableOpacity,
-  Image,
   Platform,
   KeyboardAvoidingView,
   StatusBar,
@@ -18,15 +17,15 @@ import MenuIcon from "../../modules/ui/menu-icon"
 import MenuVertical from "../../../assets/icons/menuVertical.svg"
 
 
-export default class AddressBook extends React.Component {
-  render = () => (
+export default function AddressBook({ navigation }) {
+  return (
     <KeyboardAvoidingView
       style={styles.parent}
       behavior={Platform.OS === "ios" ? "padding" : "height"}
     >
       <SafeAreaView style={styles.container}>
         <View style={styles.topContainer}>
-          <TouchableOpacity>
+          <TouchableOpacity onPress={() => navigation.goBack()}>
             <BackNavigationIcon width={22} height={22} />
           </TouchableOpacity>
         </View>
@@ -130,7 +129,7 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     alignItems: "center",
     flexDirection: "column",
-    backgroundColor: "red",
+    // backgroundColor: "red",
   },
   detailsAddressContainer: {
     width: "70%",

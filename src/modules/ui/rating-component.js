@@ -11,7 +11,7 @@ export default function RatingComponent({ Icon, iconDimension, backgroundColor, 
             ...styles.ratingComponent,
             backgroundColor: backgroundColor || "#ffff"
         }}>
-            <Icon width={iconDimension || 13.5} height={iconDimension || 13.5} />
+            <Icon style={styles.ratingimage} width={iconDimension || 12} height={iconDimension || 12} />
             <Text style={styles.ratingNumberText}>{text}</Text>
         </View>
 
@@ -20,13 +20,14 @@ export default function RatingComponent({ Icon, iconDimension, backgroundColor, 
 
 const styles = StyleSheet.create({
     ratingComponent: {
-        width: 34,
-        height: 22,
+        // width: 34,
+        // height: 22,
         // backgroundColor: "rgba(20,182,27,0.1)",
         alignItems: "center",
         borderRadius: 6,
         flexDirection: "row-reverse",
-        padding: 6,
+        paddingHorizontal: 5,
+        paddingVertical: 1,
         borderWidth: 1,
         borderColor: "#d9d9d9",
         marginLeft: 2,
@@ -39,7 +40,7 @@ const styles = StyleSheet.create({
     ratingNumberText: {
         alignSelf: "center",
         fontFamily: "fontSemiBold",
-        fontSize: 17,
+        fontSize: 15,
         // marginRight: 1,
         color: "#bfbfbf",
     },
