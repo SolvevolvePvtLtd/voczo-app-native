@@ -25,10 +25,11 @@ import SheetBackdrop from "../../modules/ui/sheet-backdrop";
 import CartComponent from '../../modules/ui/cart-component';
 import LocationIcon from "../../../assets/icons/location.svg";
 import AngleDownIcon from "../../../assets/icons/angleDown.svg";
+import PlaceOrder from '../../modules/ui/place-order';
 
 export default function FoodItemList({ navigation }) {
   const bottomSheetRef = useRef();
-  const snapPoints = useMemo(() => ['75%'], []);
+  const snapPoints = useMemo(() => ['80%'], []);
   const handleSheetChanges = useCallback((index) => {
     // console.log('handleSheetChanges', index);
   }, []);
@@ -139,7 +140,9 @@ export default function FoodItemList({ navigation }) {
           <BottomSheetScrollView style={styles.scrollContentContainer}>
             <CartComponent />
           </BottomSheetScrollView>
-          <View style={styles.PlaceOrderParent} />
+          <View style={styles.PlaceOrderParent} >
+            <PlaceOrder />
+          </View>
         </BottomSheet>
       </SafeAreaView>
     </View>
@@ -351,12 +354,15 @@ const styles = StyleSheet.create({
   },
   PlaceOrderParent: {
     width: "100%",
-    height: "auto",
-    backgroundColor: "red",
+    // backgroundColor: "red",
     position: "absolute",
     bottom: 0,
-    paddingBottom: Platform.OS === "ios" ? 30 : 20
+    paddingBottom: Platform.OS === "ios" ? 30 : 20,
+    paddingTop: 18,
+    borderTopWidth: 1,
+    borderTopColor: "#f3f3f3",
     // justifyContent: "space-between",
+    paddingHorizontal: 10,
   },
 
   TopBarParent: {

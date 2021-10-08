@@ -2,8 +2,6 @@ import React from "react";
 import {
     StyleSheet,
     View,
-    Text,
-    TouchableOpacity,
 } from "react-native";
 import CartItem from "./cart-item";
 import AddInstructionIcon from "../../../assets/icons/instructionEdit.svg";

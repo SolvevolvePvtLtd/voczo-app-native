@@ -1,5 +1,6 @@
 {
   "expo": {
+    "owner": "solvevolve",
     "name": "Voczo",
     "slug": "Voczo",
     "version": "1.0.0",
@@ -20,9 +21,9 @@
       "config": "metro.config.js",
       "sourceExts": [
         "expo.ts",
-		    "expo.tsx",
-		    "expo.js",
-		    "expo.jsx",
+        "expo.tsx",
+        "expo.js",
+        "expo.jsx",
         "ts",
         "tsx",
         "js",
@@ -39,7 +40,8 @@
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#FFFFFF"
-      }
+      },
+      "package": "com.solvevolve.voczo"
     },
     "web": {
       "favicon": "./assets/favicon.png"
