@@ -5,8 +5,11 @@ import { StyleSheet, View } from "react-native";
 import { createStackNavigator } from "@react-navigation/stack";
 import Profile from "./profile";
 import AddressBook from "./address-book";
+import AboutPage from "./about-page";
+import OpenUrl from "../others/open-url";
 
 const ProfileStack = createStackNavigator();
+
 
 export default function MainPage() {
   return (
@@ -20,6 +23,16 @@ export default function MainPage() {
         <ProfileStack.Screen
           name="ADDRESS_BOOK"
           component={AddressBook}
+          options={{ headerShown: false }}
+        />
+        <ProfileStack.Screen
+          name="ABOUT_PAGE"
+          component={AboutPage}
+          options={{ headerShown: false }}
+        />
+        <ProfileStack.Screen
+          name="WEBVIEW"
+          component={OpenUrl}
           options={{ headerShown: false }}
         />
       </ProfileStack.Navigator>

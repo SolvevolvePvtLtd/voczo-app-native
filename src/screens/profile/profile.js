@@ -46,7 +46,6 @@ export default function Profile({ navigation }) {
           <View style={styles.UserProfileImage}>
             <TouchableOpacity
               onPress={() => {
-                console.log("PROFILE TOUCH");
                 // navigation.navigate({ name: "PROFILE" });
               }}
             >
@@ -88,7 +87,11 @@ export default function Profile({ navigation }) {
             </View>
             <Text style={styles.profileContentText}>Support</Text>
           </TouchableOpacity>
-          <TouchableOpacity style={styles.profileContentParent}>
+          <TouchableOpacity
+            style={styles.profileContentParent}
+            onPress={() => {
+              navigation.navigate({ name: "ABOUT_PAGE" });
+            }}>
             <View style={styles.profileContentContainer}>
               <AboutIcon width={22} height={22} />
             </View>
@@ -133,12 +136,10 @@ const styles = StyleSheet.create({
     // backgroundColor: "yellow",
     flexDirection: "row",
     alignItems: "center",
-    justifyContent: "space-between",
   },
   UserDetailsParent: {
     height: 100,
     width: "100%",
-    // backgroundColor: "red",
     justifyContent: "space-between",
     flexDirection: "row",
     paddingStart: 20,

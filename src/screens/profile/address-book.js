@@ -10,6 +10,7 @@ import {
   SafeAreaView,
 } from "react-native";
 
+
 import BackNavigationIcon from "../../../assets/icons/BackNavigationIcon.svg";
 import AddIconColored from "../../../assets/icons/plusColored.svg";
 import LocationIcon from "../../../assets/icons/location.svg";
@@ -26,12 +27,13 @@ export default function AddressBook({ navigation }) {
       <SafeAreaView style={styles.container}>
         <View style={styles.topContainer}>
           <TouchableOpacity onPress={() => navigation.goBack()}>
-            <BackNavigationIcon width={22} height={22} />
+            <BackNavigationIcon width={24} height={24} />
           </TouchableOpacity>
+          <Text style={styles.MyAddress} numberOfLines={1}>
+            My Addresses
+          </Text>
         </View>
-        <Text style={styles.MyAddress} numberOfLines={1}>
-          My Addresses
-        </Text>
+        <View style={styles.dividerLine}></View>
         <TouchableOpacity style={styles.addNewAddressContainer}>
           <AddIconColored width={17} height={17} />
           <Text style={styles.addNewAddressText} numberOfLines={1}>
@@ -39,26 +41,82 @@ export default function AddressBook({ navigation }) {
           </Text>
         </TouchableOpacity>
         <View style={styles.dividerLine}></View>
-        <View style={styles.existingAddressContainer}>
-
-          <View style={styles.imageAddressContainer}>
-            <MenuIcon Icon={LocationIcon} />
+        <View style={styles.contentContainer}>
+          <View style={styles.existingAddressContainer}>
+            <View style={styles.imageAddressContainer}>
+              <MenuIcon Icon={LocationIcon} />
+            </View>
+            <View style={styles.detailsAddressContainer}>
+              <Text style={styles.detailsAddressName} numberOfLines={1}>
+                Miraz Home
+              </Text>
+              <Text style={styles.detailsAddress} numberOfLines={2}>
+                Winners Appartment, Law Gate, LPU, Near Addiction Villa
+              </Text>
+            </View>
+            <View style={styles.menuIconParent}>
+              <TouchableOpacity style={styles.menuIconVerticalContainer}>
+                <MenuVertical style={styles.menuIconVertical} width={17} height={17} />
+              </TouchableOpacity>
+            </View>
           </View>
-          <View style={styles.detailsAddressContainer}>
-            <Text style={styles.detailsAddressName} numberOfLines={1}>
-              Miraz Home
-            </Text>
-            <Text style={styles.detailsAddress} numberOfLines={2}>
-              Winners Appartment, Law Gate, LPU, Near Addiction Villa
-            </Text>
+          <View style={styles.dividerLine}></View>
+          <View style={styles.existingAddressContainer}>
+            <View style={styles.imageAddressContainer}>
+              <MenuIcon Icon={LocationIcon} />
+            </View>
+            <View style={styles.detailsAddressContainer}>
+              <Text style={styles.detailsAddressName} numberOfLines={1}>
+                Miraz Home
+              </Text>
+              <Text style={styles.detailsAddress} numberOfLines={2}>
+                Winners Appartment, Law Gate, LPU, Near Addiction Villa
+              </Text>
+            </View>
+            <View style={styles.menuIconParent}>
+              <TouchableOpacity style={styles.menuIconVerticalContainer}>
+                <MenuVertical style={styles.menuIconVertical} width={17} height={17} />
+              </TouchableOpacity>
+            </View>
           </View>
-          <View style={styles.menuIconParent}>
-            <TouchableOpacity style={styles.menuIconVerticalContainer}>
-              <MenuVertical style={styles.menuIconVertical} width={17} height={17} />
-            </TouchableOpacity>
+          <View style={styles.dividerLine}></View><View style={styles.existingAddressContainer}>
+            <View style={styles.imageAddressContainer}>
+              <MenuIcon Icon={LocationIcon} />
+            </View>
+            <View style={styles.detailsAddressContainer}>
+              <Text style={styles.detailsAddressName} numberOfLines={1}>
+                Miraz Home
+              </Text>
+              <Text style={styles.detailsAddress} numberOfLines={2}>
+                Winners Appartment, Law Gate, LPU, Near Addiction Villa
+              </Text>
+            </View>
+            <View style={styles.menuIconParent}>
+              <TouchableOpacity style={styles.menuIconVerticalContainer}>
+                <MenuVertical style={styles.menuIconVertical} width={17} height={17} />
+              </TouchableOpacity>
+            </View>
           </View>
+          <View style={styles.dividerLine}></View><View style={styles.existingAddressContainer}>
+            <View style={styles.imageAddressContainer}>
+              <MenuIcon Icon={LocationIcon} />
+            </View>
+            <View style={styles.detailsAddressContainer}>
+              <Text style={styles.detailsAddressName} numberOfLines={1}>
+                Miraz Home
+              </Text>
+              <Text style={styles.detailsAddress} numberOfLines={2}>
+                Winners Appartment, Law Gate, LPU, Near Addiction Villa
+              </Text>
+            </View>
+            <View style={styles.menuIconParent}>
+              <TouchableOpacity style={styles.menuIconVerticalContainer}>
+                <MenuVertical style={styles.menuIconVertical} width={17} height={17} />
+              </TouchableOpacity>
+            </View>
+          </View>
+          <View style={styles.dividerLine}></View>
         </View>
-        <View style={styles.dividerLine}></View>
       </SafeAreaView>
     </KeyboardAvoidingView>
   );
@@ -73,67 +131,77 @@ const styles = StyleSheet.create({
     flex: 1,
     marginTop: StatusBar.currentHeight,
     flexDirection: "column",
+  },
+  contentContainer: {
+    flex: 1,
+    flexDirection: "column",
     // backgroundColor: "#03B660",
     paddingStart: 20,
     paddingEnd: 20,
   },
-  addressBookParentView: {
-    height: "100%",
-    width: "100%",
-    // backgroundColor: "green",
-  },
   topContainer: {
-    width: "100%",
+    // width: "100%",
     height: 50,
     flexDirection: "row",
     alignItems: "center",
+    marginBottom: 5,
+    // backgroundColor: "green",
+    paddingStart: 20,
+    paddingEnd: 20,
   },
   MyAddress: {
-    // color: "#3D3D3D",
     color: "#000",
-    alignSelf: "flex-start",
-    fontFamily: "fontSemiBold",
-    fontSize: 23,
-    // letterSpacing: 1,
-    paddingTop: 5,
+    // alignSelf: "flex-start",
+    fontFamily: "fontBold",
+    fontSize: 22,
+    marginLeft: 15,
+    alignSelf: "center",
   },
   addNewAddressContainer: {
-    height: 50,
+    // width: "100%",
     flexDirection: "row",
     alignItems: "center",
+    paddingVertical: 15,
+    // backgroundColor: "green",
+    paddingStart: 20,
+    paddingEnd: 20,
   },
   addNewAddressText: {
     color: "#000",
     alignSelf: "center",
     fontFamily: "fontSemiBold",
-    fontSize: 15,
+    fontSize: 18,
     paddingLeft: 8,
     letterSpacing: 0.5,
   },
   dividerLine: {
     height: 1.5,
-    width: "100%",
+    // width: "100%",
     backgroundColor: "#3D3D3D",
     opacity: 0.07,
   },
   existingAddressContainer: {
-    width: "100%",
+    // width: "100%",
     flexDirection: "row",
-    paddingVertical: 10,
+    paddingVertical: 20,
     alignItems: "center",
-    marginVertical: 10,
-
+    // marginVertical: 10,
+    // backgroundColor: "green",
   },
   imageAddressContainer: {
-    width: "20%",
+    // width: "20%",
     justifyContent: "center",
     alignItems: "center",
     flexDirection: "column",
     // backgroundColor: "red",
+    marginRight: 15,
   },
   detailsAddressContainer: {
-    width: "70%",
+    // width: "70%",
     justifyContent: "flex-start",
+    flexShrink: 1,
+    // backgroundColor: "pink",
+    paddingEnd: 10,
   },
   detailsAddressName: {
     color: "#000",
@@ -151,7 +219,9 @@ const styles = StyleSheet.create({
     flexDirection: "row",
   },
   menuIconVerticalContainer: {
-    padding: 5,
+    padding: 10,
+    // backgroundColor: "red",
+
   },
 });
 
