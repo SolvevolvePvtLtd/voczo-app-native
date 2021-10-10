@@ -1,0 +1,26 @@
+[
+  {
+    "name": "Punjabi Junction",
+    "coverImage": "",
+    "rating": "New",
+    "cuisine": ["North Indian", "Chinese"]
+  },
+  {
+    "name": "ASG Foods",
+    "coverImage": "",
+    "rating": "New",
+    "cuisine": ["North Indian", "Chinese"]
+  },
+  {
+    "name": "Pizza Virus",
+    "coverImage": "",
+    "rating": "New",
+    "cuisine": ["North Indian", "Chinese"]
+  },
+  {
+    "name": "Hangouts",
+    "coverImage": "",
+    "rating": "New",
+    "cuisine": ["North Indian", "Chinese"]
+  }
+]
