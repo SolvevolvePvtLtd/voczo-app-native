@@ -1,5 +1,5 @@
 import React from "react";
-import shopList from "../../data/shop-list.json";
+import shopList from "../../../data/shop-list.json";
 import {
   StyleSheet,
   View,
@@ -7,8 +7,8 @@ import {
   StatusBar,
   ScrollView,
 } from "react-native";
-import VendorCard from "../../modules/ui/vendorCard";
-import BottomNavigation from "../../modules/ui/bottom-navigation";
+import VendorCard from "../../components/main/vendor-card";
+import BottomNavigation from "../../components/common/bottom-navigation";
 import AddressSearch from "../../components/main/address-search";
 
 export default function FoodList({ navigation }) {

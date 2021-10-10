@@ -14,7 +14,7 @@ import {
 import BackNavigationIcon from "../../../assets/icons/BackNavigationIcon.svg";
 import AddIconColored from "../../../assets/icons/plusColored.svg";
 import LocationIcon from "../../../assets/icons/location.svg";
-import MenuIcon from "../../modules/ui/menu-icon"
+import MenuIcon from "../../components/common/menu-icon"
 import MenuVertical from "../../../assets/icons/menuVertical.svg"
 
 

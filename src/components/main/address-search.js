@@ -29,10 +29,7 @@ export default function AddressSearch({ navigation }) {
           </View>
         </TouchableOpacity>
         <TouchableOpacity
-          onPress={() => {
-            console.log("PROFILE TOUCH");
-            navigation.navigate({ name: "PROFILE_STACK" });
-          }}
+          onPress={() => navigation.navigate({ name: "PROFILE_STACK" })}
         >
           <View style={styles.profileContainer}>
             <ProfileDefaultIcon

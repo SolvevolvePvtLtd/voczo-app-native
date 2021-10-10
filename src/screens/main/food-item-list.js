@@ -9,7 +9,6 @@ import {
   Image,
   Platform,
   StatusBar,
-  KeyboardAvoidingView,
   SafeAreaView,
 } from "react-native";
 import BackNavigationIcon from "../../../assets/icons/BackNavigationIcon.svg";
@@ -17,15 +16,14 @@ import HeartIcon from "../../../assets/icons/HeartIcon.svg";
 import SearchIcon from "../../../assets/icons/search.svg";
 import StarIcon from "../../../assets/icons/star.svg";
 import VegIcon from "../../../assets/icons/VegetarianDiet.svg";
-import NonVegIcon from "../../../assets/icons/NonVegetarianDiet.svg";
 import SubstractIcon from "../../../assets/icons/minus.svg";
 import Addicon from "../../../assets/icons/plus.svg";
-import CartBar from "../../modules/ui/cart-bar";
-import SheetBackdrop from "../../modules/ui/sheet-backdrop";
-import CartComponent from '../../modules/ui/cart-component';
+import CartBar from "../../components/cart/cart-bar";
+import SheetBackdrop from "../../components/common/sheet-backdrop";
+import CartComponent from '../../components/cart/cart-component';
 import LocationIcon from "../../../assets/icons/location.svg";
 import AngleDownIcon from "../../../assets/icons/angleDown.svg";
-import PlaceOrder from '../../modules/ui/place-order';
+import PlaceOrder from '../../components/cart/place-order';
 
 export default function FoodItemList({ navigation }) {
   const bottomSheetRef = useRef();

@@ -13,7 +13,7 @@ import {
 
 import StarDefaultIcon from "../../../assets/icons/starDefault.svg";
 import WriteReview from "../../../assets/icons/edit.svg";
-import RatingComponent from "../../modules/ui/rating-component";
+import RatingComponent from "../../components/main/rating-component";
 
 
 export default class OrdersList extends React.Component {

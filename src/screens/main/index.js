@@ -1,15 +1,10 @@
 import React from "react";
-import BottomNavigation from "../../modules/ui/bottom-navigation";
+import BottomNavigation from "../../components/common/bottom-navigation";
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import {
   StyleSheet,
-  Text,
   View,
-  TouchableOpacity,
-  Image,
-  Platform,
 } from "react-native";
-import { createStackNavigator } from "@react-navigation/stack";
 import FoodList from "./food-list";
 import GroceriesList from "./groceries-list";
 import OrdersList from "./orders-list";
@@ -20,11 +15,6 @@ const MainStack = createBottomTabNavigator();
 
 export default function MainPage() {
   const pages = ["FoodList", "GroceriesList", "OrdersList"];
-
-  function onTabNavigation(tab) {
-    console.log(tab);
-    RootNavigation.navigate(pages[tab]);
-  }
 
   return (
     <View style={styles.groceriesParentView}>

@@ -2,11 +2,10 @@ import React from "react";
 import { NavigationContainer } from "@react-navigation/native";
 import { createStackNavigator } from "@react-navigation/stack";
 import { View } from "react-native";
-import fontLoader from "./src/modules/ui/font-loader";
+import fontLoader from "./src/components/common/font-loader";
 import MainPage from "./src/screens/main";
 import { navigationRef } from "./src/navigation/root-navigator";
 import Profile from "./src/screens/profile";
-import Login from "./src/screens/auth/login/login";
 import { FoodItemList } from "./src/screens/main";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 

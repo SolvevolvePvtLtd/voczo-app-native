@@ -8,8 +8,8 @@ import {
   TouchableOpacity,
   KeyboardAvoidingView,
 } from "react-native";
-import DlButton from "../../../modules/ui/button";
-import CountryTextInput from "../../../modules/ui/countryTextInput";
+import VzButton from "../../components/common/vz-button";
+import CountryTextInput from "../../../src/components/common/country-text-input";
 
 export default function Login({ navigation }) {
   return (
@@ -25,13 +25,12 @@ export default function Login({ navigation }) {
             placeholder="Phone Number"
             onChangeText={(text) => console.log("Changed:", text)}
           />
-          <DlButton
+          <VzButton
             text="Send OTP"
             onClick={() => {
-              console.log("DlButton click");
-              navigation.navigate("MainPage");
+              console.log("VzButton click");
             }}
-          ></DlButton>
+          ></VzButton>
 
           <View style={styles.divider} />
 

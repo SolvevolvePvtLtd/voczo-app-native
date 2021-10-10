@@ -2,7 +2,7 @@ import React from "react";
 import PropTypes from "prop-types";
 import { StyleSheet, Text, TouchableOpacity } from "react-native";
 
-export default class DlButton extends React.Component {
+export default class VzButton extends React.Component {
   render = () => (
     <TouchableOpacity style={styles.button} onPress={this.props.onClick}>
       <Text style={styles.buttonText}>{this.props.text}</Text>
@@ -10,7 +10,7 @@ export default class DlButton extends React.Component {
   );
 }
 
-DlButton.propTypes = {
+VzButton.propTypes = {
   text: PropTypes.string.isRequired,
   onClick: PropTypes.func,
 };

@@ -1,6 +1,4 @@
 import React from "react";
-import BottomNavigation from "../../modules/ui/bottom-navigation";
-import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import { StyleSheet, View } from "react-native";
 import { createStackNavigator } from "@react-navigation/stack";
 import Profile from "./profile";
