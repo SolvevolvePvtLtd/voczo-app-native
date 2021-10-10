@@ -15,24 +15,24 @@ export default function FoodList({ navigation }) {
   return (
     <View style={styles.parent}>
       <SafeAreaView style={styles.safeArea}>
-          <AddressSearch/>
-          <ScrollView style={styles.scrollView}>
-            {shopList.map((shop, index) => {
-              return (
-                <VendorCard
+        <AddressSearch navigation={navigation} />
+        <ScrollView style={styles.scrollView}>
+          {shopList.map((shop, index) => {
+            return (
+              <VendorCard
                 key={index}
-                  onClick={() => {
-                    navigation.navigate({ name: "FOOD_ITEM_LIST" });
-                  }}
-                  vendorName={shop.name}
-                  vendorImage={require("../../../assets/radomphoto.jpg")}
-                  vendorCuisine={shop.cuisine.toString().replace(",", ", ")}
-                  ratingText={shop.rating.toString()}
-                />
-              );
-            })}
-            <View style={styles.listEnding}></View>
-          </ScrollView>
+                onClick={() => {
+                  navigation.navigate({ name: "FOOD_ITEM_LIST" });
+                }}
+                vendorName={shop.name}
+                vendorImage={require("../../../assets/radomphoto.jpg")}
+                vendorCuisine={shop.cuisine.toString().replace(",", ", ")}
+                ratingText={shop.rating.toString()}
+              />
+            );
+          })}
+          <View style={styles.listEnding}></View>
+        </ScrollView>
         <BottomNavigation />
       </SafeAreaView>
     </View>

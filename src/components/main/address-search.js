@@ -13,7 +13,7 @@ import {
 } from "react-native";
 import ProfileDefaultIcon from "../../../assets/icons/userProfile.svg";
 
-export default function AddressSearch() {
+export default function AddressSearch({ navigation }) {
   return (
     <View style={styles.container}>
       <View style={styles.addressBar}>
