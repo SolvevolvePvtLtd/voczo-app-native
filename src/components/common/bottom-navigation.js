@@ -47,18 +47,18 @@ export default function BottomNavigation({ state, descriptor, navigation }) {
           easing: Easing.elastic(1),
         }).start();
         break;
+      // case 1:
+      //   Animated.timing(shiftViewMargin, {
+      //     toValue: screenWidth / 3,
+      //     duration: 300,
+      //     useNativeDriver: false,
+      //     easing: Easing.elastic(1),
+      //   }).start();
+      //   break;
+
       case 1:
         Animated.timing(shiftViewMargin, {
-          toValue: screenWidth / 3,
-          duration: 300,
-          useNativeDriver: false,
-          easing: Easing.elastic(1),
-        }).start();
-        break;
-
-      case 2:
-        Animated.timing(shiftViewMargin, {
-          toValue: (screenWidth / 3) * 2,
+          toValue: screenWidth / 2,
           duration: 300,
           useNativeDriver: false,
           easing: Easing.elastic(1),
@@ -76,8 +76,7 @@ export default function BottomNavigation({ state, descriptor, navigation }) {
         Platform.OS === "ios"
           ? styles.bottomNavigationParentIos
           : styles.bottomNavigationParent
-      }
-    >
+      }>
       <View style={styles.shiftBarContainer}>
         <Animated.View
           style={[
@@ -85,16 +84,14 @@ export default function BottomNavigation({ state, descriptor, navigation }) {
             {
               marginLeft: shiftViewMargin,
             },
-          ]}
-        >
+          ]}>
           <View style={styles.shiftView} />
         </Animated.View>
       </View>
       <View style={styles.tabContainer}>
         <TouchableOpacity
           style={styles.tabItemParent}
-          onPress={() => changePage(0)}
-        >
+          onPress={() => changePage(0)}>
           {/* <View style={styles.focusVisibleBar} /> */}
           {currentPage === 0 ? (
             <FoodColoredIcon style={styles.tabImage} width={22} height={22} />
@@ -104,15 +101,13 @@ export default function BottomNavigation({ state, descriptor, navigation }) {
           <Text
             style={
               currentPage === 0 ? styles.tabSelectedText : styles.tabDefaultText
-            }
-          >
+            }>
             FOOD
           </Text>
         </TouchableOpacity>
-        <TouchableOpacity
+        {/* <TouchableOpacity
           style={styles.tabItemParent}
-          onPress={() => changePage(1)}
-        >
+          onPress={() => changePage(1)}>
           {currentPage === 1 ? (
             <GroceriesColoredIcon
               style={styles.tabImage}
@@ -125,25 +120,22 @@ export default function BottomNavigation({ state, descriptor, navigation }) {
           <Text
             style={
               currentPage === 1 ? styles.tabSelectedText : styles.tabDefaultText
-            }
-          >
+            }>
             GROCERIES
           </Text>
-        </TouchableOpacity>
+        </TouchableOpacity> */}
         <TouchableOpacity
           style={styles.tabItemParent}
-          onPress={() => changePage(2)}
-        >
-          {currentPage === 2 ? (
+          onPress={() => changePage(1)}>
+          {currentPage === 1 ? (
             <OrdersColoredIcon style={styles.tabImage} width={22} height={22} />
           ) : (
             <OrdersIcon style={styles.tabImage} width={22} height={22} />
           )}
           <Text
             style={
-              currentPage === 2 ? styles.tabSelectedText : styles.tabDefaultText
-            }
-          >
+              currentPage === 1 ? styles.tabSelectedText : styles.tabDefaultText
+            }>
             ORDERS
           </Text>
         </TouchableOpacity>
@@ -183,11 +175,8 @@ const styles = StyleSheet.create({
     elevation: 10,
   },
   tabItemParent: {
-    // marginTop: 4,
     height: "100%",
     flex: 1,
-    // paddingRight: 10,
-    marginRight: 1,
     justifyContent: "center",
     alignItems: "center",
     // backgroundColor: "green",
@@ -218,11 +207,6 @@ const styles = StyleSheet.create({
     borderBottomEndRadius: 10,
     borderBottomStartRadius: 10,
   },
-  focusHiddendBar: {
-    // height: "auto",
-    // width: "auto",
-    // backgroundColor: "transparent",
-  },
   tabContainer: {
     width: "100%",
     height: "auto",
@@ -235,7 +219,8 @@ const styles = StyleSheet.create({
     // backgroundColor: "orange",
   },
   shiftBar: {
-    width: "33.33%",
+    // width: "33.33%",
+    width: "50%",
     height: 5,
     // backgroundColor: "brown",
     overflow: "hidden",
@@ -243,7 +228,7 @@ const styles = StyleSheet.create({
   shiftView: {
     alignSelf: "center",
     height: 6,
-    width: "55%",
+    width: "85%",
     backgroundColor: "#03B660",
     marginBottom: 4,
     marginTop: -3,

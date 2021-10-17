@@ -3,7 +3,7 @@ import React from "react";
 import CartIcon from "../../../assets/icons/cart.svg";
 
 export default function CartBar({ onCLick }) {
-  var itemCount = 5;
+  var itemCount = 3;
 
   return (
     <View style={styles.CartParent}>
@@ -31,8 +31,6 @@ const styles = StyleSheet.create({
     justifyContent: "space-between",
   },
   CartParentTouchable: {
-    height: "100%",
-    width: "100%",
     // backgroundColor: "red",
     flexDirection: "row",
     justifyContent: "space-between",

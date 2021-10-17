@@ -1,6 +1,9 @@
-import BottomSheet from '@gorhom/bottom-sheet';
-import { BottomSheetBackdrop, BottomSheetScrollView } from '@gorhom/bottom-sheet';
-import React, { useCallback, useMemo, useRef } from 'react';
+import BottomSheet from "@gorhom/bottom-sheet";
+import {
+  BottomSheetBackdrop,
+  BottomSheetScrollView,
+} from "@gorhom/bottom-sheet";
+import React, { useCallback, useMemo, useRef, useState } from "react";
 import {
   StyleSheet,
   Text,
@@ -10,7 +13,10 @@ import {
   Platform,
   StatusBar,
   SafeAreaView,
+  KeyboardAvoidingView,
 } from "react-native";
+import Collapsible from "react-native-collapsible";
+
 import BackNavigationIcon from "../../../assets/icons/BackNavigationIcon.svg";
 import HeartIcon from "../../../assets/icons/HeartIcon.svg";
 import SearchIcon from "../../../assets/icons/search.svg";
@@ -20,41 +26,54 @@ import SubstractIcon from "../../../assets/icons/minus.svg";
 import Addicon from "../../../assets/icons/plus.svg";
 import CartBar from "../../components/cart/cart-bar";
 import SheetBackdrop from "../../components/common/sheet-backdrop";
-import CartComponent from '../../components/cart/cart-component';
+import CartComponent from "../../components/cart/cart-component";
 import LocationIcon from "../../../assets/icons/location.svg";
 import AngleDownIcon from "../../../assets/icons/angleDown.svg";
-import PlaceOrder from '../../components/cart/place-order';
+import PlaceOrder from "../../components/cart/place-order";
 
 export default function FoodItemList({ navigation }) {
   const bottomSheetRef = useRef();
-  const snapPoints = useMemo(() => ['80%'], []);
+  const [collapsed, setCollapsed] = useState(true);
+  const snapPoints = useMemo(() => ["80%"], []);
   const handleSheetChanges = useCallback((index) => {
     // console.log('handleSheetChanges', index);
   }, []);
 
-  var backdropComponent = (backdropProps) => (
-    <BottomSheetBackdrop {...backdropProps} enableTouchThrough={true} />
-  )
+  // var backdropComponent = (backdropProps) => (
+  //   <BottomSheetBackdrop {...backdropProps} enableTouchThrough={true} />
+  // )
 
-  backdropComponent = (backdropProps) => (
-    <SheetBackdrop {...backdropProps} enableTouchThrough={true} />
-  )
-
+  // backdropComponent = (backdropProps) => (
+  //   <SheetBackdrop {...backdropProps} enableTouchThrough={true} />
+  // )
 
   const openCartSheet = () => {
     // console.log("openCartSheet");
     bottomSheetRef.current?.expand();
-  }
+  };
 
+  const renderBackdrop = useCallback(
+    (props) => (
+      <BottomSheetBackdrop
+        {...props}
+        disappearsOnIndex={-1}
+        appearsOnIndex={0}
+        enableTouchThrough={true}
+      />
+    ),
+    []
+  );
+  const collapseFunction = () => setCollapsed(!collapsed);
 
   return (
-    <View
+    <KeyboardAvoidingView
       style={styles.groceriesParentView}
-    // behavior={Platform.OS === "ios" ? "padding" : "height"}
-    >
+      behavior={Platform.OS === "ios" ? "padding" : null}>
       <SafeAreaView style={styles.container}>
         <View style={styles.topContainer}>
-          <TouchableOpacity style={styles.BackNavigationContainer} onPress={() => navigation.goBack()}>
+          <TouchableOpacity
+            style={styles.BackNavigationContainer}
+            onPress={() => navigation.goBack()}>
             <BackNavigationIcon width={24} height={24} />
           </TouchableOpacity>
           <View style={styles.IconContainer}>
@@ -117,33 +136,64 @@ export default function FoodItemList({ navigation }) {
           snapPoints={snapPoints}
           onChange={handleSheetChanges}
           enablePanDownToClose={true}
-        // backdropComponent={backdropComponent}
+          // backdropComponent={renderBackdrop}
         >
           {/* <> */}
           <TouchableOpacity
             style={styles.TopBarParent}
-          >
+            onPress={() => collapseFunction()}>
             <View style={styles.locationDetailsParent}>
               <LocationIcon width={24} height={40} />
-              <Text style={styles.DeliveryAtText}>
-                Delivery at
-              </Text>
+              <Text style={styles.DeliveryAtText}>Delivery at</Text>
               <Text style={styles.locationText} numberOfLines={1}>
-                Winners Apartment, Law Gate, Punjab Winners Apartment, Law Gate, Punjab
+                Winners Apartment, Law Gate, Punjab Winners Apartment, Law Gate,
+                Punjab
               </Text>
             </View>
-            <AngleDownIcon style={styles.locationSelect} width={24} height={40} />
+            <AngleDownIcon
+              style={styles.locationSelect}
+              width={24}
+              height={40}
+            />
           </TouchableOpacity>
-          <View style={styles.dividerLine}></View>
-          <BottomSheetScrollView style={styles.scrollContentContainer}>
-            <CartComponent />
-          </BottomSheetScrollView>
-          <View style={styles.PlaceOrderParent} >
-            <PlaceOrder />
+          <View
+            style={{
+              position: "relative",
+              backgroundColor: "red",
+              flex: 1,
+            }}>
+            <Collapsible
+              collapsed={collapsed}
+              style={{
+                backgroundColor: "pink",
+              }}>
+              <View
+                style={{
+                  height: 300,
+                  width: "100%",
+                  backgroundColor: "brown",
+                }}></View>
+            </Collapsible>
+            <View
+              style={{
+                // position: "absolute",
+                // zIndex: 5,
+                // top: 0,
+                // bottom: 0,
+                flex: 1,
+              }}>
+              <View style={styles.dividerLine}></View>
+              <BottomSheetScrollView style={styles.scrollContentContainer}>
+                <CartComponent />
+              </BottomSheetScrollView>
+              <View style={styles.PlaceOrderParent}>
+                <PlaceOrder />
+              </View>
+            </View>
           </View>
         </BottomSheet>
       </SafeAreaView>
-    </View>
+    </KeyboardAvoidingView>
   );
 }
 const styles = StyleSheet.create({
@@ -154,7 +204,7 @@ const styles = StyleSheet.create({
   },
   container: {
     flex: 1,
-    marginTop: StatusBar.currentHeight,
+    paddingTop: StatusBar.currentHeight,
     flexDirection: "column",
     // backgroundColor: "yellow",
     // alignItems: "center",
@@ -345,7 +395,7 @@ const styles = StyleSheet.create({
   },
   contentContainer: {
     flex: 1,
-    alignItems: 'center',
+    alignItems: "center",
   },
   scrollContentContainer: {
     backgroundColor: "white",

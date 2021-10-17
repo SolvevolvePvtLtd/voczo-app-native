@@ -1,10 +1,7 @@
 import React from "react";
 import BottomNavigation from "../../components/common/bottom-navigation";
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
-import {
-  StyleSheet,
-  View,
-} from "react-native";
+import { StyleSheet, View } from "react-native";
 import FoodList from "./food-list";
 import GroceriesList from "./groceries-list";
 import OrdersList from "./orders-list";
@@ -18,17 +15,19 @@ export default function MainPage() {
 
   return (
     <View style={styles.groceriesParentView}>
-      <MainStack.Navigator backBehavior="none" tabBar={(props) => <BottomNavigation {...props} />}>
+      <MainStack.Navigator
+        backBehavior="none"
+        tabBar={(props) => <BottomNavigation {...props} />}>
         <MainStack.Screen
           name="FOOD"
           component={FoodList}
           options={{ headerShown: false }}
         />
-        <MainStack.Screen
+        {/* <MainStack.Screen
           name="GROCERIES"
           component={GroceriesList}
           options={{ headerShown: false }}
-        />
+        /> */}
         <MainStack.Screen
           name="ORDERS"
           component={OrdersList}

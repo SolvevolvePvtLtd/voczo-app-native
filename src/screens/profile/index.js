@@ -5,9 +5,8 @@ import Profile from "./profile";
 import AddressBook from "./address-book";
 import AboutPage from "./about-page";
 import OpenUrl from "../others/open-url";
-
+import EditProfile from "../../screens/profile/edit-profile";
 const ProfileStack = createStackNavigator();
-
 
 export default function MainPage() {
   return (
@@ -31,6 +30,11 @@ export default function MainPage() {
         <ProfileStack.Screen
           name="WEBVIEW"
           component={OpenUrl}
+          options={{ headerShown: false }}
+        />
+        <ProfileStack.Screen
+          name="EDIT_PROFILE"
+          component={EditProfile}
           options={{ headerShown: false }}
         />
       </ProfileStack.Navigator>

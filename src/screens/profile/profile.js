@@ -1,31 +1,35 @@
-import React from "react";
 import {
   StyleSheet,
   Text,
   View,
   TouchableOpacity,
-  Image,
   Platform,
   StatusBar,
   KeyboardAvoidingView,
   SafeAreaView,
 } from "react-native";
+// import Animated from "react-native-reanimated";
+// import BottomSheet from "reanimated-bottom-sheet";
+import * as React from "react";
 
 import BackNavigationIcon from "../../../assets/icons/BackNavigationIcon.svg";
-import AngleRight from "../../../assets/icons/angleRight.svg";
 import YourOrdersIcon from "../../../assets/icons/yourOrders.svg";
 import AddressBookIcon from "../../../assets/icons/addressBook.svg";
 import ReferShopIcon from "../../../assets/icons/referShop.svg";
 import SupportIcon from "../../../assets/icons/support.svg";
 import AboutIcon from "../../../assets/icons/about.svg";
+import EditProfile from "./edit-profile";
+import AngleRight from "../../../assets/icons/angleRight.svg";
 
-// style={styles.BackNavigationContainer}
 export default function Profile({ navigation }) {
+  // const sheetRef = React.useRef(null);
+
+  // const renderContent = () => <EditProfile />;
+
   return (
     <KeyboardAvoidingView
       style={styles.profileParentView}
-      behavior={Platform.OS === "ios" ? "padding" : "height"}
-    >
+      behavior={Platform.OS === "ios" ? "padding" : "height"}>
       <SafeAreaView style={styles.container}>
         <View style={styles.topContainer}>
           <TouchableOpacity onPress={() => navigation.goBack()}>
@@ -38,23 +42,26 @@ export default function Profile({ navigation }) {
               Prabin
             </Text>
             <Text style={styles.UserEmail}>Prabindas786@gmail.com</Text>
-            <TouchableOpacity style={styles.editProfileView}>
+            <TouchableOpacity
+              style={styles.editProfileView}
+              onPress={() => {
+                navigation.navigate({ name: "EDIT_PROFILE" });
+              }}>
               <Text style={styles.editProfiletext}>Edit Profile</Text>
               <AngleRight width={20} height={20} />
             </TouchableOpacity>
           </View>
-          <View style={styles.UserProfileImage}>
+          {/* <View style={styles.UserProfileImage}>
             <TouchableOpacity
               onPress={() => {
                 // navigation.navigate({ name: "PROFILE" });
-              }}
-            >
+              }}>
               <Image
                 style={styles.ProfileImage}
                 source={require("../../../assets/photo.jpg")}
               />
             </TouchableOpacity>
-          </View>
+          </View> */}
         </View>
         <View style={styles.profileOrdersParent}>
           <View style={styles.profileDivider}></View>
@@ -68,8 +75,7 @@ export default function Profile({ navigation }) {
             style={styles.profileContentParent}
             onPress={() => {
               navigation.navigate({ name: "ADDRESS_BOOK" });
-            }}
-          >
+            }}>
             <View style={styles.profileContentContainer}>
               <AddressBookIcon width={22} height={22} />
             </View>
@@ -110,6 +116,12 @@ export default function Profile({ navigation }) {
             <Text style={styles.profileContentTextBottom}>Log Out</Text>
           </TouchableOpacity>
         </View>
+        {/* <BottomSheet
+          ref={sheetRef}
+          snapPoints={["55%", -1]}
+          initialSnap={1}
+          borderRadius={10}
+          renderContent={renderContent}></BottomSheet> */}
       </SafeAreaView>
     </KeyboardAvoidingView>
   );
@@ -123,6 +135,7 @@ const styles = StyleSheet.create({
   },
   container: {
     flex: 1,
+    // height: "100%",
     marginTop: StatusBar.currentHeight,
     flexDirection: "column",
     backgroundColor: "white",
@@ -139,7 +152,7 @@ const styles = StyleSheet.create({
   },
   UserDetailsParent: {
     height: 100,
-    width: "100%",
+    // width: "100%",
     justifyContent: "space-between",
     flexDirection: "row",
     paddingStart: 20,
@@ -184,8 +197,6 @@ const styles = StyleSheet.create({
     resizeMode: "contain",
   },
   editProfileView: {
-    height: "auto",
-    width: "auto",
     // backgroundColor: "pink",
     flexDirection: "row",
   },
@@ -198,21 +209,21 @@ const styles = StyleSheet.create({
   },
   profileDivider: {
     height: 1.5,
-    width: "100%",
+    // width: "100%",
     backgroundColor: "#3D3D3D",
     opacity: 0.07,
     marginBottom: 18,
   },
   profileDividerBottom: {
     height: 1.5,
-    width: "100%",
+    // width: "100%",
     backgroundColor: "#3D3D3D",
     opacity: 0.07,
     marginTop: 18,
   },
   profileOrdersParent: {
     height: 100,
-    width: "100%",
+    // width: "100%",
     flexDirection: "column",
     paddingStart: 20,
     paddingEnd: 20,
@@ -240,7 +251,7 @@ const styles = StyleSheet.create({
     marginTop: 20,
   },
   profileContentParent: {
-    width: "100%",
+    // width: "100%",
     height: "auto",
     // backgroundColor: "yellow",
     flexDirection: "row",
@@ -249,8 +260,8 @@ const styles = StyleSheet.create({
     paddingBottom: 10,
   },
   profileContentContainer: {
-    height: "auto",
-    width: "auto",
+    // height: "auto",
+    // width: "auto",
     backgroundColor: "#f2f2f2",
     // paddingLeft: 10,
     // paddingRight: 10,
