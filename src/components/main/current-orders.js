@@ -5,6 +5,7 @@ import {
     View,
     TouchableOpacity,
     Image,
+    Dimensions
 } from "react-native";
 
 import OrderAcceptedIcon from "../../../assets/icons/OrderAccepted.svg";
@@ -105,13 +106,12 @@ export default class CurrentOrder extends React.Component {
         )
     }
     render = () => (
-
         <Carousel
             layout={"default"}
             ref={ref => this.carousel = ref}
             data={this.state.carouselItems}
-            sliderWidth={375}
-            itemWidth={375}
+            sliderWidth={Dimensions.get('window').width}
+            itemWidth={Dimensions.get('window').width - 20}
             renderItem={this._renderItem}
             onSnapToItem={index => this.setState({ activeIndex: index })} />
     );

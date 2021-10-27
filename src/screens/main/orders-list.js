@@ -19,7 +19,7 @@ export default class OrdersList extends React.Component {
       <View style={{ marginBottom: 20 }}>
         <CurrentOrders />
       </View>
-      <View>
+      <View style={styles.sidePadding}>
         <PastOrders />
       </View>
     </SafeAreaView>
@@ -31,11 +31,12 @@ const styles = StyleSheet.create({
     marginTop: StatusBar.currentHeight,
     flexDirection: "column",
     // backgroundColor: "yellow",
-    paddingStart: 10,
-    paddingEnd: 10,
     // paddingHorizontal: 10,    
     backgroundColor: "#ffffff",
-
+  },
+  sidePadding: {
+    paddingStart: 10,
+    paddingEnd: 10,
   },
   titleText: {
     // color: "#3D3D3D",
