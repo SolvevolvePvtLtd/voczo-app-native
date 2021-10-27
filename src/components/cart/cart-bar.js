@@ -1,6 +1,7 @@
-import { StyleSheet, View, Text, TouchableOpacity } from "react-native";
+import { StyleSheet, View, Text } from "react-native";
 import React from "react";
 import CartIcon from "../../../assets/icons/cart.svg";
+import { TouchableOpacity } from "@gorhom/bottom-sheet";
 
 export default function CartBar({ onCLick }) {
   var itemCount = 3;
@@ -29,9 +30,9 @@ const styles = StyleSheet.create({
     position: "absolute",
     bottom: 0,
     justifyContent: "space-between",
+    // backgroundColor: "red",
   },
   CartParentTouchable: {
-    // backgroundColor: "red",
     flexDirection: "row",
     justifyContent: "space-between",
     paddingHorizontal: 20,
@@ -68,10 +69,4 @@ const styles = StyleSheet.create({
   CartIcon: {
     marginLeft: 10,
   },
-
-  // container: {
-  //     flex: 1,
-  //     padding: 24,
-  //     backgroundColor: 'grey',
-  // },
 });

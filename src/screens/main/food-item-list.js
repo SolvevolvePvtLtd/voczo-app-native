@@ -1,35 +1,36 @@
-import BottomSheet from "@gorhom/bottom-sheet";
 import {
   BottomSheetBackdrop,
   BottomSheetScrollView,
 } from "@gorhom/bottom-sheet";
-import React, { useCallback, useMemo, useRef, useState } from "react";
 import {
+  Image,
+  KeyboardAvoidingView,
+  Platform,
+  SafeAreaView,
+  StatusBar,
   StyleSheet,
   Text,
-  View,
   TouchableOpacity,
-  Image,
-  Platform,
-  StatusBar,
-  SafeAreaView,
-  KeyboardAvoidingView,
+  View,
 } from "react-native";
-import Collapsible from "react-native-collapsible";
+import React, { useCallback, useMemo, useRef, useState } from "react";
 
-import BackNavigationIcon from "../../../assets/icons/BackNavigationIcon.svg";
-import HeartIcon from "../../../assets/icons/HeartIcon.svg";
-import SearchIcon from "../../../assets/icons/search.svg";
-import StarIcon from "../../../assets/icons/star.svg";
-import VegIcon from "../../../assets/icons/VegetarianDiet.svg";
-import SubstractIcon from "../../../assets/icons/minus.svg";
 import Addicon from "../../../assets/icons/plus.svg";
-import CartBar from "../../components/cart/cart-bar";
-import SheetBackdrop from "../../components/common/sheet-backdrop";
-import CartComponent from "../../components/cart/cart-component";
-import LocationIcon from "../../../assets/icons/location.svg";
 import AngleDownIcon from "../../../assets/icons/angleDown.svg";
+import BackNavigationIcon from "../../../assets/icons/BackNavigationIcon.svg";
+import BottomSheet from "@gorhom/bottom-sheet";
+import CartBar from "../../components/cart/cart-bar";
+import CartComponent from "../../components/cart/cart-component";
+import Collapsible from "react-native-collapsible";
+import CollapsibleAddressBook from "../../components/profile/collapsible-address-book";
+import HeartIcon from "../../../assets/icons/HeartIcon.svg";
+import LocationIcon from "../../../assets/icons/location.svg";
 import PlaceOrder from "../../components/cart/place-order";
+import SearchIcon from "../../../assets/icons/search.svg";
+import SheetBackdrop from "../../components/common/sheet-backdrop";
+import StarIcon from "../../../assets/icons/star.svg";
+import SubstractIcon from "../../../assets/icons/minus.svg";
+import VegIcon from "../../../assets/icons/VegetarianDiet.svg";
 
 export default function FoodItemList({ navigation }) {
   const bottomSheetRef = useRef();
@@ -38,14 +39,6 @@ export default function FoodItemList({ navigation }) {
   const handleSheetChanges = useCallback((index) => {
     // console.log('handleSheetChanges', index);
   }, []);
-
-  // var backdropComponent = (backdropProps) => (
-  //   <BottomSheetBackdrop {...backdropProps} enableTouchThrough={true} />
-  // )
-
-  // backdropComponent = (backdropProps) => (
-  //   <SheetBackdrop {...backdropProps} enableTouchThrough={true} />
-  // )
 
   const openCartSheet = () => {
     // console.log("openCartSheet");
@@ -117,7 +110,6 @@ export default function FoodItemList({ navigation }) {
                 source={require("../../../assets/food.jpg")}
               />
             </TouchableOpacity>
-
             <View style={styles.amountSelectContainer}>
               <TouchableOpacity style={styles.decreaseAmountView}>
                 <SubstractIcon width={16} height={16} />
@@ -136,9 +128,7 @@ export default function FoodItemList({ navigation }) {
           snapPoints={snapPoints}
           onChange={handleSheetChanges}
           enablePanDownToClose={true}
-          // backdropComponent={renderBackdrop}
-        >
-          {/* <> */}
+          backdropComponent={renderBackdrop}>
           <TouchableOpacity
             style={styles.TopBarParent}
             onPress={() => collapseFunction()}>
@@ -156,40 +146,15 @@ export default function FoodItemList({ navigation }) {
               height={40}
             />
           </TouchableOpacity>
-          <View
-            style={{
-              position: "relative",
-              backgroundColor: "red",
-              flex: 1,
-            }}>
-            <Collapsible
-              collapsed={collapsed}
-              style={{
-                backgroundColor: "pink",
-              }}>
-              <View
-                style={{
-                  height: 300,
-                  width: "100%",
-                  backgroundColor: "brown",
-                }}></View>
-            </Collapsible>
-            <View
-              style={{
-                // position: "absolute",
-                // zIndex: 5,
-                // top: 0,
-                // bottom: 0,
-                flex: 1,
-              }}>
-              <View style={styles.dividerLine}></View>
-              <BottomSheetScrollView style={styles.scrollContentContainer}>
-                <CartComponent />
-              </BottomSheetScrollView>
-              <View style={styles.PlaceOrderParent}>
-                <PlaceOrder />
-              </View>
-            </View>
+          <View style={styles.dividerLine}></View>
+          <Collapsible collapsed={collapsed}>
+            <CollapsibleAddressBook />
+          </Collapsible>
+          <BottomSheetScrollView style={styles.scrollContentContainer}>
+            <CartComponent />
+          </BottomSheetScrollView>
+          <View style={styles.PlaceOrderParent}>
+            <PlaceOrder />
           </View>
         </BottomSheet>
       </SafeAreaView>
@@ -394,14 +359,17 @@ const styles = StyleSheet.create({
     paddingHorizontal: 5,
   },
   contentContainer: {
-    flex: 1,
+    // flex: 1,
     alignItems: "center",
+    // backgroundColor: "red",
   },
   scrollContentContainer: {
     backgroundColor: "white",
+    marginBottom: 99,
   },
   PlaceOrderParent: {
     width: "100%",
+    height: 100,
     // backgroundColor: "red",
     position: "absolute",
     bottom: 0,

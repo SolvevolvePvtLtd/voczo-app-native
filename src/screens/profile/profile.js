@@ -65,12 +65,12 @@ export default function Profile({ navigation }) {
         </View>
         <View style={styles.profileOrdersParent}>
           <View style={styles.profileDivider}></View>
-          <TouchableOpacity style={styles.profileContentParent}>
+          {/* <TouchableOpacity style={styles.profileContentParent}>
             <View style={styles.profileContentContainer}>
               <YourOrdersIcon width={22} height={22} />
             </View>
             <Text style={styles.profileContentText}>My Favourites</Text>
-          </TouchableOpacity>
+          </TouchableOpacity> */}
           <TouchableOpacity
             style={styles.profileContentParent}
             onPress={() => {

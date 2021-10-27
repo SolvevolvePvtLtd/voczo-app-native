@@ -14,6 +14,17 @@ export default function CartComponent({ onCLick }) {
         <CartItem />
         <CartItem />
         <CartItem />
+        <CartItem />
+        <CartItem />
+        <CartItem />
+        <CartItem />
+        <CartItem />
+        <CartItem />
+        <CartItem />
+        <CartItem />
+        <CartItem />
+        <CartItem />
+        <CartItem />
       </View>
       <View style={styles.broadDividerLine} />
       <View style={styles.addCookingInstructionParent}>
@@ -23,7 +34,7 @@ export default function CartComponent({ onCLick }) {
             width: "100%",
             fontFamily: "fontRegular",
             marginLeft: 10,
-            fontSize: 17,
+            fontSize: 16,
           }}
           placeholder="Add cooking instruction (optional)"
           returnKeyType="done"
@@ -36,11 +47,12 @@ export default function CartComponent({ onCLick }) {
 
 const styles = StyleSheet.create({
   ParentContainer: {
-    height: "100%",
-    width: "100%",
+    // height: "100%",
+    // width: "100%",
     // backgroundColor: "pink",
   },
   CartParent: {
+    // backgroundColor: "pink",
     height: "auto",
   },
 
