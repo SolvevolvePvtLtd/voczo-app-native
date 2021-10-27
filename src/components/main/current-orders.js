@@ -1,21 +1,10 @@
 import React from "react";
 import {
     StyleSheet,
-    Text,
-    View,
-    TouchableOpacity,
-    Image,
     Dimensions
 } from "react-native";
-
-import OrderAcceptedIcon from "../../../assets/icons/OrderAccepted.svg";
-import PreparingOrderIcon from "../../../assets/icons/PreparingOrder.svg";
-import ThreeDotsIcon from "../../../assets/icons/ThreeDots.svg";
-import OutForDeliveryIcon from "../../../assets/icons/OutForDelivery.svg";
-import DeliveredIcon from "../../../assets/icons/DeliveredIcon.svg";
 import Carousel from 'react-native-snap-carousel';
-
-
+import CurrentOrderItem from "./current-order-item";
 
 export default class CurrentOrder extends React.Component {
 
@@ -31,80 +20,11 @@ export default class CurrentOrder extends React.Component {
                 {
                     title: "Item 2",
                     text: "Text 2",
-                },
-                {
-                    title: "Item 3",
-                    text: "Text 3",
-                },
-                {
-                    title: "Item 4",
-                    text: "Text 4",
-                },
-                {
-                    title: "Item 5",
-                    text: "Text 5",
-                },
+                }
             ]
         }
     }
 
-    _renderItem({ item, index }) {
-        return (
-            <View style={styles.ordersParent}>
-                <View style={styles.topParent}>
-                    <TouchableOpacity style={styles.shopDetailsParent}>
-                        <View style={styles.shopImageParent}>
-                            <Image style={styles.shopImage}
-                                source={require("../../../assets/food.jpg")}
-                            />
-                        </View>
-                        <View style={styles.shopNameDetailsParent}>
-                            <Text style={styles.shopNameText} numberOfLines={1}>
-                                Get Together Get Together Get Together
-                            </Text>
-                            <Text style={styles.shopLocalityText} numberOfLines={1}>
-                                Phagwara Locality, Punjab
-                            </Text>
-                        </View>
-                    </TouchableOpacity>
-                    <View style={styles.orderAmountParent}>
-                        <Text style={styles.orderAmount} numberOfLines={1}>
-                            ₹499.00
-                        </Text>
-                    </View>
-                </View>
-                <View style={styles.dividerLine}></View>
-                <TouchableOpacity style={styles.orderDetailsParent}>
-                    <Text style={styles.orderDetailsTitleText} numberOfLines={1}>
-                        ITEMS
-                    </Text>
-                    <Text style={styles.orderDetailsContentText} numberOfLines={2}>
-                        1 * Kadai Paneer, 1 * Egg Curry, 5 * Butter Tandoori Roti, 1 * Chana, 1 * Mineral Water
-                    </Text>
-                    <Text style={styles.orderDetailsTitleText} numberOfLines={1}>
-                        ORDERED ON
-                    </Text>
-                    <Text style={styles.orderDetailsContentText} numberOfLines={2}>
-                        30 Sep 2021 at 11:08 AM
-                    </Text>
-                </TouchableOpacity>
-                <View style={styles.bottomParent}>
-                    <View style={styles.statusParent}>
-                        <OrderAcceptedIcon width={24} height={24} />
-                        <ThreeDotsIcon width={21} height={21} />
-                        <PreparingOrderIcon width={24} height={24} />
-                        <ThreeDotsIcon width={21} height={21} />
-                        <OutForDeliveryIcon width={24} height={24} />
-                        <ThreeDotsIcon width={21} height={21} />
-                        <DeliveredIcon width={24} height={24} />
-                    </View>
-                    <Text style={styles.statusText}>
-                        Preparing Your Order
-                    </Text>
-                </View>
-            </View>
-        )
-    }
     render = () => (
         <Carousel
             layout={"default"}
@@ -112,10 +32,11 @@ export default class CurrentOrder extends React.Component {
             data={this.state.carouselItems}
             sliderWidth={Dimensions.get('window').width}
             itemWidth={Dimensions.get('window').width - 20}
-            renderItem={this._renderItem}
+            renderItem={val => <CurrentOrderItem {...val} />}
             onSnapToItem={index => this.setState({ activeIndex: index })} />
     );
 }
+
 const styles = StyleSheet.create({
     ordersParent: {
         // height: 200,
@@ -123,7 +44,7 @@ const styles = StyleSheet.create({
         backgroundColor: "white",
         overflow: "hidden",
         borderRadius: 8,
-        borderWidth: 1,
+        borderWidth: 2,
         borderColor: "#3D3D3D",
         shadowColor: "#3D3D3D",
         shadowOffset: {
