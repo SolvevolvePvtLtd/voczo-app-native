@@ -18,13 +18,9 @@ import AddressBookIcon from "../../../assets/icons/addressBook.svg";
 import ReferShopIcon from "../../../assets/icons/referShop.svg";
 import SupportIcon from "../../../assets/icons/support.svg";
 import AboutIcon from "../../../assets/icons/about.svg";
-import EditProfile from "./edit-profile";
 import AngleRight from "../../../assets/icons/angleRight.svg";
 
 export default function Profile({ navigation }) {
-  // const sheetRef = React.useRef(null);
-
-  // const renderContent = () => <EditProfile />;
 
   return (
     <KeyboardAvoidingView
@@ -65,12 +61,12 @@ export default function Profile({ navigation }) {
         </View>
         <View style={styles.profileOrdersParent}>
           <View style={styles.profileDivider}></View>
-          {/* <TouchableOpacity style={styles.profileContentParent}>
+          <TouchableOpacity style={styles.profileContentParent}>
             <View style={styles.profileContentContainer}>
               <YourOrdersIcon width={22} height={22} />
             </View>
             <Text style={styles.profileContentText}>My Favourites</Text>
-          </TouchableOpacity> */}
+          </TouchableOpacity>
           <TouchableOpacity
             style={styles.profileContentParent}
             onPress={() => {

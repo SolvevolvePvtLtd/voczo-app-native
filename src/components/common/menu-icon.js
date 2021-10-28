@@ -4,11 +4,12 @@ import {
     View,
 } from "react-native";
 
-export default function MenuIcon({ Icon, iconDimension, backgroundColor }) {
+export default function MenuIcon({ Icon, iconDimension, backgroundColor, opacity }) {
     return (
         <View style={{
             ...styles.profileContentContainer,
-            backgroundColor: backgroundColor || "#f2f2f2"
+            backgroundColor: backgroundColor || "#f2f2f2",
+            opacity: opacity || 1,
         }}>
             <Icon width={iconDimension || 22} height={iconDimension || 22} />
         </View>

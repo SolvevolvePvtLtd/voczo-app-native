@@ -98,6 +98,7 @@ const styles = StyleSheet.create({
         shadowOpacity: 0.14,
         shadowRadius: 5,
         elevation: 4,
+        marginBottom: 20,
     },
     topParent: {
         // height: "auto",

@@ -12,6 +12,7 @@ import PreparingOrderIcon from "../../../assets/icons/PreparingOrder.svg";
 import ThreeDotsIcon from "../../../assets/icons/ThreeDots.svg";
 import OutForDeliveryIcon from "../../../assets/icons/OutForDelivery.svg";
 import DeliveredIcon from "../../../assets/icons/DeliveredIcon.svg";
+import MenuIcon from "../common/menu-icon";
 
 export default function CurrentOrderItem({ item, index }) {
     return (
@@ -55,13 +56,17 @@ export default function CurrentOrderItem({ item, index }) {
             </TouchableOpacity>
             <View style={styles.bottomParent}>
                 <View style={styles.statusParent}>
-                    <OrderAcceptedIcon width={24} height={24} />
+                    {/* <OrderAcceptedIcon width={24} height={24} /> */}
+                    <MenuIcon Icon={OrderAcceptedIcon} iconDimension={22} backgroundColor="rgba(255,255,255, 0.5)" />
                     <ThreeDotsIcon width={21} height={21} />
-                    <PreparingOrderIcon width={24} height={24} />
+                    {/* <PreparingOrderIcon width={24} height={24} /> */}
+                    <MenuIcon Icon={PreparingOrderIcon} iconDimension={28} backgroundColor="#ffff" />
                     <ThreeDotsIcon width={21} height={21} />
-                    <OutForDeliveryIcon width={24} height={24} />
+                    {/* <OutForDeliveryIcon width={24} height={24} /> */}
+                    <MenuIcon Icon={OutForDeliveryIcon} iconDimension={22} backgroundColor="rgba(250,250,250, 0.5)" />
                     <ThreeDotsIcon width={21} height={21} />
-                    <DeliveredIcon width={24} height={24} />
+                    {/* <DeliveredIcon width={24} height={24} /> */}
+                    <MenuIcon Icon={DeliveredIcon} iconDimension={22} backgroundColor="rgba(250,250,250, 0.5)" />
                 </View>
                 <Text style={styles.statusText}>
                     Preparing Your Order
@@ -80,7 +85,7 @@ const styles = StyleSheet.create({
         overflow: "hidden",
         borderRadius: 8,
         borderWidth: 2,
-        borderColor: "#3D3D3D",
+        borderColor: "#14B61B",
         shadowColor: "#3D3D3D",
         shadowOffset: {
             width: 0,
@@ -169,8 +174,7 @@ const styles = StyleSheet.create({
         marginBottom: 4,
     },
     bottomParent: {
-        width: "100%",
-        backgroundColor: "#3D3D3D",
+        backgroundColor: "#14B61B",
         flexDirection: "column",
         borderBottomLeftRadius: 4,
         borderBottomRightRadius: 4,
@@ -183,12 +187,13 @@ const styles = StyleSheet.create({
         // backgroundColor: "red",
         flexDirection: "row",
         justifyContent: "space-evenly",
-        paddingBottom: 12,
+        paddingBottom: 14,
+        alignItems: "center",
     },
     statusText: {
         fontFamily: "fontSemiBold",
         fontSize: 17,
-        color: "#FFD600",
+        color: "#ffff",
         // marginTop: 8,
         paddingBottom: 13,
     },

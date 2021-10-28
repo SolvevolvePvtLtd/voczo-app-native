@@ -1,39 +1,76 @@
-import React from "react";
+import React, { useState } from "react";
 import {
     StyleSheet,
     Dimensions
 } from "react-native";
-import Carousel from 'react-native-snap-carousel';
+import Carousel, { Pagination } from 'react-native-snap-carousel';
 import CurrentOrderItem from "./current-order-item";
 
-export default class CurrentOrder extends React.Component {
+export default function CurrentOrder() {
 
-    constructor(props) {
-        super(props);
-        this.state = {
-            activeIndex: 0,
-            carouselItems: [
-                {
-                    title: "Item 1",
-                    text: "Text 1",
-                },
-                {
-                    title: "Item 2",
-                    text: "Text 2",
-                }
-            ]
+    const [activeIndex, setActiveIndex] = useState(0);
+
+    const carouselItems = [
+        {
+            title: "Item 1",
+            text: "Text 1",
+        },
+        {
+            title: "Item 2",
+            text: "Text 2",
         }
-    }
+    ];
 
-    render = () => (
-        <Carousel
-            layout={"default"}
-            ref={ref => this.carousel = ref}
-            data={this.state.carouselItems}
-            sliderWidth={Dimensions.get('window').width}
-            itemWidth={Dimensions.get('window').width - 20}
-            renderItem={val => <CurrentOrderItem {...val} />}
-            onSnapToItem={index => this.setState({ activeIndex: index })} />
+    // constructor(props) {
+    //     super(props);
+    //     this.state = {
+    //         activeIndex: 0,
+    //         carouselItems: [
+    //             {
+    //                 title: "Item 1",
+    //                 text: "Text 1",
+    //             },
+    //             {
+    //                 title: "Item 2",
+    //                 text: "Text 2",
+    //             }
+    //         ]
+    //     }
+    // }
+
+
+    return (
+        <>
+            <Carousel
+                layout={"default"}
+                data={carouselItems}
+                sliderWidth={Dimensions.get('window').width}
+                itemWidth={Dimensions.get('window').width - 20}
+                renderItem={val => <CurrentOrderItem {...val} />}
+                onSnapToItem={index => setActiveIndex(index)}
+            />
+
+            <Pagination
+                dotsLength={carouselItems.length}
+                activeDotIndex={activeIndex}
+                // containerStyle={{ height: 50 }}
+                containerStyle={{ marginTop: 25, paddingVertical: 0 }}
+                // containerStyle={{paddingVertical: 0}}
+                dotStyle={{
+                    width: 8,
+                    height: 8,
+                    borderRadius: 5,
+                    marginHorizontal: 0,
+                    backgroundColor: '#14B61B'
+                }}
+                inactiveDotStyle={{
+                    // Define styles for inactive dots here
+                }}
+                inactiveDotOpacity={0.4}
+                inactiveDotScale={0.6}
+            />
+
+        </>
     );
 }
 
