@@ -21,24 +21,6 @@ export default function CurrentOrder() {
         }
     ];
 
-    // constructor(props) {
-    //     super(props);
-    //     this.state = {
-    //         activeIndex: 0,
-    //         carouselItems: [
-    //             {
-    //                 title: "Item 1",
-    //                 text: "Text 1",
-    //             },
-    //             {
-    //                 title: "Item 2",
-    //                 text: "Text 2",
-    //             }
-    //         ]
-    //     }
-    // }
-
-
     return (
         <>
             <Carousel
@@ -53,9 +35,7 @@ export default function CurrentOrder() {
             <Pagination
                 dotsLength={carouselItems.length}
                 activeDotIndex={activeIndex}
-                // containerStyle={{ height: 50 }}
                 containerStyle={{ marginTop: 25, paddingVertical: 0 }}
-                // containerStyle={{paddingVertical: 0}}
                 dotStyle={{
                     width: 8,
                     height: 8,

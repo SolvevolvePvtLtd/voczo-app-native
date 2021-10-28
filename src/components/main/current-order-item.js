@@ -166,7 +166,7 @@ const styles = StyleSheet.create({
         fontFamily: "fontRegular",
         fontSize: 13.5,
         color: "#989898",
-        // marginTop: 8,
+        marginTop: 4,
     },
     orderDetailsContentText: {
         fontFamily: "fontSemiBold",
