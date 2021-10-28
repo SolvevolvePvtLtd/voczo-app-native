@@ -33,7 +33,6 @@ export default function FoodList({ navigation }) {
           })}
           <View style={styles.listEnding}></View>
         </ScrollView>
-        <BottomNavigation />
       </SafeAreaView>
     </View>
   );

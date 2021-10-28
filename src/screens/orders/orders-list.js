@@ -1,17 +1,19 @@
-import React from "react";
 import {
   StyleSheet,
   Text,
   View,
   SafeAreaView,
   StatusBar,
+
 } from "react-native";
 import { ScrollView } from "react-native-gesture-handler";
-import CurrentOrders from "../../components/main/current-orders";
-import PastOrders from "../../components/main/past-orders";
+import CurrentOrders from "../../components/orders/current-orders";
+import PastOrders from "../../components/orders/past-orders";
+import React from "react";
 
-export default class OrdersList extends React.Component {
-  render = () => (
+export default function OrdersList({ navigation }) {
+
+  return (
     <SafeAreaView style={styles.parent}>
       <Text style={styles.titleText} numberOfLines={1}>
         Your Orders
@@ -23,17 +25,19 @@ export default class OrdersList extends React.Component {
 
         <View style={styles.pastOrdersParent}>
           <Text style={styles.subtitleText}>Past Orders</Text>
-          <PastOrders />
-          <PastOrders />
-          <PastOrders />
-          <PastOrders />
-          <PastOrders />
-          <PastOrders />
+          <PastOrders navigation={navigation} />
+          <PastOrders navigation={navigation} />
+          <PastOrders navigation={navigation} />
+          <PastOrders navigation={navigation} />
+          <PastOrders navigation={navigation} />
+          <PastOrders navigation={navigation} />
         </View>
       </ScrollView>
     </SafeAreaView>
   );
 }
+
+
 const styles = StyleSheet.create({
   parent: {
     flex: 1,

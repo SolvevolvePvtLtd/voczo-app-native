@@ -3,7 +3,6 @@ import PropTypes from "prop-types";
 import { StyleSheet, View, TextInput, Image, Text } from "react-native";
 import ProfileCircle from "../../../assets/icons/profileCircle.svg";
 import { BottomSheetTextInput } from "@gorhom/bottom-sheet";
-
 export default class TextField extends React.Component {
   render = () => (
     <View style={styles.InputFieldView}>

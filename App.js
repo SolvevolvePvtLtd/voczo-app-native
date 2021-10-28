@@ -3,9 +3,11 @@ import { NavigationContainer } from "@react-navigation/native";
 import { createStackNavigator } from "@react-navigation/stack";
 import { View } from "react-native";
 import fontLoader from "./src/components/common/font-loader";
-import MainPage from "./src/screens/main";
 import { navigationRef } from "./src/navigation/root-navigator";
+import MainPage from "./src/screens/main";
 import Profile from "./src/screens/profile";
+import Orders from "./src/screens/orders";
+import RatingScreen from "./src/screens/orders/rating-screen";
 import { FoodItemList } from "./src/screens/main";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 
@@ -51,6 +53,12 @@ export default class App extends React.Component {
                 component={FoodItemList}
                 options={{ headerShown: false }}
               />
+              <ParentStack.Screen
+                name="ORDER_RATING"
+                component={RatingScreen}
+                options={{ headerShown: false }}
+              />
+
             </ParentStack.Navigator>
           </NavigationContainer>
         </GestureHandlerRootView>

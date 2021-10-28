@@ -1,20 +1,20 @@
 import React from "react";
 import { StyleSheet, View } from "react-native";
 import { createStackNavigator } from "@react-navigation/stack";
-import Profile from "./profile";
+import ProfilePage from "./profile";
 import AddressBook from "./address-book";
 import AboutPage from "./about-page";
 import OpenUrl from "../others/open-url";
 import EditProfile from "../../screens/profile/edit-profile";
 const ProfileStack = createStackNavigator();
 
-export default function MainPage() {
+export default function Profile() {
   return (
     <View style={styles.groceriesParentView}>
       <ProfileStack.Navigator initialRouteName="PROFILE">
         <ProfileStack.Screen
           name="PROFILE"
-          component={Profile}
+          component={ProfilePage}
           options={{ headerShown: false }}
         />
         <ProfileStack.Screen

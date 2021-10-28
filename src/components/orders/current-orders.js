@@ -4,7 +4,7 @@ import {
     Dimensions
 } from "react-native";
 import Carousel, { Pagination } from 'react-native-snap-carousel';
-import CurrentOrderItem from "./current-order-item";
+import CurrentOrderItem from "../orders/current-order-item";
 
 export default function CurrentOrder() {
 

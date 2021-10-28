@@ -4,16 +4,39 @@ import {
     View,
     Text
 } from "react-native";
+import { TouchableOpacity } from "react-native-gesture-handler";
 
-export default function RatingComponent({ Icon, iconDimension, backgroundColor, text }) {
+export default function RatingComponent({
+    Icon,
+    iconDimension,
+    backgroundColor,
+    gap,
+    index,
+    isTouchable,
+    fontSize,
+    setRating
+}) {
     return (
-        <View style={{
-            ...styles.ratingComponent,
-            backgroundColor: backgroundColor || "#ffff"
-        }}>
-            <Icon style={styles.ratingimage} width={iconDimension || 12} height={iconDimension || 12} />
-            <Text style={styles.ratingNumberText}>{text}</Text>
-        </View>
+        <>
+            {
+                !isTouchable ?
+                    <View style={{
+                        ...styles.ratingComponent,
+                        backgroundColor: backgroundColor || "#ffff", marginLeft: gap || 2
+                    }}>
+                        <Icon style={styles.ratingimage} width={iconDimension || 12} height={iconDimension || 12} />
+                        <Text style={{ ...styles.ratingNumberText, fontSize: fontSize || 15 }}>{Number(index) + 1}</Text>
+                    </View >
+                    : <TouchableOpacity style={{
+                        ...styles.ratingComponent,
+                        backgroundColor: backgroundColor || "#ffff", marginLeft: gap || 2
+                    }}
+                        onPress={() => setRating(Number(index) + 1)}
+                    >
+                        <Icon style={styles.ratingimage} width={iconDimension || 12} height={iconDimension || 12} />
+                        <Text style={{ ...styles.ratingNumberText, fontSize: fontSize || 15 }}>{Number(index) + 1}</Text>
+                    </TouchableOpacity>}
+        </>
 
     )
 };
@@ -40,7 +63,7 @@ const styles = StyleSheet.create({
     ratingNumberText: {
         alignSelf: "center",
         fontFamily: "fontSemiBold",
-        fontSize: 15,
+        // fontSize: 15,
         // marginRight: 1,
         color: "#bfbfbf",
     },

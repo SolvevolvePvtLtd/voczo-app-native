@@ -9,12 +9,10 @@ import {
 
 import StarDefaultIcon from "../../../assets/icons/starDefault.svg";
 import WriteReview from "../../../assets/icons/edit.svg";
-import RatingComponent from "../../components/main/rating-component";
+import RatingComponent from "../main/rating-component";
 
-
-export default class PastOrders extends React.Component {
-    render = () => (
-
+export default function PastOrders({ navigation }) {
+    return (
         <View style={styles.ordersParent}>
             <View style={styles.topParent}>
                 <TouchableOpacity style={styles.shopDetailsParent}>
@@ -58,7 +56,10 @@ export default class PastOrders extends React.Component {
                     30 Sep 2021 at 11:08 AM
                 </Text>
             </TouchableOpacity>
-            <TouchableOpacity style={styles.bottomParent}>
+            <TouchableOpacity style={styles.bottomParent} onPress={() => {
+                console.log("clickclick");
+                navigation.navigate({ name: "ORDER_RATING" });
+            }}>
                 <View style={styles.ratingParent}>
                     <Text style={styles.ratingText} numberOfLines={1}>
                         Rate Order
