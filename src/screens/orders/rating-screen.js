@@ -7,121 +7,100 @@ import {
     KeyboardAvoidingView,
     StatusBar,
     SafeAreaView,
+    ScrollView,
 } from "react-native";
 import React from "react";
 
 import BackNavigationIcon from "../../../assets/icons/BackNavigationIcon.svg";
-import RatingComponent from "../../components/main/rating-component";
-import StarDefaultIcon from "../../../assets/icons/starDefault.svg";
 import { useState } from "react";
 import { TextInput } from "react-native-gesture-handler";
+import StarRating from "../../components/common/star-rating";
+import SmilyRating from "../../components/common/smily-rating";
 
 
 export default function RatingScreen({ navigation }) {
 
-    const ratingCount = 5;
-    const [rating, setRating] = useState(0);
+    const [overAllRating, setOverAllRating] = useState(0);
 
     return (
         <KeyboardAvoidingView
             style={styles.parent}
             behavior={Platform.OS === "ios" ? "padding" : null}
-            enabled>
+        >
             <SafeAreaView style={styles.container}>
-                <View style={styles.topContainer}>
-                    <TouchableOpacity onPress={() => navigation.goBack()}>
-                        <BackNavigationIcon width={24} height={24} />
-                    </TouchableOpacity>
-                    <Text style={styles.RateOrderTitle} numberOfLines={1}>
-                        Rate Order
-                    </Text>
-                </View>
-                <View style={styles.dividerLine}></View>
+                <ScrollView style={{ flex: 1, marginBottom: 90 }}>
+                    <View style={styles.topContainer}>
+                        <TouchableOpacity onPress={() => navigation.goBack()}>
+                            <BackNavigationIcon width={24} height={24} />
+                        </TouchableOpacity>
+                        <Text style={styles.RateOrderTitle} numberOfLines={1}>
+                            Rate Order
+                        </Text>
+                    </View>
+                    <View style={styles.dividerLine}></View>
+                    <View style={styles.ratingParent}>
+                        <View style={styles.ratingParentView}>
+                            <SmilyRating
+                                title={"How was the experience?"}
+                                subtitle={"Please rate your overall experience with the restaurant"}
+                                setRating={setOverAllRating} />
+                        </View>
+                        <View style={styles.broadDividerLine}></View>
+                        {/* <InteractiveRating title={"How was the delivery?"} subtitle={"Please rate the delivery experience"} />
+                        <View style={styles.dividerLine}></View> */}
+                        <View style={{
+                            opacity: overAllRating > 0 ? 1 : 0.3,
+                        }}>
+                            <View style={styles.ratingParentView} >
+                                <StarRating title="How was the food quality?" iconDimension={16} />
+                                <View style={{ ...styles.dividerLine, marginTop: 27, }}></View>
+                                <StarRating title="How was the food quantity?" iconDimension={16} />
+                                <View style={{ ...styles.dividerLine, marginTop: 27, }}></View>
+                                <StarRating title="How was the delivery?" iconDimension={16} />
+                                <View style={{ ...styles.dividerLine, marginTop: 27, }}></View>
 
-                <View style={styles.ratingParent}>
-                    <Text style={styles.subtitleText} numberOfLines={1}>
-                        Food Quality
-                    </Text>
-                    <View style={styles.ratingParentView}>
-                        {
-                            Array.from(Array(ratingCount).keys()).map((_, index) => {
-                                return (
-                                    <RatingComponent
-                                        key={index} Icon={StarDefaultIcon}
-                                        iconDimension={18}
-                                        isTouchable={true}
-                                        fontSize={20}
-                                        gap={6}
-                                        index={index}
-                                        setRating={setRating} />
-                                )
-                            })
-                        }
+                                <View style={styles.commentsParent}>
+                                    <TextInput
+                                        style={{
+                                            fontFamily: "fontRegular",
+                                            fontSize: 16,
+                                            // marginTop: 30,
+                                        }}
+                                        placeholder="Additional Comments (optional)"
+                                        returnKeyType="done"
+                                        multiline={true}
+                                        numberOfLines={4}
+                                        maxLength={160}
+                                    />
+                                </View>
+                            </View>
+                        </View>
                     </View>
-                    <View style={styles.commentsParent}>
-                        <TextInput
-                            style={{
-                                fontFamily: "fontRegular",
-                                fontSize: 16,
-                            }}
-                            placeholder="Additional Comments (optional)"
-                            returnKeyType="done"
-                            multiline={true}
-                            numberOfLines={4}
-                            maxLength={160}
-                        />
-                    </View>
-                    <View style={styles.dividerLine}></View>
-                </View>
-                <View style={styles.ratingParent}>
-                    <Text style={styles.subtitleText} numberOfLines={1}>
-                        Delivery Experience
-                    </Text>
-                    <View style={styles.ratingParentView}>
-                        {
-                            Array.from(Array(ratingCount).keys()).map((_, index) => {
-                                return (
-                                    <RatingComponent
-                                        key={index} Icon={StarDefaultIcon}
-                                        iconDimension={18}
-                                        isTouchable={true}
-                                        fontSize={20}
-                                        gap={6}
-                                        index={index}
-                                        setRating={setRating} />
-                                )
-                            })
-                        }
-                    </View>
-                    <View style={styles.commentsParent}>
-                        <TextInput
-                            style={{
-                                fontFamily: "fontRegular",
-                                fontSize: 16,
-                            }}
-                            placeholder="Additional Comments (optional)"
-                            returnKeyType="done"
-                            multiline={true}
-                            numberOfLines={4}
-                            maxLength={160}
-                        />
-                    </View>
-                    <View style={styles.dividerLine}></View>
+                </ScrollView>
+                <View style={styles.CloseSaveParent}>
+                    <TouchableOpacity style={styles.SaveView}>
+                        <Text style={{ ...styles.CloseSaveTextStyle, color: "white" }}>
+                            Submit Feedback
+                        </Text>
+                    </TouchableOpacity>
                 </View>
             </SafeAreaView>
-        </KeyboardAvoidingView>
+        </KeyboardAvoidingView >
     );
 }
 
 const styles = StyleSheet.create({
     parent: {
         flex: 1,
-        backgroundColor: "#ffffff",
+        backgroundColor: "white",
+        // justifyContent: "center",
+        alignContent: "center",
     },
     container: {
         flex: 1,
         marginTop: StatusBar.currentHeight,
         flexDirection: "column",
+
     },
     topContainer: {
         // width: "100%",
@@ -168,14 +147,15 @@ const styles = StyleSheet.create({
         // width: "100%",
         backgroundColor: "#3D3D3D",
         opacity: 0.07,
-        marginBottom: 15,
+        marginEnd: 20,
+
     },
     ratingParent: {
         // backgroundColor: "yellow",
         flexDirection: "column",
         justifyContent: "center",
-        paddingHorizontal: 20,
-        alignItems: "flex-start",
+        // paddingHorizontal: 20,
+        // alignItems: "flex-start",
     },
     subtitleText: {
         color: "#3D3D3D",
@@ -187,17 +167,38 @@ const styles = StyleSheet.create({
     },
 
     ratingParentView: {
-        flexDirection: "row",
+        flexDirection: "column",
         // marginTop: 20,
-        // marginBottom: 10
+        // marginBottom: 20,
+        // backgroundColor: "red",
+        paddingHorizontal: 20,
+
 
     },
     commentsParent: {
-        // backgroundColor: "red",
-        borderBottomColor: '#000000',
+        // backgroundColor: "pink",
+        borderBottomColor: '#3D3D3D',
+        // borderOpacity: 0.07,
         borderBottomWidth: 0.5,
-        width: "100%",
+        width: "98%",
         marginBottom: 10,
+        // marginEnd: 20,
+        alignSelf: "flex-start"
+
+    },
+    CloseSaveTextStyle: {
+        fontFamily: "fontSemiBold",
+        fontSize: 20,
+    },
+    CloseSaveParent: {
+        marginVertical: 20,
+        marginHorizontal: 20,
+        flexDirection: "row",
+        borderRadius: 12,
+        overflow: "hidden",
+        justifyContent: "space-between",
+        position: "absolute",
+        bottom: 0,
     },
     SaveView: {
         // height: "100%",
@@ -211,4 +212,11 @@ const styles = StyleSheet.create({
         fontFamily: "fontSemiBold",
         fontSize: 20,
     },
+    broadDividerLine: {
+        height: 6,
+        backgroundColor: "#3D3D3D",
+        opacity: 0.07,
+        // marginEnd: 20,
+    },
+
 });

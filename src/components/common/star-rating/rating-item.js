@@ -5,16 +5,17 @@ import {
     Text
 } from "react-native";
 import { TouchableOpacity } from "react-native-gesture-handler";
+import StarDefaultIcon from "../../../../assets/icons/starDefault.svg";
 
-export default function RatingComponent({
-    Icon,
+export default function RatingItem({
     iconDimension,
     backgroundColor,
     gap,
     index,
     isTouchable,
     fontSize,
-    setRating
+    setRating,
+    title
 }) {
     return (
         <>
@@ -24,16 +25,16 @@ export default function RatingComponent({
                         ...styles.ratingComponent,
                         backgroundColor: backgroundColor || "#ffff", marginLeft: gap || 2
                     }}>
-                        <Icon style={styles.ratingimage} width={iconDimension || 12} height={iconDimension || 12} />
+                        <StarDefaultIcon style={styles.ratingimage} width={iconDimension || 12} height={iconDimension || 12} />
                         <Text style={{ ...styles.ratingNumberText, fontSize: fontSize || 15 }}>{Number(index) + 1}</Text>
                     </View >
                     : <TouchableOpacity style={{
                         ...styles.ratingComponent,
                         backgroundColor: backgroundColor || "#ffff", marginLeft: gap || 2
                     }}
-                        onPress={() => setRating(Number(index) + 1)}
+                        onPress={() => setRating ? setRating(Number(index) + 1) : null}
                     >
-                        <Icon style={styles.ratingimage} width={iconDimension || 12} height={iconDimension || 12} />
+                        <StarDefaultIcon style={styles.ratingimage} width={iconDimension || 12} height={iconDimension || 12} />
                         <Text style={{ ...styles.ratingNumberText, fontSize: fontSize || 15 }}>{Number(index) + 1}</Text>
                     </TouchableOpacity>}
         </>

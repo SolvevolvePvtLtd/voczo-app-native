@@ -7,9 +7,8 @@ import {
     Image,
 } from "react-native";
 
-import StarDefaultIcon from "../../../assets/icons/starDefault.svg";
 import WriteReview from "../../../assets/icons/edit.svg";
-import RatingComponent from "../main/rating-component";
+import StarRating from "../common/star-rating";
 
 export default function PastOrders({ navigation }) {
     return (
@@ -65,11 +64,7 @@ export default function PastOrders({ navigation }) {
                         Rate Order
                     </Text>
                     <View style={styles.ratingParentView}>
-                        <RatingComponent Icon={StarDefaultIcon} text={1} />
-                        <RatingComponent Icon={StarDefaultIcon} text={2} />
-                        <RatingComponent Icon={StarDefaultIcon} text={3} />
-                        <RatingComponent Icon={StarDefaultIcon} text={4} />
-                        <RatingComponent Icon={StarDefaultIcon} text={5} />
+                        <StarRating iconDimension={12} />
                     </View>
                 </View>
                 <View style={styles.writeReviewparent}>
