@@ -6,7 +6,6 @@ import {
   Platform,
   KeyboardAvoidingView,
   StatusBar,
-  SafeAreaView,
 } from "react-native";
 import React from "react";
 
@@ -16,12 +15,13 @@ import EmailIcon from "../../../assets/icons/email.svg";
 import BackNavigationIcon from "../../../assets/icons/BackNavigationIcon.svg";
 
 export default function EditProfile({ navigation }) {
+  const keyboardVerticalOffset = Platform.OS === 'ios' ? 50 : 0
   return (
     <KeyboardAvoidingView
       style={styles.parent}
       behavior={Platform.OS === "ios" ? "padding" : null}
-      enabled>
-      <SafeAreaView style={styles.container}>
+      keyboardVerticalOffset={keyboardVerticalOffset}>
+      <View style={styles.container}>
         <View style={styles.topContainer}>
           <TouchableOpacity onPress={() => navigation.goBack()}>
             <BackNavigationIcon width={24} height={24} />
@@ -31,13 +31,6 @@ export default function EditProfile({ navigation }) {
           </Text>
         </View>
         <View style={styles.dividerLine}></View>
-        {/* <View style={styles.ParentView}> */}
-        {/* <View style={styles.TopContainer}>
-          <ProfileCircle width={26} height={26} />
-          <Text style={styles.EditProfileText} numberOfLines={1}>
-            Edit Profile
-          </Text>
-        </View> */}
         <TextField title="Your Name" placeholder="Full Name" />
         <TextField
           title="Phone Number"
@@ -51,18 +44,14 @@ export default function EditProfile({ navigation }) {
           icon={EmailIcon}
           placeholder="Email Address"
         />
-        <View style={styles.CloseSaveParent}>
-          {/* <TouchableOpacity style={styles.CloseView}>
-            <Text style={styles.CloseSaveTextStyle}> Close </Text>
-          </TouchableOpacity> */}
+        <View style={styles.SaveContainer}>
           <TouchableOpacity style={styles.SaveView}>
             <Text style={{ ...styles.CloseSaveTextStyle, color: "white" }}>
               Save
             </Text>
           </TouchableOpacity>
         </View>
-        {/* </View> */}
-      </SafeAreaView>
+      </View>
     </KeyboardAvoidingView>
   );
 }
@@ -74,7 +63,6 @@ const styles = StyleSheet.create({
   },
   container: {
     flex: 1,
-    marginTop: StatusBar.currentHeight,
     flexDirection: "column",
   },
   topContainer: {
@@ -95,21 +83,17 @@ const styles = StyleSheet.create({
     marginLeft: 15,
     alignSelf: "center",
   },
-  CloseSaveParent: {
-    marginVertical: 20,
-    marginHorizontal: 20,
-    flexDirection: "row",
-    borderRadius: 12,
-    overflow: "hidden",
-    justifyContent: "space-between",
+  SaveContainer: {
+    width: "100%",
+    backgroundColor: "white",
     position: "absolute",
     bottom: 0,
+    paddingVertical: 20,
+    paddingHorizontal: 20,
   },
   SaveView: {
-    // height: "100%",
-    width: "100%",
     backgroundColor: "#14B61B",
-    justifyContent: "center",
+    borderRadius: 12,
     alignItems: "center",
     paddingVertical: 15,
   },

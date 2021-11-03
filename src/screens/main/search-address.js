@@ -15,7 +15,7 @@ export default function SearchAddress({ navigation }) {
       style={styles.parent}
       behavior={Platform.OS === "ios" ? "padding" : "height"}
     >
-      <SafeAreaView style={styles.container}></SafeAreaView>
+      <View style={styles.container}></View>
     </KeyboardAvoidingView>
   );
 }
@@ -27,7 +27,6 @@ const styles = StyleSheet.create({
   },
   container: {
     flex: 1,
-    marginTop: StatusBar.currentHeight,
     flexDirection: "column",
   },
 });

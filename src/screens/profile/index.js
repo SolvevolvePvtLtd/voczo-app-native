@@ -6,6 +6,8 @@ import AddressBook from "./address-book";
 import AboutPage from "./about-page";
 import OpenUrl from "../others/open-url";
 import EditProfile from "../../screens/profile/edit-profile";
+import AddAddress from "../others/add-address";
+import ReferAShop from "./refer-a-shop";
 const ProfileStack = createStackNavigator();
 
 export default function Profile() {
@@ -35,6 +37,16 @@ export default function Profile() {
         <ProfileStack.Screen
           name="EDIT_PROFILE"
           component={EditProfile}
+          options={{ headerShown: false }}
+        />
+        <ProfileStack.Screen
+          name="ADD_ADDRESS"
+          component={AddAddress}
+          options={{ headerShown: false }}
+        />
+        <ProfileStack.Screen
+          name="REFER_A_SHOP"
+          component={ReferAShop}
           options={{ headerShown: false }}
         />
       </ProfileStack.Navigator>

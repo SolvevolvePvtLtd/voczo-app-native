@@ -7,7 +7,6 @@ import {
   Platform,
   KeyboardAvoidingView,
   StatusBar,
-  SafeAreaView,
 } from "react-native";
 
 
@@ -24,7 +23,7 @@ export default function AddressBook({ navigation }) {
       style={styles.parent}
       behavior={Platform.OS === "ios" ? "padding" : "height"}
     >
-      <SafeAreaView style={styles.container}>
+      <View style={styles.container}>
         <View style={styles.topContainer}>
           <TouchableOpacity onPress={() => navigation.goBack()}>
             <BackNavigationIcon width={24} height={24} />
@@ -34,7 +33,9 @@ export default function AddressBook({ navigation }) {
           </Text>
         </View>
         <View style={styles.dividerLine}></View>
-        <TouchableOpacity style={styles.addNewAddressContainer}>
+        <TouchableOpacity style={styles.addNewAddressContainer} onPress={() => {
+          navigation.navigate({ name: "ADD_ADDRESS" });
+        }}>
           <AddIconColored width={17} height={17} />
           <Text style={styles.addNewAddressText} numberOfLines={1}>
             Add Address
@@ -117,7 +118,7 @@ export default function AddressBook({ navigation }) {
           </View>
           <View style={styles.dividerLine}></View>
         </View>
-      </SafeAreaView>
+      </View>
     </KeyboardAvoidingView>
   );
 }
@@ -129,7 +130,6 @@ const styles = StyleSheet.create({
   },
   container: {
     flex: 1,
-    marginTop: StatusBar.currentHeight,
     flexDirection: "column",
   },
   contentContainer: {

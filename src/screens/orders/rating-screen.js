@@ -6,7 +6,6 @@ import {
     Platform,
     KeyboardAvoidingView,
     StatusBar,
-    SafeAreaView,
     ScrollView,
 } from "react-native";
 import React from "react";
@@ -27,7 +26,7 @@ export default function RatingScreen({ navigation }) {
             style={styles.parent}
             behavior={Platform.OS === "ios" ? "padding" : null}
         >
-            <SafeAreaView style={styles.container}>
+            <View style={styles.container}>
                 <ScrollView style={{ flex: 1, marginBottom: 90 }}>
                     <View style={styles.topContainer}>
                         <TouchableOpacity onPress={() => navigation.goBack()}>
@@ -84,7 +83,7 @@ export default function RatingScreen({ navigation }) {
                         </Text>
                     </TouchableOpacity>
                 </View>
-            </SafeAreaView>
+            </View>
         </KeyboardAvoidingView >
     );
 }
@@ -98,7 +97,6 @@ const styles = StyleSheet.create({
     },
     container: {
         flex: 1,
-        marginTop: StatusBar.currentHeight,
         flexDirection: "column",
 
     },

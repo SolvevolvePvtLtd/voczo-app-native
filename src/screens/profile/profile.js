@@ -5,8 +5,8 @@ import {
   TouchableOpacity,
   Platform,
   StatusBar,
+  Image,
   KeyboardAvoidingView,
-  SafeAreaView,
 } from "react-native";
 // import Animated from "react-native-reanimated";
 // import BottomSheet from "reanimated-bottom-sheet";
@@ -26,7 +26,7 @@ export default function Profile({ navigation }) {
     <KeyboardAvoidingView
       style={styles.profileParentView}
       behavior={Platform.OS === "ios" ? "padding" : "height"}>
-      <SafeAreaView style={styles.container}>
+      <View style={styles.container}>
         <View style={styles.topContainer}>
           <TouchableOpacity onPress={() => navigation.goBack()}>
             <BackNavigationIcon width={24} height={24} />
@@ -47,7 +47,7 @@ export default function Profile({ navigation }) {
               <AngleRight width={20} height={20} />
             </TouchableOpacity>
           </View>
-          {/* <View style={styles.UserProfileImage}>
+          <View style={styles.UserProfileImage}>
             <TouchableOpacity
               onPress={() => {
                 // navigation.navigate({ name: "PROFILE" });
@@ -57,16 +57,16 @@ export default function Profile({ navigation }) {
                 source={require("../../../assets/photo.jpg")}
               />
             </TouchableOpacity>
-          </View> */}
+          </View>
         </View>
         <View style={styles.profileOrdersParent}>
           <View style={styles.profileDivider}></View>
-          <TouchableOpacity style={styles.profileContentParent}>
+          {/* <TouchableOpacity style={styles.profileContentParent}>
             <View style={styles.profileContentContainer}>
               <YourOrdersIcon width={22} height={22} />
             </View>
             <Text style={styles.profileContentText}>My Favourites</Text>
-          </TouchableOpacity>
+          </TouchableOpacity> */}
           <TouchableOpacity
             style={styles.profileContentParent}
             onPress={() => {
@@ -77,7 +77,9 @@ export default function Profile({ navigation }) {
             </View>
             <Text style={styles.profileContentText}>Address Book</Text>
           </TouchableOpacity>
-          <TouchableOpacity style={styles.profileContentParent}>
+          <TouchableOpacity style={styles.profileContentParent} onPress={() => {
+            navigation.navigate({ name: "REFER_A_SHOP" });
+          }}>
             <View style={styles.profileContentContainer}>
               <ReferShopIcon width={22} height={22} />
             </View>
@@ -118,7 +120,7 @@ export default function Profile({ navigation }) {
           initialSnap={1}
           borderRadius={10}
           renderContent={renderContent}></BottomSheet> */}
-      </SafeAreaView>
+      </View>
     </KeyboardAvoidingView>
   );
 }
@@ -132,7 +134,6 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     // height: "100%",
-    marginTop: StatusBar.currentHeight,
     flexDirection: "column",
     backgroundColor: "white",
     // alignItems: "center",

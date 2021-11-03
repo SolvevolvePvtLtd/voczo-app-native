@@ -3,7 +3,6 @@ import {
   StyleSheet,
   Text,
   View,
-  SafeAreaView,
   TextInput,
   TouchableOpacity,
   KeyboardAvoidingView,
@@ -17,7 +16,7 @@ export default function Login({ navigation }) {
       style={styles.parent}
       behavior={Platform.OS === "ios" ? "padding" : "height"}
     >
-      <SafeAreaView style={styles.container}>
+      <View style={styles.container}>
         <View style={{ flex: 1, justifyContent: "flex-end", marginBottom: 30 }}>
           <CountryTextInput
             keyboardType="number-pad"
@@ -38,7 +37,7 @@ export default function Login({ navigation }) {
             By continuing, you agree to our Terms of Service and Privacy Policy
           </Text>
         </View>
-      </SafeAreaView>
+      </View>
     </KeyboardAvoidingView>
   );
 }

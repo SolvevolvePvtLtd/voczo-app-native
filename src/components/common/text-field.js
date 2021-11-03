@@ -80,6 +80,8 @@ const styles = StyleSheet.create({
     paddingEnd: 10,
     height: 48,
     width: "100%",
+    fontFamily: "fontSemiBold",
+    fontSize: 15,
   },
   countryCode: {
     fontWeight: "bold",

@@ -7,7 +7,6 @@ import {
   Platform,
   KeyboardAvoidingView,
   StatusBar,
-  SafeAreaView,
   ScrollView,
 } from "react-native";
 
@@ -19,7 +18,7 @@ import MenuVertical from "../../../assets/icons/menuVertical.svg";
 
 export default function CollapsibleAddressBook({ navigation }) {
   return (
-    <SafeAreaView style={styles.container}>
+    <View style={styles.container}>
       <ScrollView>
         <TouchableOpacity style={styles.addNewAddressContainer}>
           <AddIconColored width={17} height={17} />
@@ -87,7 +86,7 @@ export default function CollapsibleAddressBook({ navigation }) {
           <View style={styles.dividerLine}></View>
         </View>
       </ScrollView>
-    </SafeAreaView>
+    </View>
   );
 }
 

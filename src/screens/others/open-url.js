@@ -8,7 +8,6 @@ import {
     Platform,
     KeyboardAvoidingView,
     StatusBar,
-    SafeAreaView,
     Alert,
 } from "react-native";
 import BackNavigationIcon from "../../../assets/icons/BackNavigationIcon.svg";
@@ -19,7 +18,7 @@ export default function OpenUrl({ route, navigation }) {
             style={styles.parent}
             behavior={Platform.OS === "ios" ? "padding" : "height"}
         >
-            <SafeAreaView style={styles.container}>
+            <View style={styles.container}>
                 <View style={styles.topContainer}>
                     <TouchableOpacity onPress={() => navigation.goBack()}>
                         <BackNavigationIcon width={24} height={24} />
@@ -31,7 +30,7 @@ export default function OpenUrl({ route, navigation }) {
                 <View style={styles.dividerLine}></View>
                 <WebView source={{ uri: route.params.url }} />
                 {/* { height: "100%", width: "100%" } */}
-            </SafeAreaView>
+            </View>
         </KeyboardAvoidingView>
     )
 };
@@ -43,7 +42,6 @@ const styles = StyleSheet.create({
     },
     container: {
         flex: 1,
-        marginTop: StatusBar.currentHeight,
         flexDirection: "column",
     },
     topContainer: {

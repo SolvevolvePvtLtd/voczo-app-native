@@ -2,7 +2,6 @@ import {
   StyleSheet,
   Text,
   View,
-  SafeAreaView,
   StatusBar,
 
 } from "react-native";
@@ -14,7 +13,7 @@ import React from "react";
 export default function OrdersList({ navigation }) {
 
   return (
-    <SafeAreaView style={styles.parent}>
+    <View style={styles.parent}>
       <Text style={styles.titleText} numberOfLines={1}>
         Your Orders
       </Text>
@@ -33,7 +32,7 @@ export default function OrdersList({ navigation }) {
           <PastOrders navigation={navigation} />
         </View>
       </ScrollView>
-    </SafeAreaView>
+    </View>
   );
 }
 
@@ -41,7 +40,6 @@ export default function OrdersList({ navigation }) {
 const styles = StyleSheet.create({
   parent: {
     flex: 1,
-    marginTop: StatusBar.currentHeight,
     flexDirection: "column",
     // backgroundColor: "yellow",
     // paddingHorizontal: 10,    

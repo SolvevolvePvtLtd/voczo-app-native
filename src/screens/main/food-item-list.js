@@ -6,7 +6,6 @@ import {
   Image,
   KeyboardAvoidingView,
   Platform,
-  SafeAreaView,
   StatusBar,
   StyleSheet,
   Text,
@@ -62,7 +61,7 @@ export default function FoodItemList({ navigation }) {
     <KeyboardAvoidingView
       style={styles.groceriesParentView}
       behavior={Platform.OS === "ios" ? "padding" : null}>
-      <SafeAreaView style={styles.container}>
+      <View style={styles.container}>
         <View style={styles.topContainer}>
           <TouchableOpacity
             style={styles.BackNavigationContainer}
@@ -70,12 +69,12 @@ export default function FoodItemList({ navigation }) {
             <BackNavigationIcon width={24} height={24} />
           </TouchableOpacity>
           <View style={styles.IconContainer}>
-            <TouchableOpacity style={styles.SearchNavigationContainer}>
+            {/* <TouchableOpacity style={styles.SearchNavigationContainer}>
               <SearchIcon width={24} height={24} />
-            </TouchableOpacity>
-            <TouchableOpacity style={styles.HeartNavigationContainer}>
+            </TouchableOpacity> */}
+            {/* <TouchableOpacity style={styles.HeartNavigationContainer}>
               <HeartIcon width={24} height={24} />
-            </TouchableOpacity>
+            </TouchableOpacity> */}
           </View>
         </View>
         <View style={styles.shopDetailsContainer}>
@@ -157,7 +156,7 @@ export default function FoodItemList({ navigation }) {
             <PlaceOrder />
           </View>
         </BottomSheet>
-      </SafeAreaView>
+      </View>
     </KeyboardAvoidingView>
   );
 }
@@ -169,7 +168,6 @@ const styles = StyleSheet.create({
   },
   container: {
     flex: 1,
-    paddingTop: StatusBar.currentHeight,
     flexDirection: "column",
     // backgroundColor: "yellow",
     // alignItems: "center",
