@@ -43,6 +43,8 @@ const styles = StyleSheet.create({
     paddingEnd: 10,
     height: 48,
     width: "100%",
+    fontSize: 18,
+    fontFamily: "fontRegular",
   },
   countryCode: {
     fontWeight: "bold",

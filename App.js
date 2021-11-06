@@ -1,5 +1,5 @@
 import React from "react";
-import { StatusBar } from "react-native";
+import { StatusBar } from "expo-status-bar";
 import { NavigationContainer } from "@react-navigation/native";
 import { createStackNavigator } from "@react-navigation/stack";
 import { SafeAreaView, View } from "react-native";
@@ -10,7 +10,10 @@ import Profile from "./src/screens/profile";
 import Orders from "./src/screens/orders";
 import RatingScreen from "./src/screens/orders/rating-screen";
 import { FoodItemList } from "./src/screens/main";
+import Login from "./src/screens/auth/login";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
+// import { ApolloProvider } from "@apollo/client";
+// import client from "./src/graphql/ApolloProvider";
 
 const ParentStack = createStackNavigator();
 const LoginStack = createStackNavigator();
@@ -33,16 +36,29 @@ export default class App extends React.Component {
     if (this.state.fontsLoaded) {
       return (
         <GestureHandlerRootView style={{ width: "100%", height: "100%" }}>
-          <SafeAreaView style={{
-            flex: 1,
-            marginTop: StatusBar.currentHeight,
-            flexDirection: "column",
-          }}>
-            <NavigationContainer ref={navigationRef}>
-              {/* <LoginStack.Navigator>
+          {/* <ApolloProvider client={client}> */}
+          <NavigationContainer ref={navigationRef}>
+            <StatusBar
+              backgroundColor="transparent"
+              style="light"
+              animated={true}
+              translucent={true}
+            />
+            <LoginStack.Navigator>
               <LoginStack.Screen name="LOGIN" component={Login}
                 options={{ headerShown: false }} />
-            </LoginStack.Navigator> */}
+            </LoginStack.Navigator>
+            {/* <SafeAreaView style={{
+              flex: 1,
+              marginTop: StatusBar.currentHeight,
+              flexDirection: "column",
+            }}>
+              <StatusBar
+                backgroundColor="transparent"
+                style="dark"
+                animated={true}
+                translucent={false}
+              />
               <ParentStack.Navigator>
                 <ParentStack.Screen
                   name="MAIN"
@@ -66,8 +82,9 @@ export default class App extends React.Component {
                 />
 
               </ParentStack.Navigator>
-            </NavigationContainer>
-          </SafeAreaView>
+            </SafeAreaView> */}
+          </NavigationContainer>
+          {/* </ApolloProvider> */}
         </GestureHandlerRootView>
       );
     } else {

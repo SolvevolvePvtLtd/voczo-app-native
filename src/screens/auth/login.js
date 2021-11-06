@@ -9,12 +9,13 @@ import {
 } from "react-native";
 import VzButton from "../../components/common/vz-button";
 import CountryTextInput from "../../../src/components/common/country-text-input";
+import { StatusBar } from "expo-status-bar";
 
 export default function Login({ navigation }) {
   return (
     <KeyboardAvoidingView
       style={styles.parent}
-      behavior={Platform.OS === "ios" ? "padding" : "height"}
+      behavior={Platform.OS === "ios" ? "padding" : null}
     >
       <View style={styles.container}>
         <View style={{ flex: 1, justifyContent: "flex-end", marginBottom: 30 }}>
@@ -48,7 +49,7 @@ const styles = StyleSheet.create({
     backgroundColor: "darkorange",
   },
   container: {
-    padding: 20,
+    padding: 10,
     flex: 1,
     marginHorizontal: 20,
     flexDirection: "column",
