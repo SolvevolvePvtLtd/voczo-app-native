@@ -12,8 +12,8 @@ import RatingScreen from "./src/screens/orders/rating-screen";
 import { FoodItemList } from "./src/screens/main";
 import Login from "./src/screens/auth/login";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
-// import { ApolloProvider } from "@apollo/client";
-// import client from "./src/graphql/ApolloProvider";
+import { ApolloProvider } from "@apollo/client";
+import client from "./src/graphql/ApolloProvider";
 
 const ParentStack = createStackNavigator();
 const LoginStack = createStackNavigator();
@@ -36,19 +36,19 @@ export default class App extends React.Component {
     if (this.state.fontsLoaded) {
       return (
         <GestureHandlerRootView style={{ width: "100%", height: "100%" }}>
-          {/* <ApolloProvider client={client}> */}
-          <NavigationContainer ref={navigationRef}>
-            <StatusBar
-              backgroundColor="transparent"
-              style="light"
-              animated={true}
-              translucent={true}
-            />
-            <LoginStack.Navigator>
-              <LoginStack.Screen name="LOGIN" component={Login}
-                options={{ headerShown: false }} />
-            </LoginStack.Navigator>
-            {/* <SafeAreaView style={{
+          <ApolloProvider client={client}>
+            <NavigationContainer ref={navigationRef}>
+              <StatusBar
+                backgroundColor="transparent"
+                style="light"
+                animated={true}
+                translucent={true}
+              />
+              <LoginStack.Navigator>
+                <LoginStack.Screen name="LOGIN" component={Login}
+                  options={{ headerShown: false }} />
+              </LoginStack.Navigator>
+              {/* <SafeAreaView style={{
               flex: 1,
               marginTop: StatusBar.currentHeight,
               flexDirection: "column",
@@ -83,8 +83,8 @@ export default class App extends React.Component {
 
               </ParentStack.Navigator>
             </SafeAreaView> */}
-          </NavigationContainer>
-          {/* </ApolloProvider> */}
+            </NavigationContainer>
+          </ApolloProvider>
         </GestureHandlerRootView>
       );
     } else {

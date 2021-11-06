@@ -1,0 +1,17 @@
+overwrite: true
+schema:
+  - http://localhost:3030
+    # headers:
+    #   Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJQbGFubmVyQXV0aCIsInN1YiI6IjNkNDY0Mzk5LTFjOTUtNGFhOC04ZWZlLTlkZDBmYTYzZGFmMC9hbWFnaS1kZW1vLzkwIiwicm9sZSI6InNjaGVkdWxlciIsImlhdCI6MTYzNTgzODk4NCwiZXhwIjoxNjM1ODUwOTg0LCJodHRwczovL2hhc3VyYS5pby9qd3QvY2xhaW1zIjp7IngtaGFzdXJhLWFsbG93ZWQtcm9sZXMiOlsic2NoZWR1bGVyIl0sIngtaGFzdXJhLWRlZmF1bHQtcm9sZSI6InNjaGVkdWxlciIsIngtaGFzdXJhLXVzZXItaWQiOiI5MCIsIngtaGFzdXJhLXRlbmFudC1pZCI6ImFtYWdpLWRlbW8iLCJ4LWhhc3VyYS1mZWVkLWlkcyI6InsyMCwyM30ifX0.WX0l_MnDAfXZN6xdNUOezOM1ADhAidv7WRFE7gY0qNU
+documents:
+  - "src/**/*.graphql"
+generates:
+  src/graphql.tsx:
+    plugins:
+      - "time"
+      - "typescript"
+      - "typescript-operations"
+      - "typescript-react-apollo"
+  ./graphql.schema.json:
+    plugins:
+      - "introspection"
