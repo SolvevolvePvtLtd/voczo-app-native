@@ -152,11 +152,13 @@ export default function FoodItemList({ navigation }: any) {
           <Collapsible collapsed={collapsed}>
             <CollapsibleAddressBook />
           </Collapsible>
-          <BottomSheetScrollView style={styles.scrollContentContainer}>
-            <CartComponent />
-          </BottomSheetScrollView>
-          <View style={styles.PlaceOrderParent}>
-            <PlaceOrder />
+          <View style={{ flex: 1 }}>
+            <BottomSheetScrollView style={styles.scrollContentContainer}>
+              <CartComponent />
+            </BottomSheetScrollView>
+            <View style={styles.PlaceOrderParent}>
+              <PlaceOrder />
+            </View>
           </View>
         </BottomSheet>
       </View>
@@ -165,8 +167,7 @@ export default function FoodItemList({ navigation }: any) {
 }
 const styles = StyleSheet.create({
   groceriesParentView: {
-    height: "100%",
-    width: "100%",
+    flex: 1,
     backgroundColor: "white",
   },
   container: {
@@ -365,16 +366,16 @@ const styles = StyleSheet.create({
   },
   scrollContentContainer: {
     backgroundColor: "white",
-    marginBottom: 99,
+    marginBottom: 105,
   },
   PlaceOrderParent: {
     width: "100%",
     height: 100,
-    // backgroundColor: "red",
+    backgroundColor: "#ffffff",
     position: "absolute",
     bottom: 0,
     paddingBottom: Platform.OS === "ios" ? 30 : 20,
-    paddingTop: 18,
+    paddingTop: 20,
     borderTopWidth: 1,
     borderTopColor: "#f3f3f3",
     // justifyContent: "space-between",

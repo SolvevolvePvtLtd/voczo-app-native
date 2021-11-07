@@ -4,18 +4,35 @@ import { StyleSheet, Text, TouchableOpacity } from "react-native";
 
 export default function VzButton(props: InferProps<typeof VzButton.propTypes>) {
   return (
-    <TouchableOpacity style={styles.button} onPress={props.onClick}>
-      <Text style={styles.buttonText}>{props.text}</Text>
-    </TouchableOpacity>
+    <TouchableOpacity style={{
+      ...styles.button,
+      backgroundColor: props.backgroundColor,
+    }} onPress={props.onClick} >
+      <Text style={{
+        ...styles.buttonText,
+        color: props.textColor,
+      }}>{props.text}</Text>
+    </TouchableOpacity >
   );
 }
 
 VzButton.propTypes = {
   text: PropTypes.string.isRequired,
-  onClick: {
-    type: PropTypes.func.isRequired,
-    default: () => { },
+  backgroundColor: {
+    type: PropTypes.string,
   },
+  textColor: {
+    type: PropTypes.string,
+  },
+  onClick: {
+    type: PropTypes.func,
+  },
+};
+
+VzButton.defaultProps = {
+  backgroundColor: "#000000",
+  textColor: "#ffffff",
+  onClick: () => { },
 };
 
 const styles = StyleSheet.create({
@@ -29,5 +46,7 @@ const styles = StyleSheet.create({
   },
   buttonText: {
     color: "#fff",
+    fontSize: 16,
+    fontFamily: "fontSemiBold",
   },
 });

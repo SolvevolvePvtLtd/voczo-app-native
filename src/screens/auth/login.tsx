@@ -1,32 +1,73 @@
-import React from "react";
+import React, { useCallback, useEffect } from "react";
 import {
   StyleSheet,
   Text,
   View,
   KeyboardAvoidingView,
   Platform,
+  Keyboard
 } from "react-native";
 import VzButton from "../../components/common/vz-button";
 import CountryTextInput from "../../components/common/country-text-input";
+import { useSendOtpMutation } from "../../graphql";
+import LogoText from "../../../assets/logo-text.svg";
 
 export default function Login({ navigation }: any) {
+
+  const [sendOTP, { data, loading, error }] = useSendOtpMutation();
+
+  const [phoneNumber, setPhoneNumber] = React.useState("");
+
+  const initiatePhoneLogin = useCallback(() => {
+    sendOTP({
+      variables: {
+        phone: `91${phoneNumber}`,
+      }
+    });
+  }, [phoneNumber])
+
+  useEffect(() => {
+    if (data && data.sendPhoneOtp.status) {
+      navigation.navigate("OTP", {
+        phoneNumber: phoneNumber,
+        // otp: data.sendOTP.otp,
+        // otpId: data.sendOTP.id
+      });
+    }
+  }, [data, phoneNumber, navigation]);
+
   return (
     <KeyboardAvoidingView
       style={styles.parent}
       behavior={Platform.OS === "ios" ? "padding" : undefined}
     >
       <View style={styles.container}>
-        <View style={{ flex: 1, justifyContent: "flex-end", marginBottom: 30 }}>
+
+        <View style={{
+          flex: 1,
+          justifyContent: "center",
+          marginTop: 40,
+
+        }}>
+          <View style={{ height: 30 }}>
+            <LogoText />
+          </View>
+        </View>
+        <View style={{
+          justifyContent: "flex-end",
+          marginBottom: 30,
+        }}>
           <CountryTextInput
+            isEditable={!loading}
             returnKeyType="done"
             placeholder="Phone Number"
-            onChangeText={(text: string) => console.log("Changed:", text)}
+            onChangeText={(text: string) => setPhoneNumber(text)}
           />
           <VzButton
             text="Send OTP"
-            onClick={() => {
-              console.log("VzButton click");
-            }}
+            backgroundColor="#22110C"
+            textColor="#fff"
+            onClick={() => initiatePhoneLogin()}
           ></VzButton>
 
           <View style={styles.divider} />
@@ -36,14 +77,14 @@ export default function Login({ navigation }: any) {
           </Text>
         </View>
       </View>
-    </KeyboardAvoidingView>
+    </KeyboardAvoidingView >
   );
 }
 
 const styles = StyleSheet.create({
   parent: {
     flex: 1,
-    backgroundColor: "darkorange",
+    backgroundColor: "#FDCC41",
   },
   container: {
     padding: 10,
@@ -61,13 +102,13 @@ const styles = StyleSheet.create({
     padding: 10,
   },
   divider: {
-    height: 1,
+    height: 2,
     marginTop: 32,
-    backgroundColor: "rgba(255, 255, 255, 0.3)",
+    backgroundColor: "rgba(0, 0, 0, 0.1)",
   },
   terms: {
     textAlign: "center",
-    color: "rgba(255, 255, 255, 0.7)",
+    color: "rgba(0, 0, 0, 0.7)",
     marginTop: 28,
   },
 });

@@ -6,18 +6,20 @@ export default function CountryTextInput({
   isEditable,
   returnKeyType,
   placeholder,
-  onChangeText
+  onChangeText,
+  maxLength
 }: InferProps<typeof CountryTextInput.propTypes>) {
   return (
     <View style={styles.inputParent}>
       <Text style={styles.countryCode}>+91</Text>
       <TextInput
         editable={isEditable}
-        keyboardType="number-pad"
-        returnKeyType={returnKeyType}
         style={styles.input}
+        keyboardType="number-pad"
         placeholder={placeholder}
         onChangeText={onChangeText}
+        returnKeyType={returnKeyType}
+        maxLength={maxLength}
       />
     </View>
   );
@@ -26,21 +28,28 @@ export default function CountryTextInput({
 CountryTextInput.propTypes = {
   isEditable: {
     type: PropTypes.bool,
-    default: true
   },
   returnKeyType: {
     type: PropTypes.string,
-    default: "done"
   },
   placeholder: {
     type: PropTypes.string,
-    default: "Enter your mobile number"
   },
   onChangeText: {
     type: PropTypes.func,
-    default: () => { }
-  }
+  },
+  maxLength: {
+    type: PropTypes.number,
+  },
 };
+
+CountryTextInput.defaultProps = {
+  isEditable: true,
+  returnKeyType: "done",
+  placeholder: "Enter your mobile number",
+  onChangeText: () => { },
+  maxLength: 10,
+}
 
 const styles = StyleSheet.create({
   inputParent: {
@@ -52,7 +61,7 @@ const styles = StyleSheet.create({
     borderRadius: 10,
     paddingEnd: 20,
     borderWidth: 1.5,
-    borderColor: "#ddd",
+    borderColor: "rgba(34, 17, 12, 1)",
     backgroundColor: "#fff",
   },
   input: {

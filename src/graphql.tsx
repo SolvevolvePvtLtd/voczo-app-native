@@ -5,7 +5,7 @@ export type Exact<T extends { [key: string]: unknown }> = { [K in keyof T]: T[K]
 export type MakeOptional<T, K extends keyof T> = Omit<T, K> & { [SubKey in K]?: Maybe<T[SubKey]> };
 export type MakeMaybe<T, K extends keyof T> = Omit<T, K> & { [SubKey in K]: Maybe<T[SubKey]> };
 const defaultOptions =  {}
-// Generated on 2021-11-06T22:59:12+05:30
+// Generated on 2021-11-07T10:48:59+05:30
 
 /** All built-in and custom scalars, mapped to their actual values */
 export type Scalars = {
@@ -334,43 +334,46 @@ export type User = {
   uid: Scalars['String'];
 };
 
-export type Unnamed_1_MutationVariables = Exact<{ [key: string]: never; }>;
+export type SendOtpMutationVariables = Exact<{
+  phone: Scalars['String'];
+}>;
 
 
-export type Unnamed_1_Mutation = { __typename?: 'Mutation', sendPhoneOtp: { __typename?: 'Status', data?: string | null | undefined, status: boolean, message?: string | null | undefined } };
+export type SendOtpMutation = { __typename?: 'Mutation', sendPhoneOtp: { __typename?: 'Status', data?: string | null | undefined, status: boolean, message?: string | null | undefined } };
 
 
-export const Document = gql`
-    mutation {
-  sendPhoneOtp(phone: "917278872669") {
+export const SendOtpDocument = gql`
+    mutation SendOTP($phone: String!) {
+  sendPhoneOtp(phone: $phone) {
     data
     status
     message
   }
 }
     `;
-export type MutationFn = Apollo.MutationFunction<Mutation, MutationVariables>;
+export type SendOtpMutationFn = Apollo.MutationFunction<SendOtpMutation, SendOtpMutationVariables>;
 
 /**
- * __useMutation__
+ * __useSendOtpMutation__
  *
- * To run a mutation, you first call `useMutation` within a React component and pass it any options that fit your needs.
- * When your component renders, `useMutation` returns a tuple that includes:
+ * To run a mutation, you first call `useSendOtpMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `useSendOtpMutation` returns a tuple that includes:
  * - A mutate function that you can call at any time to execute the mutation
  * - An object with fields that represent the current status of the mutation's execution
  *
  * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
  *
  * @example
- * const [mutation, { data, loading, error }] = useMutation({
+ * const [sendOtpMutation, { data, loading, error }] = useSendOtpMutation({
  *   variables: {
+ *      phone: // value for 'phone'
  *   },
  * });
  */
-export function useMutation(baseOptions?: Apollo.MutationHookOptions<Mutation, MutationVariables>) {
+export function useSendOtpMutation(baseOptions?: Apollo.MutationHookOptions<SendOtpMutation, SendOtpMutationVariables>) {
         const options = {...defaultOptions, ...baseOptions}
-        return Apollo.useMutation<Mutation, MutationVariables>(Document, options);
+        return Apollo.useMutation<SendOtpMutation, SendOtpMutationVariables>(SendOtpDocument, options);
       }
-export type MutationHookResult = ReturnType<typeof useMutation>;
-export type MutationResult = Apollo.MutationResult<Mutation>;
-export type MutationOptions = Apollo.BaseMutationOptions<Mutation, MutationVariables>;
+export type SendOtpMutationHookResult = ReturnType<typeof useSendOtpMutation>;
+export type SendOtpMutationResult = Apollo.MutationResult<SendOtpMutation>;
+export type SendOtpMutationOptions = Apollo.BaseMutationOptions<SendOtpMutation, SendOtpMutationVariables>;

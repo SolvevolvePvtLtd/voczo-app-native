@@ -1,7 +1,0 @@
-mutation {
-  sendPhoneOtp(phone: "917278872669") {
-    data
-    status
-    message
-  }
-}

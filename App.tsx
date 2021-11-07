@@ -39,7 +39,9 @@ export default class App extends React.Component {
         <GestureHandlerRootView style={{ width: "100%", height: "100%" }}>
           <ApolloProvider client={client}>
             <NavigationContainer ref={navigationRef}>
-              {/* <StatusBar
+
+              {/* // Auth section start */}
+              <StatusBar
                 backgroundColor="transparent"
                 style="light"
                 animated={true}
@@ -48,8 +50,12 @@ export default class App extends React.Component {
               <LoginStack.Navigator>
                 <LoginStack.Screen name="LOGIN" component={Login}
                   options={{ headerShown: false }} />
-              </LoginStack.Navigator> */}
-              <SafeAreaView style={{
+              </LoginStack.Navigator>
+              {/* // Auth section end */}
+
+
+              {/* // main section start */}
+              {/* <SafeAreaView style={{
                 flex: 1,
                 marginTop: StatusBarNative.currentHeight,
                 flexDirection: "column",
@@ -83,7 +89,9 @@ export default class App extends React.Component {
                   />
 
                 </ParentStack.Navigator>
-              </SafeAreaView>
+              </SafeAreaView> */}
+              {/* // main section end */}
+
             </NavigationContainer>
           </ApolloProvider>
         </GestureHandlerRootView>
