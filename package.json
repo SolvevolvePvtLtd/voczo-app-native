@@ -1,6 +1,6 @@
 {
   "private": true,
-  "name": "Delivery",
+  "name": "voczo",
   "main": "node_modules/expo/AppEntry.js",
   "scripts": {
     "start": "expo start",
@@ -59,6 +59,7 @@
     "@types/expo": "^33.0.1",
     "@types/react": "^17.0.34",
     "@types/react-native": "^0.66.2",
+    "@types/react-native-snap-carousel": "^3.8.5",
     "babel-plugin-module-resolver": "^4.1.0"
   }
 }

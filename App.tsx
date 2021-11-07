@@ -1,5 +1,6 @@
 import React from "react";
 import { StatusBar } from "expo-status-bar";
+import { StatusBar as StatusBarNative } from "react-native";
 import { NavigationContainer } from "@react-navigation/native";
 import { createStackNavigator } from "@react-navigation/stack";
 import { SafeAreaView, View } from "react-native";
@@ -38,7 +39,7 @@ export default class App extends React.Component {
         <GestureHandlerRootView style={{ width: "100%", height: "100%" }}>
           <ApolloProvider client={client}>
             <NavigationContainer ref={navigationRef}>
-              <StatusBar
+              {/* <StatusBar
                 backgroundColor="transparent"
                 style="light"
                 animated={true}
@@ -47,42 +48,42 @@ export default class App extends React.Component {
               <LoginStack.Navigator>
                 <LoginStack.Screen name="LOGIN" component={Login}
                   options={{ headerShown: false }} />
-              </LoginStack.Navigator>
-              {/* <SafeAreaView style={{
-              flex: 1,
-              marginTop: StatusBar.currentHeight,
-              flexDirection: "column",
-            }}>
-              <StatusBar
-                backgroundColor="transparent"
-                style="dark"
-                animated={true}
-                translucent={false}
-              />
-              <ParentStack.Navigator>
-                <ParentStack.Screen
-                  name="MAIN"
-                  component={MainPage}
-                  options={{ headerShown: false }}
+              </LoginStack.Navigator> */}
+              <SafeAreaView style={{
+                flex: 1,
+                marginTop: StatusBarNative.currentHeight,
+                flexDirection: "column",
+              }}>
+                <StatusBar
+                  backgroundColor="transparent"
+                  style="dark"
+                  animated={true}
+                  translucent={false}
                 />
-                <ParentStack.Screen
-                  name="PROFILE_STACK"
-                  component={Profile}
-                  options={{ headerShown: false }}
-                />
-                <ParentStack.Screen
-                  name="FOOD_ITEM_LIST"
-                  component={FoodItemList}
-                  options={{ headerShown: false }}
-                />
-                <ParentStack.Screen
-                  name="ORDER_RATING"
-                  component={RatingScreen}
-                  options={{ headerShown: false }}
-                />
+                <ParentStack.Navigator>
+                  <ParentStack.Screen
+                    name="MAIN"
+                    component={MainPage}
+                    options={{ headerShown: false }}
+                  />
+                  <ParentStack.Screen
+                    name="PROFILE_STACK"
+                    component={Profile}
+                    options={{ headerShown: false }}
+                  />
+                  <ParentStack.Screen
+                    name="FOOD_ITEM_LIST"
+                    component={FoodItemList}
+                    options={{ headerShown: false }}
+                  />
+                  <ParentStack.Screen
+                    name="ORDER_RATING"
+                    component={RatingScreen}
+                    options={{ headerShown: false }}
+                  />
 
-              </ParentStack.Navigator>
-            </SafeAreaView> */}
+                </ParentStack.Navigator>
+              </SafeAreaView>
             </NavigationContainer>
           </ApolloProvider>
         </GestureHandlerRootView>
