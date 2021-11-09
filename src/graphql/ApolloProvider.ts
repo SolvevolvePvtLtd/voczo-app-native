@@ -4,7 +4,7 @@ import { ApolloClient, InMemoryCache, ApolloProvider, HttpLink } from '@apollo/c
 // Initialize Apollo Client
 const client = new ApolloClient({
     link: new HttpLink({
-        uri: 'http://localhost:3030/graphql',
+        uri: 'https://api-dev.voczo.com',
         credentials: 'same-origin',
     }),
     cache: new InMemoryCache()

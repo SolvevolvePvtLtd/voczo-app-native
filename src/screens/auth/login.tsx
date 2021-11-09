@@ -1,114 +1,145 @@
-import React, { useCallback, useEffect } from "react";
+import React, { useCallback, useEffect } from 'react';
 import {
   StyleSheet,
   Text,
   View,
   KeyboardAvoidingView,
   Platform,
-  Keyboard
-} from "react-native";
-import VzButton from "../../components/common/vz-button";
-import CountryTextInput from "../../components/common/country-text-input";
-import { useSendOtpMutation } from "../../graphql";
-import LogoText from "../../../assets/logo-text.svg";
+  Keyboard,
+} from 'react-native';
+import VzButton from '../../components/common/vz-button';
+import CountryTextInput from '../../components/common/country-text-input';
+import { useSendOtpMutation } from '../../graphql';
+import LogoText from '../../../assets/logo-text.svg';
+import { StatusBar } from 'expo-status-bar';
+import SystemNavigationBar from 'react-native-system-navigation-bar';
 
-export default function Login({ navigation }: any) {
-
+export default function LoginPage({ navigation }: any) {
   const [sendOTP, { data, loading, error }] = useSendOtpMutation();
 
-  const [phoneNumber, setPhoneNumber] = React.useState("");
+  const [phoneNumber, setPhoneNumber] = React.useState('');
 
-  const initiatePhoneLogin = useCallback(() => {
-    sendOTP({
-      variables: {
-        phone: `91${phoneNumber}`,
-      }
-    });
-  }, [phoneNumber])
+  const initiatePhoneLogin = useCallback(async () => {
+    try {
+      console.log('initiatePhoneLogin', `91${phoneNumber}`);
+      const sentOtp = await sendOTP({
+        variables: {
+          phone: `91${phoneNumber}`,
+        },
+      });
+      console.log('sentOtp', sentOtp);
+    } catch (error) {
+      console.log('initiatePhoneLogin error', error);
+    }
+  }, [phoneNumber]);
 
   useEffect(() => {
     if (data && data.sendPhoneOtp.status) {
-      navigation.navigate("OTP", {
-        phoneNumber: phoneNumber,
+      navigation.navigate('OTP', {
+        number: phoneNumber,
         // otp: data.sendOTP.otp,
         // otpId: data.sendOTP.id
       });
     }
   }, [data, phoneNumber, navigation]);
 
+  useEffect(() => {
+    if (error) {
+      console.log('REQ FAIL', error.stack);
+    }
+  }, [error]);
+
+  useEffect(() => {
+    try {
+      SystemNavigationBar.setNavigationColor('#FDCC41');
+    } catch (error) {}
+  }, []);
+
   return (
-    <KeyboardAvoidingView
-      style={styles.parent}
-      behavior={Platform.OS === "ios" ? "padding" : undefined}
-    >
-      <View style={styles.container}>
+    <>
+      <StatusBar
+        backgroundColor="transparent"
+        style="dark"
+        animated={true}
+        translucent={true}
+      />
+      <KeyboardAvoidingView
+        style={styles.parent}
+        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+      >
+        <View style={styles.container}>
+          <View
+            style={{
+              flex: 1,
+              justifyContent: 'center',
+              marginTop: 40,
+            }}
+          >
+            <View style={{ height: 30 }}>
+              <LogoText />
+            </View>
+          </View>
+          <View
+            style={{
+              justifyContent: 'flex-end',
+              marginBottom: 30,
+            }}
+          >
+            <CountryTextInput
+              isEditable={!loading}
+              returnKeyType="done"
+              placeholder="Phone Number"
+              onChangeText={(text: string) => setPhoneNumber(text)}
+            />
+            <VzButton
+              text="Send OTP"
+              backgroundColor="#22110C"
+              textColor="#fff"
+              isLoading={loading}
+              onClick={() => initiatePhoneLogin()}
+            ></VzButton>
 
-        <View style={{
-          flex: 1,
-          justifyContent: "center",
-          marginTop: 40,
+            <View style={styles.divider} />
 
-        }}>
-          <View style={{ height: 30 }}>
-            <LogoText />
+            <Text style={styles.terms}>
+              By continuing, you agree to our Terms of Service and Privacy
+              Policy
+            </Text>
           </View>
         </View>
-        <View style={{
-          justifyContent: "flex-end",
-          marginBottom: 30,
-        }}>
-          <CountryTextInput
-            isEditable={!loading}
-            returnKeyType="done"
-            placeholder="Phone Number"
-            onChangeText={(text: string) => setPhoneNumber(text)}
-          />
-          <VzButton
-            text="Send OTP"
-            backgroundColor="#22110C"
-            textColor="#fff"
-            onClick={() => initiatePhoneLogin()}
-          ></VzButton>
-
-          <View style={styles.divider} />
-
-          <Text style={styles.terms}>
-            By continuing, you agree to our Terms of Service and Privacy Policy
-          </Text>
-        </View>
-      </View>
-    </KeyboardAvoidingView >
+      </KeyboardAvoidingView>
+    </>
   );
 }
 
 const styles = StyleSheet.create({
   parent: {
     flex: 1,
-    backgroundColor: "#FDCC41",
+    backgroundColor: '#FDCC41',
   },
   container: {
     padding: 10,
     flex: 1,
     marginHorizontal: 20,
-    flexDirection: "column",
+    flexDirection: 'column',
   },
   input: {
     paddingStart: 20,
     height: 48,
     borderWidth: 1.5,
-    borderColor: "#ddd",
-    backgroundColor: "#fff",
+    borderColor: '#ddd',
+    backgroundColor: '#fff',
     borderRadius: 10,
     padding: 10,
   },
   divider: {
     height: 2,
     marginTop: 32,
-    backgroundColor: "rgba(0, 0, 0, 0.1)",
+    backgroundColor: 'rgba(0, 0, 0, 0.1)',
   },
   terms: {
-    textAlign: "center",
-    color: "rgba(0, 0, 0, 0.7)",
+    textAlign: 'center',
+    color: 'rgba(0, 0, 0, 0.7)',
     marginTop: 28,
   },
 });

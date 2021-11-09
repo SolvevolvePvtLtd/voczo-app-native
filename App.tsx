@@ -1,20 +1,17 @@
-import React from "react";
-import { StatusBar } from "expo-status-bar";
-import { StatusBar as StatusBarNative } from "react-native";
-import { NavigationContainer } from "@react-navigation/native";
-import { createStackNavigator } from "@react-navigation/stack";
-import { SafeAreaView, View } from "react-native";
-import fontLoader from "./src/components/common/font-loader";
-import { navigationRef } from "./src/navigation/root-navigator";
-import MainPage from "./src/screens/main";
-import Profile from "./src/screens/profile";
-import Orders from "./src/screens/orders";
-import RatingScreen from "./src/screens/orders/rating-screen";
-import { FoodItemList } from "./src/screens/main";
-import Login from "./src/screens/auth/login";
-import { GestureHandlerRootView } from "react-native-gesture-handler";
-import { ApolloProvider } from "@apollo/client";
-import client from "./src/graphql/ApolloProvider";
+import React from 'react';
+import { StatusBar } from 'expo-status-bar';
+import { NavigationContainer } from '@react-navigation/native';
+import { createStackNavigator } from '@react-navigation/stack';
+import { View, StatusBar as StatusBarNative, SafeAreaView } from 'react-native';
+import fontLoader from './src/components/common/font-loader';
+import { navigationRef } from './src/navigation/root-navigator';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
+import { ApolloProvider } from '@apollo/client';
+import client from './src/graphql/ApolloProvider';
+import AuthPage from './src/screens/auth';
+import MainPage, { FoodItemList } from './src/screens/main';
+import Profile from './src/screens/profile';
+import RatingScreen from './src/screens/orders/rating-screen';
 
 const ParentStack = createStackNavigator();
 const LoginStack = createStackNavigator();
@@ -36,10 +33,9 @@ export default class App extends React.Component {
   render() {
     if (this.state.fontsLoaded) {
       return (
-        <GestureHandlerRootView style={{ width: "100%", height: "100%" }}>
+        <GestureHandlerRootView style={{ width: '100%', height: '100%' }}>
           <ApolloProvider client={client}>
             <NavigationContainer ref={navigationRef}>
-
               {/* // Auth section start */}
               {/* <StatusBar
                 backgroundColor="transparent"
@@ -52,7 +48,6 @@ export default class App extends React.Component {
                   options={{ headerShown: false }} />
               </LoginStack.Navigator> */}
               {/* // Auth section end */}
-
 
               {/* // main section start */}
               <SafeAreaView style={{
@@ -86,11 +81,9 @@ export default class App extends React.Component {
                     component={RatingScreen}
                     options={{ headerShown: false }}
                   />
-
                 </ParentStack.Navigator>
               </SafeAreaView>
               {/* // main section end */}
-
             </NavigationContainer>
           </ApolloProvider>
         </GestureHandlerRootView>
