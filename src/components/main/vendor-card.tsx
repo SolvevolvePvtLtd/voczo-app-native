@@ -12,6 +12,8 @@ import Animated from "react-native-reanimated";
 import PropTypes, { InferProps } from "prop-types";
 import StarIcon from "../../../assets/icons/star.svg";
 
+
+
 export default function VendorCard(props: InferProps<typeof VendorCard.propTypes>) {
 
   const scaleInAnimated = new Animated.Value(0);
@@ -50,19 +52,26 @@ export default function VendorCard(props: InferProps<typeof VendorCard.propTypes
 
 VendorCard.propTypes = {
   vendorName: PropTypes.string.isRequired,
-  vendorImage: PropTypes.string.isRequired,
-  vendorCuisine: {
-    type: PropTypes.string,
-    default: "",
-  },
-  onClick: {
-    type: PropTypes.func.isRequired,
-    default: () => { },
-  },
-  ratingText: {
-    type: PropTypes.string,
-    default: "",
-  },
+  vendorImage: PropTypes.any.isRequired,
+  vendorCuisine: PropTypes.string,
+  ratingText: PropTypes.string,
+  onClick: PropTypes.func.isRequired,
+
+  // vendorCuisine: {
+  //   type: PropTypes.string,
+  // },
+  // onClick: {
+  //   type: PropTypes.func.isRequired,
+  //   default: () => { },
+  // },
+  // ratingText: {
+  //   type: PropTypes.string,
+  // },
+};
+VendorCard.defaultProps = {
+  vendorCuisine: "",
+  ratingText: "",
+  onClick: () => { },
 };
 
 const styles = StyleSheet.create({

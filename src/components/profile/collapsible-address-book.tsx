@@ -19,73 +19,101 @@ import MenuVertical from "../../../assets/icons/menuVertical.svg";
 export default function CollapsibleAddressBook() {
   return (
     <View style={styles.container}>
-      <ScrollView>
-        <TouchableOpacity style={styles.addNewAddressContainer}>
-          {/*// @ts-ignore */}
-          <AddIconColored width={17} height={17} />
-          <Text style={styles.addNewAddressText} numberOfLines={1}>
-            Add Address
-          </Text>
+      <ScrollView style={styles.scrollViewContainer}
+        contentContainerStyle={styles.contentContainer}>
+        <TouchableOpacity style={styles.existingAddressContainer}>
+          <View style={styles.imageAddressContainer}>
+            <MenuIcon Icon={LocationIcon} />
+          </View>
+          <View style={styles.detailsAddressContainer}>
+            <Text style={styles.detailsAddressName} numberOfLines={1}>
+              Miraz Home
+            </Text>
+            <Text style={styles.detailsAddress} numberOfLines={2}>
+              Winners Appartment, Law Gate, LPU, Near Addiction Villa
+            </Text>
+          </View>
         </TouchableOpacity>
         <View style={styles.dividerLine}></View>
-        <View style={styles.contentContainer}>
-          <TouchableOpacity style={styles.existingAddressContainer}>
-            <View style={styles.imageAddressContainer}>
-              <MenuIcon Icon={LocationIcon} />
-            </View>
-            <View style={styles.detailsAddressContainer}>
-              <Text style={styles.detailsAddressName} numberOfLines={1}>
-                Miraz Home
-              </Text>
-              <Text style={styles.detailsAddress} numberOfLines={2}>
-                Winners Appartment, Law Gate, LPU, Near Addiction Villa
-              </Text>
-            </View>
-          </TouchableOpacity>
-          <View style={styles.dividerLine}></View>
-          <TouchableOpacity style={styles.existingAddressContainer}>
-            <View style={styles.imageAddressContainer}>
-              <MenuIcon Icon={LocationIcon} />
-            </View>
-            <View style={styles.detailsAddressContainer}>
-              <Text style={styles.detailsAddressName} numberOfLines={1}>
-                Miraz Home
-              </Text>
-              <Text style={styles.detailsAddress} numberOfLines={2}>
-                Winners Appartment, Law Gate, LPU, Near Addiction Villa
-              </Text>
-            </View>
-          </TouchableOpacity>
-          <View style={styles.dividerLine}></View>
-          <TouchableOpacity style={styles.existingAddressContainer}>
-            <View style={styles.imageAddressContainer}>
-              <MenuIcon Icon={LocationIcon} />
-            </View>
-            <View style={styles.detailsAddressContainer}>
-              <Text style={styles.detailsAddressName} numberOfLines={1}>
-                Miraz Home
-              </Text>
-              <Text style={styles.detailsAddress} numberOfLines={2}>
-                Winners Appartment, Law Gate, LPU, Near Addiction Villa
-              </Text>
-            </View>
-          </TouchableOpacity>
-          <View style={styles.dividerLine}></View>
-          <TouchableOpacity style={styles.existingAddressContainer}>
-            <View style={styles.imageAddressContainer}>
-              <MenuIcon Icon={LocationIcon} />
-            </View>
-            <View style={styles.detailsAddressContainer}>
-              <Text style={styles.detailsAddressName} numberOfLines={1}>
-                Miraz Home
-              </Text>
-              <Text style={styles.detailsAddress} numberOfLines={2}>
-                Winners Appartment, Law Gate, LPU, Near Addiction Villa
-              </Text>
-            </View>
-          </TouchableOpacity>
-          <View style={styles.dividerLine}></View>
-        </View>
+        <TouchableOpacity style={styles.existingAddressContainer}>
+          <View style={styles.imageAddressContainer}>
+            <MenuIcon Icon={LocationIcon} />
+          </View>
+          <View style={styles.detailsAddressContainer}>
+            <Text style={styles.detailsAddressName} numberOfLines={1}>
+              Miraz Home
+            </Text>
+            <Text style={styles.detailsAddress} numberOfLines={2}>
+              Winners Appartment, Law Gate, LPU, Near Addiction Villa
+            </Text>
+          </View>
+        </TouchableOpacity>
+        <View style={styles.dividerLine}></View>
+        <TouchableOpacity style={styles.existingAddressContainer}>
+          <View style={styles.imageAddressContainer}>
+            <MenuIcon Icon={LocationIcon} />
+          </View>
+          <View style={styles.detailsAddressContainer}>
+            <Text style={styles.detailsAddressName} numberOfLines={1}>
+              Miraz Home
+            </Text>
+            <Text style={styles.detailsAddress} numberOfLines={2}>
+              Winners Appartment, Law Gate, LPU, Near Addiction Villa
+            </Text>
+          </View>
+        </TouchableOpacity>
+        <View style={styles.dividerLine}></View>
+        <TouchableOpacity style={styles.existingAddressContainer}>
+          <View style={styles.imageAddressContainer}>
+            <MenuIcon Icon={LocationIcon} />
+          </View>
+          <View style={styles.detailsAddressContainer}>
+            <Text style={styles.detailsAddressName} numberOfLines={1}>
+              Miraz Home
+            </Text>
+            <Text style={styles.detailsAddress} numberOfLines={2}>
+              Winners Appartment, Law Gate, LPU, Near Addiction Villa
+            </Text>
+          </View>
+        </TouchableOpacity>
+        <Text>Hello World</Text>
+        <Text>Hello World</Text>
+        <Text>Hello World</Text>
+        <Text>Hello World</Text>
+        <Text>Hello World</Text>
+        <Text>Hello World</Text>
+        <Text>Hello World</Text>
+        <Text>Hello World</Text>
+        <Text>Hello World</Text>
+        <Text>Hello World</Text>
+        <Text>Hello World</Text>
+        <Text>Hello World</Text>
+        <Text>Hello World</Text>
+        <Text>Hello World</Text>
+        <Text>Hello World</Text>
+        <Text>Hello World</Text>
+        <Text>Hello World</Text>
+        <Text>Hello World</Text>
+        <Text>Hello World</Text>
+        <Text>Hello World</Text>
+        <Text>Hello World</Text>
+        <Text>Hello World</Text>
+        <Text>Hello World</Text>
+        <Text>Hello World</Text>
+        <Text>Hello World</Text>
+        <Text>Hello World</Text>
+        <Text>Hello World</Text>
+        <Text>Hello World</Text>
+        <Text>Hello World</Text>
+        <Text>Hello World</Text>
+        <Text>Hello World</Text>
+        <Text>Hello World</Text>
+        <Text>Hello World</Text>
+        <Text>Hello World</Text>
+        <Text>Hello World</Text>
+        <Text>Hello World</Text>
+        <Text>Hello World</Text>
+        <Text>Hello World</Text>
       </ScrollView>
     </View>
   );
@@ -93,12 +121,18 @@ export default function CollapsibleAddressBook() {
 
 const styles = StyleSheet.create({
   container: {
-    flex: 1,
     flexDirection: "column",
     backgroundColor: "#ffffff",
+    // flex: 1,
+    height: 600,
+    borderBottomWidth: 1,
+    borderBottomColor: "#e6e6e6",
+  },
+  scrollViewContainer: {
+    flex: 1,
   },
   contentContainer: {
-    flex: 1,
+    // flex: 1,
     flexDirection: "column",
     paddingStart: 20,
     paddingEnd: 20,

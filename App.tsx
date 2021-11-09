@@ -41,23 +41,22 @@ export default class App extends React.Component {
             <NavigationContainer ref={navigationRef}>
 
               {/* // Auth section start */}
-              <StatusBar
+              {/* <StatusBar
                 backgroundColor="transparent"
                 style="light"
                 animated={true}
                 translucent={true}
-              />
-              <LoginStack.Navigator>
+              /> */}
+              {/* <LoginStack.Navigator>
                 <LoginStack.Screen name="LOGIN" component={Login}
                   options={{ headerShown: false }} />
-              </LoginStack.Navigator>
+              </LoginStack.Navigator> */}
               {/* // Auth section end */}
 
 
               {/* // main section start */}
-              {/* <SafeAreaView style={{
+              <SafeAreaView style={{
                 flex: 1,
-                marginTop: StatusBarNative.currentHeight,
                 flexDirection: "column",
               }}>
                 <StatusBar
@@ -89,7 +88,7 @@ export default class App extends React.Component {
                   />
 
                 </ParentStack.Navigator>
-              </SafeAreaView> */}
+              </SafeAreaView>
               {/* // main section end */}
 
             </NavigationContainer>

@@ -148,7 +148,7 @@ export default function FoodItemList({ navigation }: any) {
             {/*// @ts-ignore */}
             <AngleDownIcon width={24} height={40} />
           </TouchableOpacity>
-          <View style={styles.dividerLine}></View>
+          <View style={{ ...styles.dividerLine, marginBottom: 0 }}></View>
           <Collapsible collapsed={collapsed}>
             <CollapsibleAddressBook />
           </Collapsible>

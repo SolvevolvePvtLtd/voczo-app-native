@@ -7,7 +7,6 @@ import {
     KeyboardAvoidingView,
     StatusBar,
     ScrollView,
-    FlatList
 } from "react-native";
 import React, { useState } from "react";
 import DropDownPicker from 'react-native-dropdown-picker';

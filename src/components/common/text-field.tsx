@@ -34,27 +34,41 @@ export default function TextField(
 
 TextField.propTypes = {
   title: PropTypes.string,
-  isEditable: {
-    type: PropTypes.bool,
-    default: true
-  },
   icon: PropTypes.elementType,
-  returnKeyType: {
-    type: PropTypes.string,
-    default: "done"
-  },
-  keyboardType: {
-    type: PropTypes.string,
-    default: "default"
-  },
-  placeholder: {
-    type: PropTypes.string,
-    default: "Enter your text"
-  },
-  onChangeText: {
-    type: PropTypes.func,
-    default: () => { }
-  }
+  placeholder: PropTypes.string,
+  keyboardType: PropTypes.string,
+  returnKeyType: PropTypes.string,
+  onChangeText: PropTypes.func,
+  isEditable: PropTypes.bool
+  // isEditable: {
+  //   type: PropTypes.bool,
+  //   default: true
+  // },
+  // icon: PropTypes.elementType,
+  // returnKeyType: {
+  //   type: PropTypes.string,
+  //   default: "done"
+  // },
+  // keyboardType: {
+  //   type: PropTypes.string,
+  //   default: "default"
+  // },
+  // placeholder: {
+  //   type: PropTypes.string,
+  //   default: "Enter your text"
+  // },
+  // onChangeText: {
+  //   type: PropTypes.func,
+  //   default: () => { }
+  // }
+};
+
+TextField.defaultProps = {
+  isEditable: true,
+  returnKeyType: "done",
+  keyboardType: "default",
+  placeholder: "Enter your text",
+  onChangeText: () => { }
 };
 
 const styles = StyleSheet.create({

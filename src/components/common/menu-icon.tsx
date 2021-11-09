@@ -23,28 +23,35 @@ export default function MenuIcon({
 };
 
 
-MenuIcon.propTypes = {
-    Icon: {
-        type: PropTypes.elementType,
-    },
-    iconDimension: {
-        type: PropTypes.number,
-        default: 22,
-    },
-    backgroundColor: {
-        type: PropTypes.string,
-        default: "#f2f2f2",
-    },
-    opacity: {
-        type: PropTypes.number,
-        default: 1,
-    },
-    padding: {
-        type: PropTypes.number,
-        default: 8,
-    },
-};
 
+MenuIcon.propTypes = {
+    Icon: PropTypes.elementType,
+    iconDimension: PropTypes.number,
+    backgroundColor: PropTypes.string,
+    opacity: PropTypes.number,
+    padding: PropTypes.number,
+    // Icon: {
+    //     type: PropTypes.elementType,
+    // },
+    // iconDimension: {
+    //     type: PropTypes.number,
+    // },
+    // backgroundColor: {
+    //     type: PropTypes.string,
+    // },
+    // opacity: {
+    //     type: PropTypes.number,
+    // },
+    // padding: {
+    //     type: PropTypes.number,
+    // },
+};
+MenuIcon.defaultProps = {
+    iconDimension: 22,
+    backgroundColor: "#f2f2f2",
+    opacity: 1,
+    padding: 8,
+};
 
 const styles = StyleSheet.create({
     profileContentContainer: {

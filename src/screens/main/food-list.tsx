@@ -27,23 +27,21 @@ export default function FoodList({ navigation }: any) {
             />
           );
         })}
-        <View style={styles.listEnding}></View>
+        {/* <View style={styles.listEnding}></View> */}
       </ScrollView>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  parentView: {
-    flex: 1,
-    backgroundColor: "white",
-  },
+
   container: {
     flex: 1,
     flexDirection: "column",
     backgroundColor: "white",
+    paddingBottom: 77,
   },
-  listEnding: {
-    height: 100
-  },
+  // listEnding: {
+  //   height: 70,
+  // },
 });

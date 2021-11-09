@@ -41,10 +41,10 @@ const styles = StyleSheet.create({
   parent: {
     flex: 1,
     flexDirection: "column",
-    // backgroundColor: "yellow",
+    // backgroundColor: "white",
     // paddingHorizontal: 10,    
     backgroundColor: "#ffffff",
-    marginBottom: 80
+    paddingBottom: 77
   },
   pastOrdersParent: {
     paddingStart: 10,
