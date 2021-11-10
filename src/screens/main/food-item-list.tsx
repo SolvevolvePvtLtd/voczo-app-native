@@ -69,14 +69,14 @@ export default function FoodItemList({ navigation }: any) {
             {/*// @ts-ignore */}
             <BackNavigationIcon width={24} height={24} />
           </TouchableOpacity>
-          <View style={styles.IconContainer}>
-            {/* <TouchableOpacity style={styles.SearchNavigationContainer}>
+          {/* <View style={styles.IconContainer}>
+            <TouchableOpacity style={styles.SearchNavigationContainer}>
               <SearchIcon width={24} height={24} />
-            </TouchableOpacity> */}
-            {/* <TouchableOpacity style={styles.HeartNavigationContainer}>
+            </TouchableOpacity>
+            <TouchableOpacity style={styles.HeartNavigationContainer}>
               <HeartIcon width={24} height={24} />
-            </TouchableOpacity> */}
-          </View>
+            </TouchableOpacity>
+          </View> */}
         </View>
         <View style={styles.shopDetailsContainer}>
           <View style={styles.shopDetailsParent}>
@@ -137,7 +137,6 @@ export default function FoodItemList({ navigation }: any) {
             style={styles.TopBarParent}
             onPress={() => collapseFunction()}>
             <View style={styles.locationDetailsParent}>
-              {/*// @ts-ignore */}
               <LocationIcon width={24} height={40} />
               <Text style={styles.DeliveryAtText}>Delivery at</Text>
               <Text style={styles.locationText} numberOfLines={1}>
@@ -145,7 +144,6 @@ export default function FoodItemList({ navigation }: any) {
                 Punjab
               </Text>
             </View>
-            {/*// @ts-ignore */}
             <AngleDownIcon width={24} height={40} />
           </TouchableOpacity>
           <View style={{ ...styles.dividerLine, marginBottom: 0 }}></View>
@@ -173,15 +171,12 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     flexDirection: "column",
-    // backgroundColor: "yellow",
-    // alignItems: "center",
   },
   topContainer: {
     width: "100%",
     height: 50,
     paddingStart: 20,
     paddingEnd: 20,
-    // backgroundColor: "yellow",
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
@@ -195,13 +190,8 @@ const styles = StyleSheet.create({
   shopDetailsContainer: {
     height: "auto",
     width: "100%",
-    // paddingStart: 20,
-    // paddingEnd: 20,
-    // paddingTop: 8,
-    // paddingBottom: 8,
     paddingVertical: 8,
     paddingHorizontal: 15,
-    // backgroundColor: "red",
     flexDirection: "row",
     justifyContent: "space-between",
   },
@@ -210,7 +200,6 @@ const styles = StyleSheet.create({
     width: "auto",
     backgroundColor: "transparent",
     justifyContent: "space-evenly",
-    // backgroundColor: "yellow",
   },
   vendorName: {
     color: "#3D3D3D",
@@ -264,15 +253,11 @@ const styles = StyleSheet.create({
   itemListContainer: {
     height: "auto",
     width: "100%",
-    // paddingStart: 20,
-    // paddingEnd: 20,
     padding: 15,
-    // backgroundColor: "#14B61B",
     flexDirection: "row",
   },
   itemDetailsContainer: {
     width: "70%",
-    // backgroundColor: "red",
     flexDirection: "column",
     alignSelf: "flex-start",
     paddingEnd: 20,
@@ -311,7 +296,6 @@ const styles = StyleSheet.create({
   },
   foodSelectContainer: {
     width: "30%",
-    // backgroundColor: "pink",
     flexDirection: "column",
     alignItems: "center",
   },
@@ -341,15 +325,11 @@ const styles = StyleSheet.create({
   increaseAmountView: {
     height: "auto",
     width: "auto",
-    // alignSelf: "flex-start",
-    // backgroundColor: "white",
     padding: 4,
   },
   decreaseAmountView: {
     height: "auto",
     width: "auto",
-    // alignSelf: "flex-end",
-    // backgroundColor: "white",
     padding: 4,
   },
   addAmountText: {
@@ -360,9 +340,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 5,
   },
   contentContainer: {
-    // flex: 1,
     alignItems: "center",
-    // backgroundColor: "red",
   },
   scrollContentContainer: {
     backgroundColor: "white",
@@ -378,13 +356,11 @@ const styles = StyleSheet.create({
     paddingTop: 20,
     borderTopWidth: 1,
     borderTopColor: "#f3f3f3",
-    // justifyContent: "space-between",
     paddingHorizontal: 10,
   },
 
   TopBarParent: {
     height: "auto",
-    // backgroundColor: "red",
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
@@ -394,7 +370,6 @@ const styles = StyleSheet.create({
     width: "85%",
     flexDirection: "row",
     alignItems: "center",
-    // backgroundColor: "pink",
   },
   DeliveryAtText: {
     color: "#989898",
@@ -412,13 +387,11 @@ const styles = StyleSheet.create({
   dividerLine: {
     height: 1,
     backgroundColor: "#f3f3f3",
-    // opacity: 0.07,
     marginBottom: 15,
   },
   broadDividerLine: {
     height: 6,
     backgroundColor: "#f3f3f3",
-    // opacity: 0.07,
     marginTop: 5,
   },
 });

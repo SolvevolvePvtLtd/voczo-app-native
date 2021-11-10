@@ -52,7 +52,7 @@ export default function LoginPage({ navigation }: any) {
   useEffect(() => {
     try {
       SystemNavigationBar.setNavigationColor('#FDCC41');
-    } catch (error) {}
+    } catch (error) { }
   }, []);
 
   return (
