@@ -13,6 +13,7 @@ import MainPage, { FoodItemList } from './src/screens/main';
 import Profile from './src/screens/profile';
 import RatingScreen from './src/screens/orders/rating-screen';
 import Login from './src/screens/auth/login';
+import UseCoupons from './src/screens/cart/use-coupons';
 
 const ParentStack = createStackNavigator();
 const LoginStack = createStackNavigator();
@@ -80,6 +81,11 @@ export default class App extends React.Component {
                   <ParentStack.Screen
                     name="ORDER_RATING"
                     component={RatingScreen}
+                    options={{ headerShown: false }}
+                  />
+                  <ParentStack.Screen
+                    name="USE_COUPONS"
+                    component={UseCoupons}
                     options={{ headerShown: false }}
                   />
                 </ParentStack.Navigator>

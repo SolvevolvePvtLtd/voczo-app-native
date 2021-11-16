@@ -4,7 +4,6 @@ import {
   View,
   TouchableOpacity,
   Platform,
-  StatusBar,
   Image,
   KeyboardAvoidingView,
 } from "react-native";
