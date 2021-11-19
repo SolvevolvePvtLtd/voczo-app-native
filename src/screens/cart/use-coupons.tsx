@@ -6,10 +6,13 @@ import {
     Platform,
     KeyboardAvoidingView,
     StatusBar,
+    TextInput,
 } from "react-native";
 import React from "react";
 
 import BackNavigationIcon from "../../../assets/icons/BackNavigationIcon.svg";
+import OffersCard from "../../components/common/offers-card";
+import { ScrollView } from "react-native-gesture-handler";
 
 export default function UseCoupons({ navigation }: any) {
     return (
@@ -24,10 +27,48 @@ export default function UseCoupons({ navigation }: any) {
                         <BackNavigationIcon width={24} height={24} />
                     </TouchableOpacity>
                     <Text style={styles.UseCouponTitle} numberOfLines={1}>
-                        Exciting Offers
+                        Use Coupons
                     </Text>
                 </View>
                 <View style={styles.dividerLine}></View>
+
+                <View style={styles.EnterCouponParent}>
+                    <TextInput
+                        style={{
+                            fontFamily: "fontSemiBold",
+                            fontSize: 18,
+                            textAlignVertical: "center",
+                            // backgroundColor: "red"
+                        }}
+                        placeholder="Enter Coupon Code"
+                        returnKeyType="done"
+                        maxLength={15}
+                        autoCapitalize="characters"
+
+                    />
+                    <TouchableOpacity style={styles.ApplyButton}>
+                        <Text style={styles.ApplyButtonText}>APPLY</Text>
+                    </TouchableOpacity>
+                </View>
+                <View style={{ ...styles.dividerLine, marginHorizontal: 20, marginTop: 5, }}></View>
+                <View style={{ ...styles.broadDividerLine, marginTop: 20, justifyContent: "center", paddingLeft: 20, paddingVertical: 22 }}>
+                    <Text style={{ fontFamily: "fontSemiBold", fontSize: 19, color: "#626262" }}>
+                        Available Coupons
+                    </Text>
+                </View>
+                <ScrollView>
+                    <OffersCard />
+                    <View style={styles.broadDividerLine}></View>
+                    <OffersCard />
+                    <View style={styles.broadDividerLine}></View>
+                    <OffersCard />
+                    <View style={styles.broadDividerLine}></View>
+                    <OffersCard />
+                    <View style={styles.broadDividerLine}></View>
+                    <OffersCard />
+                    <View style={styles.marginScrollView}></View>
+                </ScrollView>
+
             </View>
         </KeyboardAvoidingView>
     );
@@ -39,7 +80,7 @@ const styles = StyleSheet.create({
         backgroundColor: "#ffffff",
     },
     container: {
-        flex: 1,
+        // flex: 1,
         flexDirection: "column",
     },
     topContainer: {
@@ -66,5 +107,32 @@ const styles = StyleSheet.create({
         backgroundColor: "#3D3D3D",
         opacity: 0.07,
         marginBottom: 5,
+    },
+    broadDividerLine: {
+        height: 6,
+        backgroundColor: "#f3f3f3",
+        // opacity: 0.07,
+    },
+    EnterCouponParent: {
+        // width: "100%",
+        // height: 50,
+        // backgroundColor: "red",
+        marginTop: 20,
+        marginHorizontal: 20,
+        flexDirection: "row",
+        justifyContent: "space-between",
+        alignItems: "center",
+    },
+    ApplyButton: {
+        paddingLeft: 10,
+    },
+    ApplyButtonText: {
+        fontFamily: "fontSemiBold",
+        fontSize: 14,
+        color: "#14B61B"
+    },
+    marginScrollView: {
+        backgroundColor: "transparent",
+        height: Platform.OS === "ios" ? 250 : 250,
     },
 });

@@ -20,7 +20,7 @@ export default function PlaceOrder() {
               fontSize: 17,
               color: "#14B61B",
             }}>
-            View Detailed Bill
+            PAY USING
           </Text>
           {/*// @ts-ignore */}
           <AngleDownIconColored width={24} height={24} />

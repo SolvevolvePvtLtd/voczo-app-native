@@ -10,8 +10,11 @@ import AngleRightIcon from "../../../assets/icons/angleRight.svg";
 
 export default function CartComponent({ navigation }: any) {
   // const [text, setText] = React.useState('');
+  // const keyboardVerticalOffset = Platform.OS === 'ios' ? 40 : 0
+
 
   return (
+
     <View style={styles.ParentContainer}>
       <View style={styles.CartParent}>
         <CartItem />
@@ -69,7 +72,10 @@ export default function CartComponent({ navigation }: any) {
           <Text style={{ ...styles.billChildText, fontFamily: "fontSemiBold", fontSize: 19 }}>₹447.70</Text>
         </View>
       </View>
-
+      <View style={styles.broadDividerLine} />
+      <Text style={{ paddingHorizontal: 12, fontFamily: "fontRegular", color: "#14B61B", marginTop: 12, fontSize: 14 }}>
+        Cancellation of orders once placed, will incur 100% cancellation charge.
+      </Text>
     </View>
   );
 }

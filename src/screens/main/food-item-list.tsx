@@ -32,6 +32,8 @@ import StarIcon from "../../../assets/icons/star.svg";
 import SubstractIcon from "../../../assets/icons/minus.svg";
 import VegIcon from "../../../assets/icons/VegetarianDiet.svg";
 import { BottomSheetMethods } from "@gorhom/bottom-sheet/lib/typescript/types";
+import { SafeAreaView } from 'react-navigation';
+
 
 export default function FoodItemList({ navigation }: any) {
   const bottomSheetRef = useRef() as React.MutableRefObject<BottomSheetMethods>;
@@ -58,12 +60,21 @@ export default function FoodItemList({ navigation }: any) {
     []
   );
   const collapseFunction = () => setCollapsed(!collapsed);
+  // const keyboardVerticalOffset = Platform.OS === 'ios' ? 50 : 0
 
   return (
-    <KeyboardAvoidingView
-      style={styles.groceriesParentView}
-      behavior={Platform.OS === "ios" ? "padding" : undefined}>
-      <View style={styles.container}>
+    // <KeyboardAvoidingView
+    //   style={styles.groceriesParentView}
+    //   behavior={Platform.OS === "ios" ? "padding" : undefined}
+    //   keyboardVerticalOffset={keyboardVerticalOffset}>
+
+    <SafeAreaView style={{
+      flex: 1,
+      flexDirection: "column",
+      backgroundColor: "#fff",
+    }}
+    >
+      <View style={{ ...styles.container }}>
         <View style={styles.topContainer}>
           <TouchableOpacity
             onPress={() => navigation.goBack()}>
@@ -92,269 +103,7 @@ export default function FoodItemList({ navigation }: any) {
           </View>
         </View>
         <View style={styles.broadDividerLine} />
-        <ScrollView>
-          <View style={styles.itemListContainer}>
-            <View style={styles.itemDetailsContainer}>
-              {/*// @ts-ignore */}
-              <VegIcon style={styles.dietTypeImage} width={20} height={20} />
-              <Text style={styles.foodName} numberOfLines={2}>
-                Double Paneer Cheese Burger Paneer
-              </Text>
-              <Text style={styles.foodCategory}>In Burger</Text>
-              <Text style={styles.foodPrice}>₹135</Text>
-              <Text style={styles.foodDetails}>
-                Crispy Paneer Vegetable Patty is Handmade And Fresh, Topped With A
-                Slice.
-              </Text>
-            </View>
-            <View style={styles.foodSelectContainer}>
-              <TouchableOpacity style={styles.foodImageContainer}>
-                <Image
-                  style={styles.foodImage}
-                  source={require("../../../assets/food.jpg")}
-                />
-              </TouchableOpacity>
-              <View style={styles.amountSelectContainer}>
-                <TouchableOpacity style={styles.decreaseAmountView}>
-                  {/*// @ts-ignore */}
-                  <SubstractIcon width={16} height={16} />
-                </TouchableOpacity>
-                <Text style={styles.addAmountText}>Add</Text>
-                <TouchableOpacity style={styles.increaseAmountView}>
-                  {/*// @ts-ignore */}
-                  <Addicon width={16} height={16} />
-                </TouchableOpacity>
-              </View>
-            </View>
-          </View>
-
-
-
-          <View style={styles.itemListContainer}>
-            <View style={styles.itemDetailsContainer}>
-              {/*// @ts-ignore */}
-              <VegIcon style={styles.dietTypeImage} width={20} height={20} />
-              <Text style={styles.foodName} numberOfLines={2}>
-                Double Paneer Cheese Burger Paneer
-              </Text>
-              <Text style={styles.foodCategory}>In Burger</Text>
-              <Text style={styles.foodPrice}>₹135</Text>
-              <Text style={styles.foodDetails}>
-                Crispy Paneer Vegetable Patty is Handmade And Fresh, Topped With A
-                Slice.
-              </Text>
-            </View>
-            <View style={styles.foodSelectContainer}>
-              <TouchableOpacity style={styles.foodImageContainer}>
-                <Image
-                  style={styles.foodImage}
-                  source={require("../../../assets/food.jpg")}
-                />
-              </TouchableOpacity>
-              <View style={styles.amountSelectContainer}>
-                <TouchableOpacity style={styles.decreaseAmountView}>
-                  {/*// @ts-ignore */}
-                  <SubstractIcon width={16} height={16} />
-                </TouchableOpacity>
-                <Text style={styles.addAmountText}>Add</Text>
-                <TouchableOpacity style={styles.increaseAmountView}>
-                  {/*// @ts-ignore */}
-                  <Addicon width={16} height={16} />
-                </TouchableOpacity>
-              </View>
-            </View>
-          </View>
-
-
-
-          <View style={styles.itemListContainer}>
-            <View style={styles.itemDetailsContainer}>
-              {/*// @ts-ignore */}
-              <VegIcon style={styles.dietTypeImage} width={20} height={20} />
-              <Text style={styles.foodName} numberOfLines={2}>
-                Double Paneer Cheese Burger Paneer
-              </Text>
-              <Text style={styles.foodCategory}>In Burger</Text>
-              <Text style={styles.foodPrice}>₹135</Text>
-              <Text style={styles.foodDetails}>
-                Crispy Paneer Vegetable Patty is Handmade And Fresh, Topped With A
-                Slice.
-              </Text>
-            </View>
-            <View style={styles.foodSelectContainer}>
-              <TouchableOpacity style={styles.foodImageContainer}>
-                <Image
-                  style={styles.foodImage}
-                  source={require("../../../assets/food.jpg")}
-                />
-              </TouchableOpacity>
-              <View style={styles.amountSelectContainer}>
-                <TouchableOpacity style={styles.decreaseAmountView}>
-                  {/*// @ts-ignore */}
-                  <SubstractIcon width={16} height={16} />
-                </TouchableOpacity>
-                <Text style={styles.addAmountText}>Add</Text>
-                <TouchableOpacity style={styles.increaseAmountView}>
-                  {/*// @ts-ignore */}
-                  <Addicon width={16} height={16} />
-                </TouchableOpacity>
-              </View>
-            </View>
-          </View>
-
-
-
-
-          <View style={styles.itemListContainer}>
-            <View style={styles.itemDetailsContainer}>
-              {/*// @ts-ignore */}
-              <VegIcon style={styles.dietTypeImage} width={20} height={20} />
-              <Text style={styles.foodName} numberOfLines={2}>
-                Double Paneer Cheese Burger Paneer
-              </Text>
-              <Text style={styles.foodCategory}>In Burger</Text>
-              <Text style={styles.foodPrice}>₹135</Text>
-              <Text style={styles.foodDetails}>
-                Crispy Paneer Vegetable Patty is Handmade And Fresh, Topped With A
-                Slice.
-              </Text>
-            </View>
-            <View style={styles.foodSelectContainer}>
-              <TouchableOpacity style={styles.foodImageContainer}>
-                <Image
-                  style={styles.foodImage}
-                  source={require("../../../assets/food.jpg")}
-                />
-              </TouchableOpacity>
-              <View style={styles.amountSelectContainer}>
-                <TouchableOpacity style={styles.decreaseAmountView}>
-                  {/*// @ts-ignore */}
-                  <SubstractIcon width={16} height={16} />
-                </TouchableOpacity>
-                <Text style={styles.addAmountText}>Add</Text>
-                <TouchableOpacity style={styles.increaseAmountView}>
-                  {/*// @ts-ignore */}
-                  <Addicon width={16} height={16} />
-                </TouchableOpacity>
-              </View>
-            </View>
-          </View>
-
-
-
-
-          <View style={styles.itemListContainer}>
-            <View style={styles.itemDetailsContainer}>
-              {/*// @ts-ignore */}
-              <VegIcon style={styles.dietTypeImage} width={20} height={20} />
-              <Text style={styles.foodName} numberOfLines={2}>
-                Double Paneer Cheese Burger Paneer
-              </Text>
-              <Text style={styles.foodCategory}>In Burger</Text>
-              <Text style={styles.foodPrice}>₹135</Text>
-              <Text style={styles.foodDetails}>
-                Crispy Paneer Vegetable Patty is Handmade And Fresh, Topped With A
-                Slice.
-              </Text>
-            </View>
-            <View style={styles.foodSelectContainer}>
-              <TouchableOpacity style={styles.foodImageContainer}>
-                <Image
-                  style={styles.foodImage}
-                  source={require("../../../assets/food.jpg")}
-                />
-              </TouchableOpacity>
-              <View style={styles.amountSelectContainer}>
-                <TouchableOpacity style={styles.decreaseAmountView}>
-                  {/*// @ts-ignore */}
-                  <SubstractIcon width={16} height={16} />
-                </TouchableOpacity>
-                <Text style={styles.addAmountText}>Add</Text>
-                <TouchableOpacity style={styles.increaseAmountView}>
-                  {/*// @ts-ignore */}
-                  <Addicon width={16} height={16} />
-                </TouchableOpacity>
-              </View>
-            </View>
-          </View>
-
-
-
-          <View style={styles.itemListContainer}>
-            <View style={styles.itemDetailsContainer}>
-              {/*// @ts-ignore */}
-              <VegIcon style={styles.dietTypeImage} width={20} height={20} />
-              <Text style={styles.foodName} numberOfLines={2}>
-                Double Paneer Cheese Burger Paneer
-              </Text>
-              <Text style={styles.foodCategory}>In Burger</Text>
-              <Text style={styles.foodPrice}>₹135</Text>
-              <Text style={styles.foodDetails}>
-                Crispy Paneer Vegetable Patty is Handmade And Fresh, Topped With A
-                Slice.
-              </Text>
-            </View>
-            <View style={styles.foodSelectContainer}>
-              <TouchableOpacity style={styles.foodImageContainer}>
-                <Image
-                  style={styles.foodImage}
-                  source={require("../../../assets/food.jpg")}
-                />
-              </TouchableOpacity>
-              <View style={styles.amountSelectContainer}>
-                <TouchableOpacity style={styles.decreaseAmountView}>
-                  {/*// @ts-ignore */}
-                  <SubstractIcon width={16} height={16} />
-                </TouchableOpacity>
-                <Text style={styles.addAmountText}>Add</Text>
-                <TouchableOpacity style={styles.increaseAmountView}>
-                  {/*// @ts-ignore */}
-                  <Addicon width={16} height={16} />
-                </TouchableOpacity>
-              </View>
-            </View>
-          </View>
-
-
-
-
-          <View style={styles.itemListContainer}>
-            <View style={styles.itemDetailsContainer}>
-              {/*// @ts-ignore */}
-              <VegIcon style={styles.dietTypeImage} width={20} height={20} />
-              <Text style={styles.foodName} numberOfLines={2}>
-                Double Paneer Cheese Burger Paneer
-              </Text>
-              <Text style={styles.foodCategory}>In Burger</Text>
-              <Text style={styles.foodPrice}>₹135</Text>
-              <Text style={styles.foodDetails}>
-                Crispy Paneer Vegetable Patty is Handmade And Fresh, Topped With A
-                Slice.
-              </Text>
-            </View>
-            <View style={styles.foodSelectContainer}>
-              <TouchableOpacity style={styles.foodImageContainer}>
-                <Image
-                  style={styles.foodImage}
-                  source={require("../../../assets/food.jpg")}
-                />
-              </TouchableOpacity>
-              <View style={styles.amountSelectContainer}>
-                <TouchableOpacity style={styles.decreaseAmountView}>
-                  {/*// @ts-ignore */}
-                  <SubstractIcon width={16} height={16} />
-                </TouchableOpacity>
-                <Text style={styles.addAmountText}>Add</Text>
-                <TouchableOpacity style={styles.increaseAmountView}>
-                  {/*// @ts-ignore */}
-                  <Addicon width={16} height={16} />
-                </TouchableOpacity>
-              </View>
-            </View>
-          </View>
-
-
-
+        <ScrollView style={{ backgroundColor: "white" }}>
           <View style={styles.itemListContainer}>
             <View style={styles.itemDetailsContainer}>
               {/*// @ts-ignore */}
@@ -427,7 +176,8 @@ export default function FoodItemList({ navigation }: any) {
           </View>
         </BottomSheet>
       </View>
-    </KeyboardAvoidingView>
+    </SafeAreaView>
+    // </KeyboardAvoidingView>
   );
 }
 const styles = StyleSheet.create({
@@ -447,6 +197,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
+    backgroundColor: "white"
   },
   IconContainer: {
     flexDirection: "row",
@@ -461,6 +212,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 15,
     flexDirection: "row",
     justifyContent: "space-between",
+    backgroundColor: "white"
   },
   shopDetailsParent: {
     height: "auto",
