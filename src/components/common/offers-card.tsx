@@ -13,10 +13,10 @@ export default function OffersCard({ title, logo, details, code }: InferProps<ty
     return (
         <View style={styles.container}>
             <View style={styles.CouponLogoContainer}>
-                <Image
+                {/* <Image
                     source={require("../../../assets/zomatoLogo.png")}
                     style={styles.Couponlogo}
-                ></Image>
+                ></Image> */}
             </View>
             <Text
                 style={styles.CouponTitle}
