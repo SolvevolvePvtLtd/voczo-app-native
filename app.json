@@ -1,5 +1,6 @@
 {
   "expo": {
+    "owner": "solvevolve",
     "name": "Voczo",
     "slug": "Voczo",
     "version": "1.0.0",
@@ -16,14 +17,32 @@
     "assetBundlePatterns": [
       "**/*"
     ],
+    "packagerOpts": {
+      "config": "metro.config.js",
+      "sourceExts": [
+        "expo.ts",
+        "expo.tsx",
+        "expo.js",
+        "expo.jsx",
+        "ts",
+        "tsx",
+        "js",
+        "jsx",
+        "json",
+        "wasm",
+        "svg"
+      ]
+    },
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.solvevolve.voczo"
     },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#FFFFFF"
-      }
+      },
+      "package": "com.solvevolve.voczo"
     },
     "web": {
       "favicon": "./assets/favicon.png"

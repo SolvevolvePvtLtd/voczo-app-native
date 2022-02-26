@@ -1,0 +1,4 @@
+<key>NSLocationAlwaysUsageDescription</key>
+    <string>Allow Location</string>
+    <key>NSLocationWhenInUseUsageDescription</key>
+    <string>Allow Location</string>
