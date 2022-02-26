@@ -3,7 +3,6 @@ import { StyleSheet, View, KeyboardAvoidingView, Platform } from 'react-native';
 import LogoText from '../../../assets/logo-text.svg';
 import { StatusBar } from 'expo-status-bar';
 import * as SecureStore from 'expo-secure-store';
-import { inject, observer } from 'mobx-react';
 import { useAuth } from '../../context/auth-context';
 
 function SplashPage({ navigation }: any) {

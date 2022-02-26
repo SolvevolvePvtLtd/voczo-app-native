@@ -9,9 +9,10 @@ import { ApolloProvider } from '@apollo/client';
 import client from './src/graphql/ApolloProvider';
 import SplashPage from './src/screens/auth/splash';
 import MainStack from './src/screens';
-import { Provider } from 'mobx-react';
-import voczoStore from './src/store/voczo-store';
 import { AuthContext } from './src/context/auth-context';
+import { RootSiblingParent } from 'react-native-root-siblings';
+import Toast from 'react-native-root-toast';
+import { Platform, ToastAndroid } from 'react-native';
 
 const App = () => {
   const [fontsLoaded, setFontsLoaded] = useState(false);
@@ -30,26 +31,30 @@ const App = () => {
 
   return (
     <AuthContext.Provider
-      value={{ accessToken, setAccessToken, refreshToken, setRefreshToken }}
+      value={{
+        accessToken,
+        setAccessToken,
+        refreshToken,
+        setRefreshToken,
+      }}
     >
       {fontsLoaded ? (
         <GestureHandlerRootView style={{ width: '100%', height: '100%' }}>
           <ApolloProvider client={client}>
-            <NavigationContainer ref={navigationRef}>
-              {/* // Auth section start */}
-              <StatusBar
-                backgroundColor="transparent"
-                style="light"
-                animated={true}
-                translucent={true}
-              />
-
-              <MainStack />
-            </NavigationContainer>
+            <RootSiblingParent>
+              <NavigationContainer ref={navigationRef}>
+                <StatusBar
+                  backgroundColor="transparent"
+                  style="light"
+                  animated={true}
+                  translucent={true}
+                />
+                <MainStack />
+              </NavigationContainer>
+            </RootSiblingParent>
           </ApolloProvider>
         </GestureHandlerRootView>
       ) : (
-        // <></>
         <SplashPage />
       )}
     </AuthContext.Provider>

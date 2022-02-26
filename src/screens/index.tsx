@@ -10,6 +10,9 @@ import Profile from './profile';
 import RatingScreen from './orders/rating-screen';
 import UseCoupons from './cart/use-coupons';
 import { useAuth } from '../context/auth-context';
+import { VoczoContext } from '../context/voczo-context';
+import { Platform, ToastAndroid } from 'react-native';
+import Toast from 'react-native-root-toast';
 
 const ParentStack = createStackNavigator();
 const LoginStack = createStackNavigator();
@@ -17,8 +20,26 @@ const LoginStack = createStackNavigator();
 const MainStack = () => {
   const { accessToken } = useAuth();
 
+  const notify = (message: string) => {
+    if (Platform.OS != 'android') {
+      Toast.show(message, {
+        duration: Toast.durations.SHORT,
+        position: -120,
+        animation: true,
+        shadow: false,
+        containerStyle: {
+          borderRadius: 30,
+          padding: 14,
+        },
+        delay: 0,
+      });
+    } else {
+      ToastAndroid.show(message, ToastAndroid.SHORT);
+    }
+  };
+
   return (
-    <>
+    <VoczoContext.Provider value={{ notify }}>
       {accessToken && accessToken.length > 0 ? (
         <>
           <StatusBar
@@ -88,7 +109,7 @@ const MainStack = () => {
           />
         </LoginStack.Navigator>
       )}
-    </>
+    </VoczoContext.Provider>
   );
 };
 

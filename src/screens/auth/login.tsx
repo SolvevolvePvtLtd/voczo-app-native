@@ -43,11 +43,14 @@ export default function LoginPage({ navigation }: any) {
     }
   }, [data, phoneNumber, navigation, error, loading]);
 
-  useEffect(() => {
-    try {
-      SystemNavigationBar.setNavigationColor('#F54748');
-    } catch (error) {}
-  }, []);
+  // useEffect(() => {
+  //   const navigationColor = async () => {
+  //     try {
+  //       await SystemNavigationBar.setNavigationColor('#F54748');
+  //     } catch (error) {}
+  //   };
+  //   navigationColor();
+  // }, []);
 
   return (
     <>

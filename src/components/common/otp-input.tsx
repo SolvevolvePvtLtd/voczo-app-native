@@ -28,6 +28,7 @@ export default class OtpInput extends React.Component<Props, State> {
               ...styles.otpInput,
               ...(this.props.disabled && styles.disabledOtpInput),
             }}
+            maxLength={1}
             keyboardType="numeric"
             onChangeText={(v) => this.focusNext(index, v)}
             onKeyPress={(e) => this.focusPrevious(e.nativeEvent.key, index)}
@@ -44,15 +45,20 @@ export default class OtpInput extends React.Component<Props, State> {
     console.log('handleFocus', index, this.state.otp.length);
     if (this.state.otp.length !== index) {
       this.state.otpTextInput[
-        this.state.otp.length === 0
+        this.state.otp.length < 6
           ? this.state.otp.length
-          : this.state.otp.length // + 1
+          : this.state.otp.length - 1
       ].focus();
     }
   }
 
   focusPrevious(key: string, index: number) {
-    if (key === 'Backspace' && index !== 0) {
+    if (key !== 'Backspace') return;
+
+    if (
+      index > 0 &&
+      (index < 5 || (index === 5 && this.state.otp.length === 5))
+    ) {
       this.updateOTP(null);
       this.state.otpTextInput[index - 1].clear();
       this.state.otpTextInput[index - 1].focus();
@@ -63,7 +69,7 @@ export default class OtpInput extends React.Component<Props, State> {
     if (index < this.state.otpTextInput.length - 1 && value) {
       this.state.otpTextInput[index + 1].focus();
     }
-    if (index === this.state.otpTextInput.length - 1) {
+    if (index === this.state.otpTextInput.length - 1 && index !== 5) {
       this.state.otpTextInput[index].blur();
     }
 

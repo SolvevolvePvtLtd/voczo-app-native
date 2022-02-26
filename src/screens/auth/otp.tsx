@@ -5,8 +5,6 @@ import {
   View,
   KeyboardAvoidingView,
   Platform,
-  Keyboard,
-  StatusBar as StatusBarNative,
   SafeAreaView,
   TouchableOpacity,
 } from 'react-native';
@@ -15,12 +13,13 @@ import { StatusBar } from 'expo-status-bar';
 import OtpInput from '../../components/common/otp-input';
 import * as SecureStore from 'expo-secure-store';
 import { useSendOtpMutation, useVerifyOtpMutation } from '../../graphql';
-import { inject, observer } from 'mobx-react';
 import { useAuth } from '../../context/auth-context';
+import { useVoczo } from '../../context/voczo-context';
 
 const OtpVerifyPage = ({ route, navigation }: any) => {
   const { phoneNumber } = route.params || {};
   const { setAccessToken, setRefreshToken } = useAuth();
+  const { notify } = useVoczo();
 
   const [otp, setOTP] = useState('');
   const [countDown, setCountDown] = useState(60);
@@ -77,8 +76,11 @@ const OtpVerifyPage = ({ route, navigation }: any) => {
         );
       }
       console.log('verifyPhoneOTP', sentOtp);
-    } catch (error) {
-      console.log('initiatePhoneLogin error', error);
+    } catch (error: any) {
+      console.log('verifyPhoneOTP error.message', error.message);
+      console.log('verifyPhoneOTP error', error);
+
+      notify(error.message);
     }
   }, [otp, phoneNumber, verifyOTP]);
 
