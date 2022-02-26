@@ -1,0 +1,11 @@
+mutation VerifyOTP($phone: String!, $otp: String!) {
+  verifyPhoneOtp(phone: $phone, otp: $otp) {
+    user {
+      email
+      firstName
+      lastName
+    }
+    accessToken
+    refreshToken
+  }
+}

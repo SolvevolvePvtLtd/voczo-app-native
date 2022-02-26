@@ -34,25 +34,19 @@ export default function LoginPage({ navigation }: any) {
   }, [phoneNumber]);
 
   useEffect(() => {
-    if (data && data.sendPhoneOtp.status) {
+    if (!loading && data && data.sendPhoneOtp.status) {
       navigation.navigate('OTP', {
-        number: phoneNumber,
-        // otp: data.sendOTP.otp,
-        // otpId: data.sendOTP.id
+        phoneNumber,
       });
+    } else if (!loading && error) {
+      console.log('error', error);
     }
-  }, [data, phoneNumber, navigation]);
-
-  useEffect(() => {
-    if (error) {
-      console.log('REQ FAIL', error.stack);
-    }
-  }, [error]);
+  }, [data, phoneNumber, navigation, error, loading]);
 
   useEffect(() => {
     try {
-      SystemNavigationBar.setNavigationColor('#FDCC41');
-    } catch (error) { }
+      SystemNavigationBar.setNavigationColor('#F54748');
+    } catch (error) {}
   }, []);
 
   return (
@@ -88,15 +82,16 @@ export default function LoginPage({ navigation }: any) {
             <CountryTextInput
               isEditable={!loading}
               returnKeyType="done"
-              placeholder="Phone Number"
+              placeholder="Enter mobile number"
               onChangeText={(text: string) => setPhoneNumber(text)}
             />
             <VzButton
               text="Send OTP"
-              backgroundColor="#22110C"
+              // backgroundColor="#22110C"
+              backgroundColor="#62D243"
               textColor="#fff"
               isLoading={loading}
-              onClick={() => initiatePhoneLogin()}
+              onClick={initiatePhoneLogin}
             ></VzButton>
 
             <View style={styles.divider} />
@@ -115,7 +110,7 @@ export default function LoginPage({ navigation }: any) {
 const styles = StyleSheet.create({
   parent: {
     flex: 1,
-    backgroundColor: '#FDCC41',
+    backgroundColor: '#ffffff',
   },
   container: {
     padding: 10,

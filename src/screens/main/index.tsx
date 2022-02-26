@@ -6,7 +6,6 @@ import FoodList from "./food-list";
 import GroceriesList from "./groceries-list";
 import OrdersList from "../orders/orders-list";
 import FoodItemList from "./food-item-list";
-import * as RootNavigation from "../../navigation/root-navigator";
 import { SafeAreaView } from 'react-navigation';
 
 

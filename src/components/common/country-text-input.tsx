@@ -39,7 +39,7 @@ CountryTextInput.propTypes = {
 CountryTextInput.defaultProps = {
   isEditable: true,
   returnKeyType: 'done',
-  placeholder: 'Enter your mobile number',
+  placeholder: 'Enter mobile number',
   onChangeText: () => {},
   maxLength: 10,
 };

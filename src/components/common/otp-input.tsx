@@ -3,65 +3,83 @@ import { Grid, Col } from 'react-native-easy-grid';
 import React, { useEffect } from 'react';
 import PropTypes, { InferProps } from 'prop-types';
 
-export default class OtpInput extends React.Component {
-  // const [otpTextInput, setOtpTextInput] = React.useState<Array<TextInput>>([]);
-  // const [otp, setOtp] = React.useState<Array<string>>([]);
-
-  // useEffect(() => {
-  //   if (otpTextInput.length > 0) {
-  //     otpTextInput[otpTextInput.length - 1].focus();
-  //   }
-  // }, []);
-
-  // state = { otp: [] };
-
-  constructor(props: InferProps<typeof propTypes>) {
+export default class OtpInput extends React.Component<Props, State> {
+  constructor(props: Props) {
     super(props);
     this.state = {
-      otp: [],
-      otpCount: props.otpCount,
+      otp: '',
+      otpTextInput: [],
     };
   }
 
-  otpTextInput: Array<TextInput> = [];
-
   componentDidMount() {
-    this.otpTextInput[0].focus();
+    this.state.otpTextInput[0].focus();
   }
 
   renderInputs() {
-    const inputs = Array(6).fill(0);
-    const txt = inputs.map((i, j) => (
-      <Col key={j} style={styles.column}>
-        <TextInput
-          returnKeyType="done"
-          style={styles.otpInput}
-          keyboardType="numeric"
-          onChangeText={(v) => this.focusNext(j, v)}
-          onKeyPress={(e) => this.focusPrevious(e.nativeEvent.key, j)}
-          ref={(ref) => {
-            if (ref) this.otpTextInput[j] = ref;
-          }}
-        />
-      </Col>
-    ));
-    return txt;
+    return Array(this.props.otpCount)
+      .fill(0)
+      .map((_, index) => (
+        <Col key={index} style={styles.column}>
+          <TextInput
+            editable={!this.props.disabled}
+            returnKeyType="done"
+            style={{
+              ...styles.otpInput,
+              ...(this.props.disabled && styles.disabledOtpInput),
+            }}
+            keyboardType="numeric"
+            onChangeText={(v) => this.focusNext(index, v)}
+            onKeyPress={(e) => this.focusPrevious(e.nativeEvent.key, index)}
+            onFocus={() => this.handleFocus(index)}
+            ref={(ref) => {
+              if (ref) this.state.otpTextInput[index] = ref;
+            }}
+          />
+        </Col>
+      ));
+  }
+
+  handleFocus(index: number) {
+    console.log('handleFocus', index, this.state.otp.length);
+    if (this.state.otp.length !== index) {
+      this.state.otpTextInput[
+        this.state.otp.length === 0
+          ? this.state.otp.length
+          : this.state.otp.length // + 1
+      ].focus();
+    }
   }
 
   focusPrevious(key: string, index: number) {
-    if (key === 'Backspace' && index !== 0)
-      this.otpTextInput[index - 1].focus();
+    if (key === 'Backspace' && index !== 0) {
+      this.updateOTP(null);
+      this.state.otpTextInput[index - 1].clear();
+      this.state.otpTextInput[index - 1].focus();
+    }
   }
 
   focusNext(index: number, value: string) {
-    if (index < this.otpTextInput.length - 1 && value) {
-      this.otpTextInput[index + 1].focus();
+    if (index < this.state.otpTextInput.length - 1 && value) {
+      this.state.otpTextInput[index + 1].focus();
     }
-    if (index === this.otpTextInput.length - 1) {
-      this.otpTextInput[index].blur();
+    if (index === this.state.otpTextInput.length - 1) {
+      this.state.otpTextInput[index].blur();
     }
 
-    // setOtp((otp) => [...otp, value]);
+    this.updateOTP(value);
+  }
+
+  updateOTP(otp: string | null) {
+    const newOtp = otp
+      ? `${this.state.otp}${otp}`
+      : this.state.otp.slice(0, -1);
+
+    this.setState((state) => ({
+      otp: newOtp,
+    }));
+
+    this.props.setOTP(newOtp);
   }
 
   render() {
@@ -73,10 +91,17 @@ export default class OtpInput extends React.Component {
   }
 }
 
-const propTypes = {
-  setOTP: PropTypes.func,
-  otpCount: PropTypes.number.isRequired,
-};
+interface Props {
+  setOTP: (otp: string) => void;
+  otpCount: number;
+  disabled?: boolean;
+}
+interface State {
+  otp: string;
+  otpTextInput: Array<TextInput>;
+}
+
+// interface
 
 const styles = StyleSheet.create({
   gridPad: {
@@ -97,5 +122,9 @@ const styles = StyleSheet.create({
     backgroundColor: '#fff',
     fontSize: 24,
     fontFamily: 'fontBold',
+  },
+  disabledOtpInput: {
+    borderColor: 'rgba(34, 17, 12, 0.5)',
+    backgroundColor: '#f2f2f2',
   },
 });

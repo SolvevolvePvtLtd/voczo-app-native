@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import {
   StyleSheet,
   Text,
@@ -8,15 +8,102 @@ import {
   Keyboard,
   StatusBar as StatusBarNative,
   SafeAreaView,
+  TouchableOpacity,
 } from 'react-native';
-import VzButton from '../../components/common/vz-button';
 import NavBar from '../../components/common/navbar';
 import { StatusBar } from 'expo-status-bar';
-import OTPInputView from '@twotalltotems/react-native-otp-input';
 import OtpInput from '../../components/common/otp-input';
-import { Grid } from 'react-native-easy-grid';
+import * as SecureStore from 'expo-secure-store';
+import { useSendOtpMutation, useVerifyOtpMutation } from '../../graphql';
+import { inject, observer } from 'mobx-react';
+import { useAuth } from '../../context/auth-context';
 
-export default function OtpVerifyPage({ navigation, number }: any) {
+const OtpVerifyPage = ({ route, navigation }: any) => {
+  const { phoneNumber } = route.params || {};
+  const { setAccessToken, setRefreshToken } = useAuth();
+
+  const [otp, setOTP] = useState('');
+  const [countDown, setCountDown] = useState(60);
+  const [countDownTimer, setCountDownTimer] = useState<NodeJS.Timer>();
+  const [
+    verifyOTP,
+    { data: verifyData, loading: verifyLoading, error: verifyError },
+  ] = useVerifyOtpMutation();
+  const [sendOTP, { data: sendData, loading: sendLoading, error: sendError }] =
+    useSendOtpMutation();
+
+  useEffect(() => {
+    startCountDownTimer();
+    return () => {
+      countDownTimer && clearInterval(countDownTimer);
+    };
+  }, []);
+
+  const startCountDownTimer = () => {
+    setCountDown(60);
+    countDownTimer && clearInterval(countDownTimer);
+    setCountDownTimer(
+      setInterval(() => {
+        setCountDown((c) => (c > 0 ? c - 1 : 0));
+        if (countDown === 0 && countDownTimer) {
+          clearInterval(countDownTimer);
+        }
+      }, 1000)
+    );
+  };
+
+  useEffect(() => {
+    if (otp.length === 6) {
+      verifyPhoneOTP();
+    }
+  }, [otp]);
+
+  const verifyPhoneOTP = useCallback(async () => {
+    try {
+      const sentOtp = await verifyOTP({
+        variables: {
+          phone: `91${phoneNumber}`,
+          otp,
+        },
+      });
+
+      if (
+        sentOtp.data?.verifyPhoneOtp.accessToken
+        // && sentOtp.data?.verifyPhoneOtp.refreshToken
+      ) {
+        await saveTokens(
+          sentOtp.data?.verifyPhoneOtp.accessToken
+          // sentOtp.data.verifyPhoneOtp.refreshToken
+        );
+      }
+      console.log('verifyPhoneOTP', sentOtp);
+    } catch (error) {
+      console.log('initiatePhoneLogin error', error);
+    }
+  }, [otp, phoneNumber, verifyOTP]);
+
+  const initiatePhoneLogin = useCallback(async () => {
+    try {
+      console.log('initiatePhoneLogin', `91${phoneNumber}`);
+      const sentOtp = await sendOTP({
+        variables: {
+          phone: `91${phoneNumber}`,
+        },
+      });
+      console.log('sentOtp', sentOtp);
+    } catch (error) {
+      console.log('initiatePhoneLogin error', error);
+    }
+  }, [phoneNumber]);
+
+  const saveTokens = async (accessToken: string, refreshToken?: string) => {
+    await SecureStore.setItemAsync('accessToken', accessToken);
+    await SecureStore.setItemAsync('refreshToken', refreshToken || '');
+
+    setAccessToken(accessToken);
+    setRefreshToken(refreshToken || '');
+  };
+
   return (
     <>
       <StatusBar
@@ -41,17 +128,36 @@ export default function OtpVerifyPage({ navigation, number }: any) {
             <Text style={styles.textOtpIntro}>
               We have sent a verification code to
             </Text>
-            <Text style={styles.textOtp}>{number || '000000000000'}</Text>
+            <Text style={styles.textOtp}>{`+91 ${phoneNumber}`}</Text>
 
-            <OtpInput />
+            <OtpInput otpCount={6} setOTP={setOTP} disabled={verifyLoading} />
 
             <View>
-              <Text style={styles.otpResendTime}>00:25</Text>
               <View style={styles.otpResendTextContainer}>
                 <Text style={styles.textOtpResend}>
                   Didn't receive the code?
                 </Text>
-                <Text style={styles.textOtpResendBtn}>Resend Now</Text>
+                <TouchableOpacity
+                  disabled={countDown > 0}
+                  onPress={() => {
+                    countDown === 0 && initiatePhoneLogin();
+                  }}
+                >
+                  {countDown > 0 ? (
+                    <Text
+                      style={styles.textOtpResendBtn}
+                    >{`Resend in ${countDown} seconds`}</Text>
+                  ) : (
+                    <Text
+                      style={{
+                        ...styles.textOtpResendBtn,
+                        ...(countDown === 0 && styles.textOtpResendBtnActive),
+                      }}
+                    >
+                      Resend Now
+                    </Text>
+                  )}
+                </TouchableOpacity>
               </View>
             </View>
           </View>
@@ -59,7 +165,7 @@ export default function OtpVerifyPage({ navigation, number }: any) {
       </SafeAreaView>
     </>
   );
-}
+};
 
 const styles = StyleSheet.create({
   parent: {
@@ -90,19 +196,25 @@ const styles = StyleSheet.create({
     marginBottom: 10,
   },
   otpResendTextContainer: {
-    flexDirection: 'row',
+    flexDirection: 'column',
     alignItems: 'center',
     alignSelf: 'center',
     marginBottom: 10,
   },
   textOtpResend: {
     fontFamily: 'fontRegular',
-    fontSize: 16,
+    fontSize: 18,
     marginRight: 8,
   },
   textOtpResendBtn: {
     fontFamily: 'fontSemiBold',
-    fontSize: 16,
-    color: '#c4c4c4', // active: #00A0E9
+    fontSize: 18,
+    color: '#c4c4c4',
+    marginTop: 5,
+  },
+  textOtpResendBtnActive: {
+    color: '#1188ff',
   },
 });
+
+export default OtpVerifyPage;
