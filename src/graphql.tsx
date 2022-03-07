@@ -5,7 +5,7 @@ export type Exact<T extends { [key: string]: unknown }> = { [K in keyof T]: T[K]
 export type MakeOptional<T, K extends keyof T> = Omit<T, K> & { [SubKey in K]?: Maybe<T[SubKey]> };
 export type MakeMaybe<T, K extends keyof T> = Omit<T, K> & { [SubKey in K]: Maybe<T[SubKey]> };
 const defaultOptions =  {}
-// Generated on 2022-02-24T01:32:53+05:30
+// Generated on 2022-02-27T22:10:21+05:30
 
 /** All built-in and custom scalars, mapped to their actual values */
 export type Scalars = {
@@ -18,8 +18,14 @@ export type Scalars = {
   Date: any;
   DateTime: any;
   Decimal: any;
+  /** The `JSON` scalar type represents JSON values as specified by [ECMA-404](http://www.ecma-international.org/publications/files/ECMA-ST/ECMA-404.pdf). */
+  JSON: any;
+  /** The `JSONObject` scalar type represents JSON objects as specified by [ECMA-404](http://www.ecma-international.org/publications/files/ECMA-ST/ECMA-404.pdf). */
+  JSONObject: any;
   LimitInt: any;
   Time: any;
+  /** The `Upload` scalar type represents a file upload. */
+  Upload: any;
 };
 
 export type Address = {
@@ -58,8 +64,16 @@ export type AddressInput = {
 export type AuthResponse = {
   __typename?: 'AuthResponse';
   accessToken?: Maybe<Scalars['String']>;
+  isFirstLogin?: Maybe<Scalars['Boolean']>;
   refreshToken?: Maybe<Scalars['String']>;
   user?: Maybe<User>;
+};
+
+export type File = {
+  __typename?: 'File';
+  encoding: Scalars['String'];
+  filename: Scalars['String'];
+  mimetype: Scalars['String'];
 };
 
 export type Food = {
@@ -252,6 +266,7 @@ export type Shop = {
   country?: Maybe<Scalars['String']>;
   countryCode?: Maybe<Scalars['String']>;
   cuisines?: Maybe<Array<Maybe<Scalars['String']>>>;
+  image?: Maybe<Scalars['String']>;
   isAcceptingOrders?: Maybe<Scalars['Boolean']>;
   isActive?: Maybe<Scalars['Boolean']>;
   latitude?: Maybe<Scalars['Float']>;
@@ -276,6 +291,7 @@ export type ShopCreateInput = {
   cuisines?: Maybe<Array<Maybe<Scalars['String']>>>;
   fssaiNumber?: Maybe<Scalars['String']>;
   gstNumber?: Maybe<Scalars['String']>;
+  image?: Maybe<Scalars['Upload']>;
   latitude?: Maybe<Scalars['Float']>;
   longitude?: Maybe<Scalars['Float']>;
   name: Scalars['String'];
@@ -298,6 +314,7 @@ export type ShopUpdateInput = {
   cuisines?: Maybe<Array<Maybe<Scalars['String']>>>;
   fssaiNumber?: Maybe<Scalars['String']>;
   gstNumber?: Maybe<Scalars['String']>;
+  image?: Maybe<Scalars['String']>;
   isAcceptingOrders?: Maybe<Scalars['Boolean']>;
   isActive?: Maybe<Scalars['Boolean']>;
   latitude?: Maybe<Scalars['Float']>;
@@ -314,7 +331,7 @@ export type ShopUpdateInput = {
 
 export type Status = {
   __typename?: 'Status';
-  data?: Maybe<Scalars['String']>;
+  data?: Maybe<Scalars['JSON']>;
   message?: Maybe<Scalars['String']>;
   status: Scalars['Boolean'];
 };
@@ -339,7 +356,7 @@ export type SendOtpMutationVariables = Exact<{
 }>;
 
 
-export type SendOtpMutation = { __typename?: 'Mutation', sendPhoneOtp: { __typename?: 'Status', data?: string | null | undefined, status: boolean, message?: string | null | undefined } };
+export type SendOtpMutation = { __typename?: 'Mutation', sendPhoneOtp: { __typename?: 'Status', data?: any | null | undefined, status: boolean, message?: string | null | undefined } };
 
 export type VerifyOtpMutationVariables = Exact<{
   phone: Scalars['String'];

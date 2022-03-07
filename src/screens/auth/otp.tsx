@@ -24,6 +24,7 @@ const OtpVerifyPage = ({ route, navigation }: any) => {
   const [otp, setOTP] = useState('');
   const [countDown, setCountDown] = useState(60);
   const [countDownTimer, setCountDownTimer] = useState<NodeJS.Timer>();
+
   const [
     verifyOTP,
     { data: verifyData, loading: verifyLoading, error: verifyError },

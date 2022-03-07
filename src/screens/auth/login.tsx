@@ -18,6 +18,28 @@ export default function LoginPage({ navigation }: any) {
   const [sendOTP, { data, loading, error }] = useSendOtpMutation();
 
   const [phoneNumber, setPhoneNumber] = React.useState('');
+  const [isKeyboardVisible, setKeyboardVisible] =
+    React.useState<boolean>(false);
+
+  useEffect(() => {
+    const keyboardDidShowListener = Keyboard.addListener(
+      'keyboardWillShow',
+      () => {
+        setKeyboardVisible(true); // or some other action
+      }
+    );
+    const keyboardDidHideListener = Keyboard.addListener(
+      'keyboardWillHide',
+      () => {
+        setKeyboardVisible(false); // or some other action
+      }
+    );
+
+    return () => {
+      keyboardDidHideListener.remove();
+      keyboardDidShowListener.remove();
+    };
+  }, []);
 
   const initiatePhoneLogin = useCallback(async () => {
     try {
@@ -97,12 +119,18 @@ export default function LoginPage({ navigation }: any) {
               onClick={initiatePhoneLogin}
             ></VzButton>
 
-            <View style={styles.divider} />
+            {!isKeyboardVisible ? (
+              <View>
+                <View style={styles.divider} />
 
-            <Text style={styles.terms}>
-              By continuing, you agree to our Terms of Service and Privacy
-              Policy
-            </Text>
+                <Text style={styles.terms}>
+                  By continuing, you agree to our Terms of Service and Privacy
+                  Policy
+                </Text>
+              </View>
+            ) : (
+              <View />
+            )}
           </View>
         </View>
       </KeyboardAvoidingView>
