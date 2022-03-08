@@ -1,24 +1,26 @@
-import React from "react";
-import { StyleSheet, View } from "react-native";
-import { createStackNavigator } from "@react-navigation/stack";
-import ProfilePage from "./profile";
-import AddressBook from "./address-book";
-import AboutPage from "./about-page";
-import OpenUrl from "../others/open-url";
-import EditProfile from "./edit-profile";
-import AddAddress from "../others/add-address";
-import ReferAShop from "./refer-a-shop";
+import React from 'react';
+import { StyleSheet, View } from 'react-native';
+import { createStackNavigator } from '@react-navigation/stack';
+import ProfilePage from './profile';
+import AddressBook from './address-book';
+import AboutPage from './about-page';
+import OpenUrl from '../others/open-url';
+import EditProfile from './edit-profile';
+import AddAddress from '../others/add-address';
+import ReferAShop from './refer-a-shop';
 import { SafeAreaView } from 'react-navigation';
 
 const ProfileStack = createStackNavigator();
 
 export default function Profile() {
   return (
-    <SafeAreaView style={{
-      flex: 1,
-      flexDirection: "column",
-      backgroundColor: "#fff",
-    }}>
+    <SafeAreaView
+      style={{
+        flex: 1,
+        flexDirection: 'column',
+        backgroundColor: '#fff',
+      }}
+    >
       <View style={styles.groceriesParentView}>
         <ProfileStack.Navigator initialRouteName="PROFILE">
           <ProfileStack.Screen
@@ -64,9 +66,9 @@ export default function Profile() {
 
 const styles = StyleSheet.create({
   groceriesParentView: {
-    height: "100%",
-    width: "100%",
-    backgroundColor: "red",
+    height: '100%',
+    width: '100%',
+    backgroundColor: 'red',
   },
 });
 
