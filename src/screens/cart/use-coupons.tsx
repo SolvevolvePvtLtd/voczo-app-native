@@ -10,7 +10,7 @@ import {
 } from "react-native";
 import React from "react";
 
-import BackNavigationIcon from "../../../assets/icons/BackNavigationIcon.svg";
+import BackNavigationIcon from "../../../assets/icons/back-navigation-icon.svg";
 import OffersCard from "../../components/common/offers-card";
 import { ScrollView } from "react-native-gesture-handler";
 

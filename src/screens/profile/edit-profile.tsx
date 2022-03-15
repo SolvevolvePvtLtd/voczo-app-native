@@ -12,7 +12,7 @@ import React from "react";
 import TextField from "../../components/common/text-field";
 import PhoneIcon from "../../../assets/icons/phone.svg";
 import EmailIcon from "../../../assets/icons/email.svg";
-import BackNavigationIcon from "../../../assets/icons/BackNavigationIcon.svg";
+import BackNavigationIcon from "../../../assets/icons/back-navigation-icon.svg";
 
 export default function EditProfile({ navigation }: any) {
   const keyboardVerticalOffset = Platform.OS === 'ios' ? 50 : 0

@@ -1,6 +1,6 @@
 import React from "react";
 import { StyleSheet, View, Text, TouchableOpacity } from "react-native";
-import AngleDownIconColored from "../../../assets/icons/angleDownColored.svg";
+import AngleDownIconColored from "../../../assets/icons/angle-down-colored.svg";
 
 export default function PlaceOrder() {
   return (

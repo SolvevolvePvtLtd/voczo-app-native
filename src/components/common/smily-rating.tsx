@@ -2,11 +2,11 @@ import React from 'react';
 import { StyleSheet, View, Text, TextInput } from 'react-native';
 import { TouchableOpacity } from 'react-native-gesture-handler';
 import MenuIcon from './menu-icon';
-import RatingOne from '../../../assets/icons/RatingOne.svg';
-import RatingTwo from '../../../assets/icons/RatingTwo.svg';
-import RatingThree from '../../../assets/icons/RatingThree.svg';
-import RatingFour from '../../../assets/icons/RatingFour.svg';
-import RatingFive from '../../../assets/icons/RatingFive.svg';
+import RatingOne from '../../../assets/icons/rating-one.svg';
+import RatingTwo from '../../../assets/icons/rating-two.svg';
+import RatingThree from '../../../assets/icons/rating-three.svg';
+import RatingFour from '../../../assets/icons/rating-four.svg';
+import RatingFive from '../../../assets/icons/rating-five.svg';
 
 interface SmilyRatingProps {
   title: string;

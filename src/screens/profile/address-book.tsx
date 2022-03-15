@@ -9,8 +9,8 @@ import {
   StatusBar,
 } from 'react-native';
 
-import BackNavigationIcon from '../../../assets/icons/BackNavigationIcon.svg';
-import AddIconColored from '../../../assets/icons/plusColored.svg';
+import BackNavigationIcon from '../../../assets/icons/back-navigation-icon.svg';
+import AddIconColored from '../../../assets/icons/plus-colored.svg';
 import NavBar from '../../components/common/navbar';
 import ExistingAddressWithMenu from '../../components/others/existing-address-with-menu';
 

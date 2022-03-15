@@ -2,11 +2,11 @@ import React from 'react';
 import { StyleSheet, Text, View, TouchableOpacity, Image } from 'react-native';
 
 import PropTypes, { InferProps } from 'prop-types';
-import OrderAcceptedIcon from '../../../assets/icons/OrderAccepted.svg';
-import PreparingOrderIcon from '../../../assets/icons/PreparingOrder.svg';
-import ThreeDotsIcon from '../../../assets/icons/ThreeDots.svg';
-import OutForDeliveryIcon from '../../../assets/icons/OutForDelivery.svg';
-import DeliveredIcon from '../../../assets/icons/DeliveredIcon.svg';
+import OrderAcceptedIcon from '../../../assets/icons/order-accepted.svg';
+import PreparingOrderIcon from '../../../assets/icons/preparing-order.svg';
+import ThreeDotsIcon from '../../../assets/icons/three-dots.svg';
+import OutForDeliveryIcon from '../../../assets/icons/out-for-delivery.svg';
+import DeliveredIcon from '../../../assets/icons/delivered-icon.svg';
 import MenuIcon from '../common/menu-icon';
 
 export default function CurrentOrderItem(

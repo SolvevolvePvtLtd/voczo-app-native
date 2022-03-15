@@ -16,8 +16,8 @@ import {
 import React, { useCallback, useMemo, useRef, useState } from "react";
 
 import Addicon from "../../../assets/icons/plus.svg";
-import AngleDownIcon from "../../../assets/icons/angleDown.svg";
-import BackNavigationIcon from "../../../assets/icons/BackNavigationIcon.svg";
+import AngleDownIcon from "../../../assets/icons/angle-down.svg";
+import BackNavigationIcon from "../../../assets/icons/back-navigation-icon.svg";
 import BottomSheet from "@gorhom/bottom-sheet";
 import CartBar from "../../components/cart/cart-bar";
 import CartComponent from "../../components/cart/cart-component";
@@ -30,7 +30,7 @@ import SearchIcon from "../../../assets/icons/search.svg";
 import SheetBackdrop from "../../components/common/sheet-backdrop";
 import StarIcon from "../../../assets/icons/star.svg";
 import SubstractIcon from "../../../assets/icons/minus.svg";
-import VegIcon from "../../../assets/icons/VegetarianDiet.svg";
+import VegIcon from "../../../assets/icons/vegetarian-diet.svg";
 import { BottomSheetMethods } from "@gorhom/bottom-sheet/lib/typescript/types";
 import { SafeAreaView } from 'react-navigation';
 

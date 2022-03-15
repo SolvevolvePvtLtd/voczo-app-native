@@ -8,7 +8,7 @@ import {
 
 import LocationIcon from "../../../assets/icons/location.svg";
 import MenuIcon from "../../components/common/menu-icon"
-import MenuVertical from "../../../assets/icons/menuVertical.svg"
+import MenuVertical from "../../../assets/icons/menu-vertical.svg"
 
 
 export default function ExistingAddressWithMenu({ navigation }: any) {

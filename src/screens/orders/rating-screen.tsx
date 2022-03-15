@@ -11,7 +11,7 @@ import {
 } from 'react-native';
 import React from 'react';
 
-import BackNavigationIcon from '../../../assets/icons/BackNavigationIcon.svg';
+import BackNavigationIcon from '../../../assets/icons/back-navigation-icon.svg';
 import { useState } from 'react';
 import { TextInput } from 'react-native-gesture-handler';
 import StarRating from '../../components/common/star-rating';

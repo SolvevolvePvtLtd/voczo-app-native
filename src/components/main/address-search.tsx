@@ -11,7 +11,7 @@ import {
   Alert,
   StyleSheet,
 } from "react-native";
-import ProfileDefaultIcon from "../../../assets/icons/userProfile.svg";
+import ProfileDefaultIcon from "../../../assets/icons/user-profile.svg";
 
 export default function AddressSearch({ navigation }: any) {
   return (

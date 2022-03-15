@@ -1,7 +1,7 @@
 import React from "react";
 import PropTypes, { InferProps } from "prop-types";
 import { StyleSheet, View, TextInput, Image, Text } from "react-native";
-import ProfileCircle from "../../../assets/icons/profileCircle.svg";
+import ProfileCircle from "../../../assets/icons/profile-circle.svg";
 import { BottomSheetTextInput } from "@gorhom/bottom-sheet";
 export default function TextField(
   props: InferProps<typeof TextField.propTypes>) {
