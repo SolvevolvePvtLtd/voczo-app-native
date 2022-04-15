@@ -5,7 +5,7 @@ import {
     Text
 } from "react-native";
 import { TouchableOpacity } from "react-native-gesture-handler";
-import StarDefaultIcon from "../../../../assets/icons/starDefault.svg";
+import StarDefaultIcon from "../../../../assets/icons/star-default.svg";
 
 interface RatingItemProps {
     iconDimension?: number;

@@ -8,8 +8,8 @@ import {
   KeyboardAvoidingView,
 } from 'react-native';
 
-import BackNavigationIcon from '../../../assets/icons/BackNavigationIcon.svg';
-import AngleRightIcon from '../../../assets/icons/angleRight.svg';
+import BackNavigationIcon from '../../../assets/icons/back-navigation-icon.svg';
+import AngleRightIcon from '../../../assets/icons/angle-right.svg';
 
 export default function AboutPage({ navigation }: any) {
   return (

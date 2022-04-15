@@ -12,9 +12,9 @@ import {
   Platform,
 } from 'react-native';
 
-import FoodColoredIcon from '../../../assets/icons/foodColored.svg';
-import GroceriesColoredIcon from '../../../assets/icons/groceriesColored.svg';
-import OrdersColoredIcon from '../../../assets/icons/ordersColored.svg';
+import FoodColoredIcon from '../../../assets/icons/food-colored.svg';
+import GroceriesColoredIcon from '../../../assets/icons/groceries-colored.svg';
+import OrdersColoredIcon from '../../../assets/icons/orders-colored.svg';
 import FoodIcon from '../../../assets/icons/food.svg';
 import GroceriesIcon from '../../../assets/icons/groceries.svg';
 import OrdersIcon from '../../../assets/icons/orders.svg';

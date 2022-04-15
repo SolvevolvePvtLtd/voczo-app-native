@@ -10,12 +10,12 @@ import {
 import * as React from 'react';
 import * as SecureStore from 'expo-secure-store';
 
-import BackNavigationIcon from '../../../assets/icons/BackNavigationIcon.svg';
-import AddressBookIcon from '../../../assets/icons/addressBook.svg';
-import ReferShopIcon from '../../../assets/icons/referShop.svg';
+import BackNavigationIcon from '../../../assets/icons/back-navigation-icon.svg';
+import AddressBookIcon from '../../../assets/icons/address-book.svg';
+import ReferShopIcon from '../../../assets/icons/refer-shop.svg';
 import SupportIcon from '../../../assets/icons/support.svg';
 import AboutIcon from '../../../assets/icons/about.svg';
-import AngleRight from '../../../assets/icons/angleRight.svg';
+import AngleRight from '../../../assets/icons/angle-right.svg';
 import { useAuth } from '../../context/auth-context';
 
 export default function Profile({ navigation }: any) {

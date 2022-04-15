@@ -1,11 +1,11 @@
 import React from "react";
 import { StyleSheet, View, TouchableOpacity, TextInput, Text } from "react-native";
 import CartItem from "./cart-item";
-import AddInstructionIcon from "../../../assets/icons/instructionEdit.svg";
+import AddInstructionIcon from "../../../assets/icons/instruction-edit.svg";
 // import { TextInput } from "react-native-gesture-handler";
-import UseCouponIcon from "../../../assets/icons/discountSolid.svg";
-import AngleRightBlackIcon from "../../../assets/icons/angleRightBlack.svg";
-import AngleRightIcon from "../../../assets/icons/angleRight.svg";
+import UseCouponIcon from "../../../assets/icons/discount-solid.svg";
+import AngleRightBlackIcon from "../../../assets/icons/angle-right-black.svg";
+import AngleRightIcon from "../../../assets/icons/angle-right.svg";
 
 
 export default function CartComponent({ navigation }: any) {

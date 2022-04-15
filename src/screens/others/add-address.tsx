@@ -12,11 +12,11 @@ import MapView, { PROVIDER_GOOGLE, Marker } from 'react-native-maps';
 import React, { useState, useEffect } from 'react';
 import * as Location from 'expo-location';
 
-import BackNavigationIcon from "../../../assets/icons/BackNavigationIcon.svg";
-import AddIconColored from "../../../assets/icons/plusColored.svg";
+import BackNavigationIcon from "../../../assets/icons/back-navigation-icon.svg";
+import AddIconColored from "../../../assets/icons/plus-colored.svg";
 import LocationIcon from "../../../assets/icons/location.svg";
 import MenuIcon from "../../components/common/menu-icon"
-import MenuVertical from "../../../assets/icons/menuVertical.svg"
+import MenuVertical from "../../../assets/icons/menu-vertical.svg"
 
 export default function AddAddress({ navigation }: any) {
 

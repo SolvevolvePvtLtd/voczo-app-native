@@ -12,8 +12,8 @@ import React, { useState } from 'react';
 import DropDownPicker from 'react-native-dropdown-picker';
 
 import TextField from '../../components/common/text-field';
-import BackNavigationIcon from '../../../assets/icons/BackNavigationIcon.svg';
-import CLoseIcon from '../../../assets/icons/CloseIcon.svg';
+import BackNavigationIcon from '../../../assets/icons/back-navigation-icon.svg';
+import CLoseIcon from '../../../assets/icons/close-icon.svg';
 
 export default function ReferAShop({ navigation }: any) {
   const keyboardVerticalOffset = Platform.OS === 'ios' ? 50 : 0;

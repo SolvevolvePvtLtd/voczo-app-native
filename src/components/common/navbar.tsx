@@ -1,7 +1,7 @@
 import React from 'react';
 import { StyleSheet, Text, View, TouchableOpacity } from 'react-native';
 import PropTypes, { InferProps } from 'prop-types';
-import BackNavigationIcon from '../../../assets/icons/BackNavigationIcon.svg';
+import BackNavigationIcon from '../../../assets/icons/back-navigation-icon.svg';
 
 export default function NavBar(params: InferProps<typeof NavBar.propTypes>) {
   return (

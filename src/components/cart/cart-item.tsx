@@ -1,8 +1,8 @@
 import React from "react";
 import { StyleSheet, View, Text, TouchableOpacity } from "react-native";
 
-import VegIcon from "../../../assets/icons/VegetarianDiet.svg";
-import NonVegIcon from "../../../assets/icons/NonVegetarianDiet.svg";
+import VegIcon from "../../../assets/icons/vegetarian-diet.svg";
+import NonVegIcon from "../../../assets/icons/non-vegetarian-diet.svg";
 import SubstractIcon from "../../../assets/icons/minus.svg";
 import Addicon from "../../../assets/icons/plus.svg";
 
