@@ -39,7 +39,6 @@ export default function AboutPage({ navigation }: any) {
             }
           >
             <Text style={styles.AboutPageText}>Privacy Policy</Text>
-            {/*// @ts-ignore */}
             <AngleRightIcon width={22} height={22} />
           </TouchableOpacity>
           <View style={styles.dividerLine}></View>
@@ -53,19 +52,30 @@ export default function AboutPage({ navigation }: any) {
             }
           >
             <Text style={styles.AboutPageText}>Terms and Conditions</Text>
+            <AngleRightIcon width={22} height={22} />
+          </TouchableOpacity>
+          <View style={styles.dividerLine}></View>
+          <TouchableOpacity
+            style={styles.AboutPageView}
+            onPress={() =>
+              navigation.navigate('WEBVIEW', {
+                url: 'https://solvevolve.com/voczo/refund-policy',
+                title: 'Refund Policy',
+              })
+            }
+          >
+            <Text style={styles.AboutPageText}>Refund Policy</Text>
             {/*// @ts-ignore */}
             <AngleRightIcon width={22} height={22} />
           </TouchableOpacity>
           <View style={styles.dividerLine}></View>
           <TouchableOpacity style={styles.AboutPageView}>
-            <Text style={styles.AboutPageText}>Liscences</Text>
-            {/*// @ts-ignore */}
+            <Text style={styles.AboutPageText}>Licenses</Text>
             <AngleRightIcon width={22} height={22} />
           </TouchableOpacity>
           <View style={styles.dividerLine}></View>
           <TouchableOpacity style={styles.AboutPageView}>
             <Text style={styles.AboutPageText}>Contact Us</Text>
-            {/*// @ts-ignore */}
             <AngleRightIcon width={22} height={22} />
           </TouchableOpacity>
           <View style={styles.dividerLine}></View>
